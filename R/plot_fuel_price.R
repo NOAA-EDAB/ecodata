@@ -40,7 +40,7 @@ plot_fuel_price <- function(
   p <- fix |>
     ggplot2::ggplot(ggplot2::aes(x = Year, y = Value, group = Month)) +
     ggplot2::geom_line() +
-    ecodata::geom_lm(n = 0) +
+    ecodata::geom_lm(n = n) +
     ecodata::geom_lm(n = length(unique(fix$Year))) +
     ggplot2::scale_x_continuous(breaks = seq(1990, 2020, by = 10)) +
     ggplot2::facet_wrap(~Month, nrow = 1) +
