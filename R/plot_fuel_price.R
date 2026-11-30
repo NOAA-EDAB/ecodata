@@ -28,26 +28,26 @@ plot_fuel_price <- function(
   # }
 
   fix <- ecodata::fuel_price |>
-    dplyr::mutate(
-      Time = lubridate::ymd(Time),
-      Month = lubridate::month(Time, label = TRUE, abbr = TRUE),
-      Year = lubridate::year(Time)
-    ) |>
-    dplyr::group_by(Month) |>
-    dplyr::mutate(hline = mean(Value, na.rm = TRUE)) |>
-    dplyr::ungroup()
+    dplyr::mutate(hline = mean(Value, na.rm = TRUE))
 
   p <- fix |>
-    ggplot2::ggplot(ggplot2::aes(x = Year, y = Value, group = Month)) +
+    ggplot2::ggplot(ggplot2::aes(x = Time, y = Value)) +
     ggplot2::geom_line() +
-    ecodata::geom_lm(n = n) +
-    ecodata::geom_lm(n = length(unique(fix$Year))) +
-    ggplot2::scale_x_continuous(breaks = seq(1990, 2020, by = 10)) +
-    ggplot2::facet_wrap(~Month, nrow = 1) +
+    ggplot2::geom_point() +
+    ecodata::geom_lm(n = 0) +
+    ggplot2::scale_x_date(
+      breaks = seq(
+        as.Date("1990-01-01"),
+        as.Date("2020-01-01"),
+        by = "10 years"
+      ),
+      date_labels = "%Y"
+    ) +
     ggplot2::ggtitle("Average Monthly Diesel Price") +
-    ggplot2::ylab('2025 $USD') +
+    ggplot2::ylab("2025 $USD") +
+    ggplot2::xlab(NULL) +
     ggplot2::geom_hline(
-      ggplot2::aes(yintercept = hline, group = Month),
+      ggplot2::aes(yintercept = hline),
       linewidth = setup$hline.size,
       alpha = setup$hline.alpha,
       linetype = setup$hline.lty
@@ -58,7 +58,8 @@ plot_fuel_price <- function(
       panel.spacing = ggplot2::unit(0.1, "lines"),
       plot.margin = ggplot2::unit(c(0.1, 0, 0, 0), "cm"),
       text = ggplot2::element_text(size = 16),
-      axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, size = 8)
+      axis.text.x = ggplot2::element_text(size = 12),
+      axis.title.y = ggplot2::element_text(size = 12)
     ) +
     ecodata::theme_title()
 
