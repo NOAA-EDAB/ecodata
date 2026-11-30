@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_crew_survey.R
 \name{plot_crew_survey}
 \alias{plot_crew_survey}
-\title{plot gulf stream index}
+\title{plot indicators from the NEFSC crew survey}
 \usage{
 plot_crew_survey(
   shadedRegion = NULL,
@@ -27,5 +27,5 @@ plot_crew_survey(
 ggplot object
 }
 \description{
-plots gsi dataset. This is a shelfwide indicator
+plots crew_survey dataset. This is a regional indicator
 }
