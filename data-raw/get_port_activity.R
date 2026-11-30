@@ -14,7 +14,10 @@ get_port_activity <- function(save_clean = F) {
         State %in% c('ME', 'NH', 'VT', 'CT', 'RI', 'MA') ~ "NE",
         State %in% c('NJ', 'NY', 'VA', 'PA', 'MD', 'NC', 'DE', 'WV') ~ "MAB",
         TRUE ~ NA
-      ),
+      )
+    ) |>
+    dplyr::mutate(City = stringr::str_to_title(City), Units = 'score') |>
+    dplyr::mutate(
       City = dplyr::case_when(
         place_id == 'REEDVILLE_VA' ~ "Other VA (includes Reedville)",
         TRUE ~ City
@@ -25,7 +28,7 @@ get_port_activity <- function(save_clean = F) {
       names_to = 'Var',
       values_to = "Value"
     ) |>
-    dplyr::mutate(City = stringr::str_to_title(City), Units = NA) |>
+
     dplyr::select(Time, EPU, City, State, Var, Value, Units)
 
   if (save_clean) {

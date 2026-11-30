@@ -6,7 +6,7 @@
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
 #' @param varName Character string. Which variable to plot ("all","overall","permit","transaction").
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
-#' @param topN Numeric scalar. Number of top ports to show (default = 9)
+#' @param plottype Numeric scalar. Number of top ports to show (default = 9)
 #'
 #' @return ggplot object
 #'
@@ -18,7 +18,7 @@ plot_port_activity <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",
   n = 0,
-  topN = 9,
+  plottype = 9,
   varName = 'all'
 ) {
   # generate plot setup list (same for all plot functions)
@@ -27,22 +27,31 @@ plot_port_activity <- function(
   # which report? this may be bypassed for some figures
   if (report == "MidAtlantic") {
     filterEPUs <- c("MAB")
+    plot.title <- 'Mid-Atlantic Port Activity'
   } else {
     filterEPUs <- setup$region_abbr
+    plot.title <- 'New England Port Activity'
   }
 
   if (varName == 'overall') {
     filtervars <- 'port_overall_score'
+    plot.cols <- 'black'
+    plot.title <- paste0(plot.title, ': Overall Score')
   } else if (varName == 'permit') {
     filtervars <- 'port_permit_score'
+    plot.cols <- 'black'
+    plot.title <- paste0(plot.title, ': Permit Score')
   } else if (varName == 'transaction') {
     filtervars <- 'port_transaction_score'
+    plot.cols <- 'black'
+    plot.title <- paste0(plot.title, ': Transaction Score')
   } else {
     filtervars <- c(
       'port_overall_score',
       'port_permit_score',
       'port_transaction_score'
     )
+    plot.cols <- RColorBrewer::brewer.pal(3, 'Set1')
   }
 
   data <- ecodata::port_activity |>
@@ -81,6 +90,7 @@ plot_port_activity <- function(
       ymax = Inf
     ) +
     ggplot2::geom_line() +
+    ggplot2::geom_point() +
     ggplot2::geom_hline(
       ggplot2::aes(yintercept = hline, color = Var),
       linewidth = setup$hline.size,
@@ -89,9 +99,16 @@ plot_port_activity <- function(
     ) +
     ggplot2::facet_wrap(~Port_name) +
     ecodata::geom_lm(n = n) +
+    ggplot2::ggtitle(plot.title) +
     ecodata::theme_ts() +
-    ecodata::theme_title()
+    ggplot2::scale_color_manual(values = plot.cols) +
+    ecodata::theme_title() +
+    ggplot2::ylab(NULL)
 
+  if (varname != 'all') {
+    p <- p +
+      ggplot2::guides(color = 'none')
+  }
   return(p)
 }
 
