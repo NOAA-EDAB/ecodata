@@ -79,6 +79,13 @@ plot_communities_at_sea <- function(
     }
   }
 
+  if (!(varName %in% c('port_activity_prop', 'port_activity_count'))) {
+    fix <- fix |>
+      dplyr::group_by(EPU, Var, State, Var.Group) |>
+      tidyr::complete(Time = seq(min(Time), max(Time), by = 1)) |>
+      dplyr::ungroup()
+  }
+
   if (
     varName %in%
       c('fisherdays', 'total_fisherdays', 'n_communities', 'active_ports')
@@ -97,7 +104,6 @@ plot_communities_at_sea <- function(
       )
     }
     p <- p +
-      ggplot2::geom_path() +
       ggplot2::facet_wrap(~Var.Group, scale = 'free_y') +
       ggplot2::annotate(
         "rect",
@@ -109,7 +115,7 @@ plot_communities_at_sea <- function(
         ymax = Inf
       ) +
       ggplot2::geom_point() +
-      ggplot2::geom_path() +
+      ggplot2::geom_line() +
       ggplot2::ggtitle(plot.title) +
       ggplot2::ylab(var) +
       ggplot2::xlab(ggplot2::element_blank()) +
@@ -129,7 +135,6 @@ plot_communities_at_sea <- function(
     }
 
     p <- p +
-      ggplot2::geom_path() +
       ggplot2::annotate(
         "rect",
         fill = setup$shade.fill,
