@@ -34,7 +34,7 @@ plot_communities_at_sea <- function(
     var <- 'number of communities'
   } else if (varName == 'fisherdays') {
     filtervar <- c('mean_fisherdays')
-    var <- 'mnean fisher days'
+    var <- 'mean fisher days'
   } else if (varName == 'total_fisherdays') {
     filtervar <- c('total_fisherdays', 'se_total_fisherdays')
     var <- 'total fisher days'
@@ -55,10 +55,12 @@ plot_communities_at_sea <- function(
     var <- 'count of port activity'
   }
 
+  plot.title <- paste0(setup$region, ': ', stringr::str_to_title(var))
   # optional code to wrangle ecodata object prior to plotting
 
   fix <- ecodata::communities_at_sea |>
-    dplyr::filter(Var %in% filtervar & EPU %in% filterEPUs)
+    dplyr::filter(Var %in% filtervar & EPU %in% filterEPUs) |>
+    dplyr::arrange(Time)
 
   if (plottype == 'region') {
     fix <- fix |>
@@ -81,7 +83,12 @@ plot_communities_at_sea <- function(
     varName %in%
       c('fisherdays', 'total_fisherdays', 'n_communities', 'active_ports')
   ) {
-    if (plottype == 'region') {
+    if (plottype == 'region' | varName == 'active_ports') {
+      if (varName == 'active_ports') {
+        message(
+          "Active ports is only available as a regional plot. State level plots are not available."
+        )
+      }
       p <- ggplot2::ggplot(data = fix, ggplot2::aes(x = Time, y = Value))
     } else {
       p <- ggplot2::ggplot(
@@ -90,7 +97,7 @@ plot_communities_at_sea <- function(
       )
     }
     p <- p +
-      ggplot2::geom_line() +
+      ggplot2::geom_path() +
       ggplot2::facet_wrap(~Var.Group, scale = 'free_y') +
       ggplot2::annotate(
         "rect",
@@ -102,8 +109,8 @@ plot_communities_at_sea <- function(
         ymax = Inf
       ) +
       ggplot2::geom_point() +
-      ggplot2::geom_line() +
-      ggplot2::ggtitle(stringr::str_to_title(var)) +
+      ggplot2::geom_path() +
+      ggplot2::ggtitle(plot.title) +
       ggplot2::ylab(var) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::geom_gls() +
@@ -122,7 +129,7 @@ plot_communities_at_sea <- function(
     }
 
     p <- p +
-      ggplot2::geom_line() +
+      ggplot2::geom_path() +
       ggplot2::annotate(
         "rect",
         fill = setup$shade.fill,
@@ -134,7 +141,7 @@ plot_communities_at_sea <- function(
       ) +
       ggplot2::geom_point() +
       ggplot2::geom_line() +
-      ggplot2::ggtitle(stringr::str_to_title(var)) +
+      ggplot2::ggtitle(plot.title) +
       ggplot2::ylab(var) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::geom_gls() +
@@ -154,11 +161,9 @@ plot_communities_at_sea <- function(
         ggplot2::facet_wrap(~State, ncol = 2)
     }
     p <- p +
-      ggplot2::ggtitle(stringr::str_to_title(var)) +
+      ggplot2::ggtitle(plot.title) +
       ggplot2::ylab(var) +
       ggplot2::xlab(ggplot2::element_blank()) +
-      ecodata::geom_gls() +
-      ecodata::geom_lm(n = n) +
       ecodata::theme_ts() +
       ecodata::theme_title() +
       ggplot2::theme(axis.text = ggplot2::element_text(angle = 45, hjust = 1)) +
