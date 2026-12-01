@@ -170,7 +170,7 @@ get_communities_at_sea <- function(save_clean = F) {
     dplyr::mutate(
       port_activity_prop = n_status / n_coms,
       port_activity_count = n_status,
-      Time = NA
+      Time = as.numeric(format(Sys.Date(), '%Y'))
     ) |>
     dplyr::rename(Var.Answer = 'status') |>
     tidyr::pivot_longer(
