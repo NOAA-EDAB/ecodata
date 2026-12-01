@@ -6,7 +6,7 @@
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
 #' @param varName Character string. Which variable to plot ("all","overall","permit","transaction").
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
-#' @param plottype Numeric scalar. Number of top ports to show (default = 9)
+#' @param plottype Character string. Shows the top 9 ports ranked by input ('overall','permit','transaction')
 #'
 #' @return ggplot object
 #'
@@ -18,7 +18,7 @@ plot_port_activity <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",
   n = 0,
-  plottype = 9,
+  plottype = 'overall',
   varName = 'all'
 ) {
   # generate plot setup list (same for all plot functions)
@@ -45,23 +45,35 @@ plot_port_activity <- function(
     filtervars <- 'port_transaction_score'
     plot.cols <- 'black'
     plot.title <- paste0(plot.title, ': Transaction Score')
-  } else {
+  } else if (varName == 'all') {
     filtervars <- c(
       'port_overall_score',
       'port_permit_score',
       'port_transaction_score'
     )
     plot.cols <- RColorBrewer::brewer.pal(3, 'Set1')
+  } else {
+    stop("plottype must be one of 'all',overall', 'permit', or 'transaction'")
+  }
+
+  if (plottype == 'overall') {
+    rankvar <- 'port_overall_score'
+  } else if (plottype == 'permit') {
+    rankvar <- 'port_permit_score'
+  } else if (plottype == 'transaction') {
+    rankvar <- 'port_transaction_score'
+  } else {
+    stop("plottype must be one of 'overall', 'permit', or 'transaction'")
   }
 
   data <- ecodata::port_activity |>
     dplyr::filter(EPU %in% filterEPUs)
 
   data.rank <- data |>
-    dplyr::filter(Var == 'port_overall_score' & Time == max(Time, na.rm = T)) |>
+    dplyr::filter(Var == rankvar & Time == max(Time, na.rm = T)) |>
     dplyr::mutate(
       Value_rank = rank(-Value, ties.method = 'min'),
-      is.top = ifelse(Value_rank <= topN, TRUE, FALSE)
+      is.top = ifelse(Value_rank <= 9, TRUE, FALSE)
     ) |>
     dplyr::select(City, State, is.top)
 
@@ -101,11 +113,17 @@ plot_port_activity <- function(
     ecodata::geom_lm(n = n) +
     ggplot2::ggtitle(plot.title) +
     ecodata::theme_ts() +
-    ggplot2::scale_color_manual(values = plot.cols) +
     ecodata::theme_title() +
     ggplot2::ylab(NULL)
 
-  if (varname != 'all') {
+  p <- suppressMessages(
+    p +
+      ggplot2::scale_color_manual(
+        values = plot.cols,
+        labels = ecodata:::format_legend_labels
+      )
+  )
+  if (varName != 'all') {
     p <- p +
       ggplot2::guides(color = 'none')
   }
