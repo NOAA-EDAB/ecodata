@@ -13,7 +13,6 @@
 plot_fuel_price <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",
-  varName = "Average Monthly Diesel Price_Legacy No. 2 Diesel",
   n = 0
 ) {
   # generate plot setup list (same for all plot functions)
