@@ -4,12 +4,7 @@
 \alias{plot_menhaden_biomass}
 \title{Plot menhaden biomass time series}
 \usage{
-plot_menhaden_biomass(
-  shadedRegion = NULL,
-  report = "MidAtlantic",
-  varName = "menhaden_biomass",
-  n = 0
-)
+plot_menhaden_biomass(shadedRegion = NULL, report = "MidAtlantic", n = 0)
 }
 \arguments{
 \item{shadedRegion}{Numeric vector. Years denoting the shaded region of the plot (most recent 10)}

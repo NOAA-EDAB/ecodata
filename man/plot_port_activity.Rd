@@ -8,7 +8,7 @@ plot_port_activity(
   shadedRegion = NULL,
   report = "MidAtlantic",
   n = 0,
-  plottype = 9,
+  plottype = "overall",
   varName = "all"
 )
 }
@@ -19,7 +19,7 @@ plot_port_activity(
 
 \item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
 
-\item{plottype}{Numeric scalar. Number of top ports to show (default = 9)}
+\item{plottype}{Character string. Shows the top 9 ports ranked by input ('overall','permit','transaction')}
 
 \item{varName}{Character string. Which variable to plot ("all","overall","permit","transaction").}
 }
