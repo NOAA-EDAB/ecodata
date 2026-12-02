@@ -4,12 +4,7 @@
 \alias{plot_fuel_price}
 \title{Plot fuel price indicator}
 \usage{
-plot_fuel_price(
-  shadedRegion = NULL,
-  report = "MidAtlantic",
-  varName = "Average Monthly Diesel Price_Legacy No. 2 Diesel",
-  n = 0
-)
+plot_fuel_price(shadedRegion = NULL, report = "MidAtlantic", n = 0)
 }
 \arguments{
 \item{shadedRegion}{Numeric vector. Years denoting the shaded region of the plot (most recent 10)}
