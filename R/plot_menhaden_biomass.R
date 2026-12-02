@@ -66,4 +66,4 @@ plot_menhaden_biomass <- function(
 }
 
 
-attr(plot_menhaden_biomass, "report") <- c("MidAtlantic", "NewEngland")
+attr(plot_menhaden_biomass, "report") <- c("MidAtlantic")
