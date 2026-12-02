@@ -114,5 +114,5 @@ plot_zooplankton_energy <- function(
   return(plt)
 }
 
-attr(plot_chl_pp, "report") <- c("NewEngland")
-attr(plot_chl_pp, "plottype") <- c("monthly", "year")
+attr(plot_zooplankton_energy, "report") <- c("NewEngland")
+attr(plot_zooplankton_energy, "plottype") <- c("monthly", "year")
