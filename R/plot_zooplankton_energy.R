@@ -26,7 +26,7 @@ plot_zooplankton_energy <- function(
   setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
 
   ## data wrangling
-  dat <- zooplankton_energy |>
+  dat <- ecodata::zooplankton_energy |>
     dplyr::mutate(
       month = lubridate::month(Time),
       month_name = month.abb[lubridate::month(Time)],
