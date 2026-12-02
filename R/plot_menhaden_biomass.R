@@ -13,7 +13,6 @@
 plot_menhaden_biomass <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",
-  varName = "menhaden_biomass",
   n = 0
 ) {
   # generate plot setup list (same for all plot functions)
@@ -64,6 +63,5 @@ plot_menhaden_biomass <- function(
 
   return(p)
 }
-
 
 attr(plot_menhaden_biomass, "report") <- c("MidAtlantic")
