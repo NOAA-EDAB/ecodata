@@ -104,6 +104,7 @@ reference:
     - stock_status
     - stom_fullness
     - survey_shannon
+    - thermal_suitability
     - zooplankton_index
   - title: "LTL/Hab/Env Indicators"
     desc: "Data files containing Low Trophic Level, Habitat and Environmental indicators used in the State of the Ecosystem Reports"
