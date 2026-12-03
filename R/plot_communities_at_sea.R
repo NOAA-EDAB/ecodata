@@ -2,7 +2,7 @@
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report
-#' @param varName Character string. Which variable to plot ("n_communities","fisherdays","total_fisherdays","active_ports","diversity_catch","diversity_fisherdays","port_activity_prop","port_activity_count")
+#' @param varName Character string. Which variable to plot ("n_communities","fisherdays","diversity_catch","diversity_fisherdays","port_activity")
 #' @param plottype Character string. Which type of plot to use ("region", "state")
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
 #'
@@ -33,69 +33,63 @@ plot_communities_at_sea <- function(
     filtervar <- 'n_communities'
     var <- 'number of communities'
   } else if (varName == 'fisherdays') {
-    filtervar <- c('mean_fisherdays')
-    var <- 'mean fisher days'
-  } else if (varName == 'total_fisherdays') {
-    filtervar <- c('total_fisherdays', 'se_total_fisherdays')
+    filtervar <- c('total_fisherdays')
     var <- 'total fisher days'
   } else if (varName == 'diversity_catch') {
     filtervar <- 'diversity_catch'
     var <- 'catch diversity'
-  } else if (varName == 'active_ports') {
-    filtervar <- 'active_ports'
-    var <- 'active port count'
   } else if (varName == 'diversity_fisherdays') {
     filtervar <- 'diversity_fisherdays'
     var <- 'fisherday diversity'
-  } else if (varName == 'port_activity_prop') {
+  } else if (varName == 'port_activity') {
     filtervar <- 'port_activity_prop'
     var <- 'proportion of port activity'
-  } else if (varName == 'port_activity_count') {
-    filtervar <- 'port_activity_count'
-    var <- 'count of port activity'
   }
 
-  plot.title <- paste0(setup$region, ': ', stringr::str_to_title(var))
+  plot_title <- paste0(setup$region, ': ', stringr::str_to_title(var))
   # optional code to wrangle ecodata object prior to plotting
 
   fix <- ecodata::communities_at_sea |>
     dplyr::filter(Var %in% filtervar & EPU %in% filterEPUs) |>
-    dplyr::arrange(Time)
+    dplyr::arrange(Time) |>
+    dplyr::mutate(
+      Var_Group = dplyr::case_when(
+        Var_Group == 'groundfish-65minus' ~ 'Groundfish (<65 ft.)',
+        Var_Group == 'groundfish-65plus' ~ 'Groundfish (>65 ft.)',
+        Var_Group == 'other-pots.traps' ~ 'Other (pots/traps)',
+        Var_Group == 'dredge' ~ 'Dredge',
+        Var_Group == 'gillnet' ~ 'Gillnet',
+        Var_Group == 'lobster' ~ 'Lobster',
+        Var_Group == 'seine-midwater' ~ 'Seine (midwater)',
+        Var_Group == 'shrimptrawl' ~ 'Shrimp trawl',
+        Var_Group == 'longline' ~ 'Longline'
+      )
+    )
 
   if (plottype == 'region') {
     fix <- fix |>
       dplyr::filter(State == 'all')
   } else {
-    if (varName != 'active_ports') {
-      fix <- fix |>
-        dplyr::filter(State != 'all')
-    }
-
     if (
       !(varName %in%
-        c('diversity_catch', 'diversity_fisherdays', 'active_ports'))
+        c('diversity_catch', 'diversity_fisherdays'))
     ) {
-      fix <- fix |> dplyr::filter(Var.Group != 'all')
+      fix <- fix |> dplyr::filter(Var_Group != 'all' & State != 'all')
     }
   }
 
-  if (!(varName %in% c('port_activity_prop', 'port_activity_count'))) {
+  if (!(varName %in% c('port_activity'))) {
     fix <- fix |>
-      dplyr::group_by(EPU, Var, State, Var.Group) |>
+      dplyr::group_by(EPU, Var, State, Var_Group) |>
       tidyr::complete(Time = seq(min(Time), max(Time), by = 1)) |>
       dplyr::ungroup()
   }
 
   if (
     varName %in%
-      c('fisherdays', 'total_fisherdays', 'n_communities', 'active_ports')
+      c('fisherdays', 'n_communities')
   ) {
-    if (plottype == 'region' | varName == 'active_ports') {
-      if (varName == 'active_ports') {
-        message(
-          "Active ports is only available as a regional plot. State level plots are not available."
-        )
-      }
+    if (plottype == 'region') {
       p <- ggplot2::ggplot(data = fix, ggplot2::aes(x = Time, y = Value))
     } else {
       p <- ggplot2::ggplot(
@@ -104,7 +98,7 @@ plot_communities_at_sea <- function(
       )
     }
     p <- p +
-      ggplot2::facet_wrap(~Var.Group, scale = 'free_y') +
+      ggplot2::facet_wrap(~Var_Group, scale = 'free_y') +
       ggplot2::annotate(
         "rect",
         fill = setup$shade.fill,
@@ -116,7 +110,7 @@ plot_communities_at_sea <- function(
       ) +
       ggplot2::geom_point() +
       ggplot2::geom_line() +
-      ggplot2::ggtitle(plot.title) +
+      ggplot2::ggtitle(plot_title) +
       ggplot2::ylab(var) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::geom_gls() +
@@ -146,7 +140,7 @@ plot_communities_at_sea <- function(
       ) +
       ggplot2::geom_point() +
       ggplot2::geom_line() +
-      ggplot2::ggtitle(plot.title) +
+      ggplot2::ggtitle(plot_title) +
       ggplot2::ylab(var) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::geom_gls() +
@@ -154,10 +148,10 @@ plot_communities_at_sea <- function(
       ecodata::theme_ts() +
       ecodata::theme_title() +
       ggplot2::scale_color_discrete(labels = toupper)
-  } else if (varName %in% c('port_activity_prop', 'port_activity_count')) {
+  } else if (varName %in% c('port_activity')) {
     p <- ggplot2::ggplot(
       data = fix,
-      ggplot2::aes(x = Var.Group, y = Value, fill = Var.Answer)
+      ggplot2::aes(x = Var_Group, y = Value, fill = Var_Answer)
     ) +
       ggplot2::geom_bar(stat = 'identity', position = 'stack')
 
@@ -166,7 +160,7 @@ plot_communities_at_sea <- function(
         ggplot2::facet_wrap(~State, ncol = 2)
     }
     p <- p +
-      ggplot2::ggtitle(plot.title) +
+      ggplot2::ggtitle(plot_title) +
       ggplot2::ylab(var) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::theme_ts() +
@@ -183,11 +177,8 @@ attr(plot_communities_at_sea, "report") <- c("MidAtlantic", "NewEngland")
 attr(plot_communities_at_sea, "varName") <- c(
   "n_communities",
   "fisherdays",
-  "total_fisherdays",
-  "active_ports",
   "diversity_catch",
   "diversity_fisherdays",
-  "port_activity_prop",
-  "port_activity_count"
+  "port_activity"
 )
 attr(plot_communities_at_sea, "plottype") <- c("region", "state")
