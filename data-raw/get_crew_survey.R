@@ -17,7 +17,7 @@ get_crew_survey <- function(save_clean = F) {
 
   crew_survey_key <- read.csv(crew_survey_index_file)
 
-  missing_from_key <- setdiff(names(crew_survey_raw), crew_survey_key$Var)
+  missing_from_key <- setdiff(names(crew_survey_raw), crew_survey_key$var_long)
   if (length(missing_from_key) > 0) {
     warning(
       "Columns in raw Excel not found in crew_survey_key.csv: ",
@@ -68,7 +68,7 @@ get_crew_survey <- function(save_clean = F) {
       values_to = "Value",
       values_transform = list(Value = as.character)
     ) |>
-    dplyr::left_join(crew_survey_key) |>
+    dplyr::left_join(crew_survey_key, by = c('Var' = 'var_long')) |>
     dplyr::filter(EPU %in% c('MA', 'NE'))
 
   #Loop through metric 'types' and calculate stats on state and region level
@@ -246,7 +246,14 @@ get_crew_survey <- function(save_clean = F) {
     dplyr::mutate(
       Var_Answer = dplyr::case_when(
         Var_Answer %in%
-          c("DK/NA", "No Response", "Unspecified", "NA") ~ "NA/No Response",
+          c(
+            "DK/NA",
+            "No Response",
+            "Unspecified",
+            "NA",
+            "No Answer",
+            "Don't Know"
+          ) ~ "NA/No Response",
         is.na(Var_Answer) ~ "NA/No Response",
         TRUE ~ Var_Answer
       )
