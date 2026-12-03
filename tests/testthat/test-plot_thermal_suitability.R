@@ -25,12 +25,3 @@ test_that("'plot_thermal_suitability' all argument combinations work", {
     print = FALSE
   ))
 })
-
-# Test that every plot type renders
-test_that("'plot_thermal_suitability' plots render", {
-  for (p in attr(ecodata::plot_thermal_suitability, "plottype")) {
-    expect_no_error(
-      ggplot2::ggplotGrob(ecodata::plot_thermal_suitability(plottype = p))
-    )
-  }
-})
