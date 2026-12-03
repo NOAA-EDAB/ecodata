@@ -65,6 +65,7 @@ reference:
     - communities_at_sea
     - crew_survey
     - engagement
+    - port_activity
     - hms_landings
     - hms_stock_status
     - recdat
@@ -91,6 +92,7 @@ reference:
     - lps_sharks
     - mab_inshore_survey
     - mass_inshore_survey
+    - menhaden_biomass
     - narw
     - ne_inshore_survey
     - ne_inshore_survey_species
@@ -105,6 +107,7 @@ reference:
     - stock_status
     - stom_fullness
     - survey_shannon
+    - thermal_suitability
     - zooplankton_index
   - title: "LTL/Hab/Env Indicators"
     desc: "Data files containing Low Trophic Level, Habitat and Environmental indicators used in the State of the Ecosystem Reports"
@@ -143,4 +146,5 @@ reference:
     - zoo_abundance_anom
     - zoo_regime
     - zoo_strat_abun
+    - zooplankton_energy
 
