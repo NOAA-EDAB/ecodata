@@ -4,8 +4,7 @@
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
-#' @param varName Character string. Which Var_Group to plot (port, fishery, demographic, personal_life, history, employment_history, employment_conditions, compensation, expenses, satisfaction, perceptions)
-#' @param plottype Character string. Which type of plot metric to use ('time_series','bar')
+#' @param varName Character string. Which Var_Group to plot (port, age, personal_life, employment_position, employment_conditions, pay_shares, expenses, management, satisfaction, perceptions)
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
 #'
 #' @return ggplot object
@@ -21,11 +20,15 @@ plot_crew_survey <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",
   varName = "port",
-  plottype = "bar",
   n = 0
 ) {
   # generate plot setup list (same for all plot functions)
   setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
+
+  formatted_var <- varName |>
+    stringr::str_replace_all("_", " ") |>
+    stringr::str_to_title()
+  main_title <- paste0(setup$region, ": Crew Survey: ", formatted_var)
 
   #maximum number of categorical variables shown
   max_n <- 6
@@ -75,25 +78,15 @@ plot_crew_survey <- function(
     dplyr::filter(!is.na(plot_type))
 
   #over ride plottype argument if not a suitable combination in the data
+
   plottype_key <- data |>
     dplyr::distinct(plot_group, plot_type)
 
-  override_plottype <- ifelse(plottype %in% plottype_key$plot_type, F, T)
-
-  if (override_plottype) {
-    plottype_final <- plottype_key$plot_type[1]
-    warning(
-      "No variables in ",
-      varName,
-      " available for plot type: '",
-      plottype,
-      "'. Using: '",
-      plottype_final,
-      "' instead"
-    )
-  } else {
-    plottype_final <- plottype
+  if (nrow(plottype_key) > 1) {
+    warning('conflicting plot_types check crew_survey_key.csv')
   }
+
+  plottype_final <- plottype_key$plot_type[1]
 
   #format data depending on plottype
   if (plottype_final == 'time_series') {
@@ -107,6 +100,7 @@ plot_crew_survey <- function(
   }
 
   #Generate Timeseries plots
+  # Generate Timeseries plots
   if (plottype_final == 'time_series') {
     units_used <- unique(data_plot$Units)
 
@@ -140,6 +134,7 @@ plot_crew_survey <- function(
         scale = 'free_y',
         ncol = 1
       ) +
+      ggplot2::ggtitle(main_title) +
       ggplot2::ylab(plot_ylab) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::geom_gls() +
@@ -160,8 +155,7 @@ plot_crew_survey <- function(
       dplyr::group_by(var_long) |>
       dplyr::summarise(n_answer = dplyr::n())
 
-    #If too many answer categories, group to top max_n + bundled other
-
+    # If too many answer categories, group to top max_n + bundled other
     if (any(data_bar_group$n_answer > max_n)) {
       data_plot <- data_plot |>
         dplyr::group_by(var_long) |>
@@ -185,46 +179,114 @@ plot_crew_survey <- function(
         ) |>
         dplyr::summarise(Value = sum(Value, na.rm = TRUE), .groups = "drop")
 
-      # refactor Var_Answer -- messed up by forcats::fct_lump_n
-      data_plot$Var_Answer <- factor(
-        data_plot$Var_Answer,
-        levels = levels(ecodata::crew_survey$Var_Answer)
-      )
+      # Refactor Var_Answer while preserving "Other" if created by fct_lump_n
+      base_levels <- levels(ecodata::crew_survey$Var_Answer)
+      if (!is.null(base_levels)) {
+        data_plot$Var_Answer <- factor(
+          data_plot$Var_Answer,
+          levels = union(base_levels, "Other")
+        )
+      }
     }
 
-    plot_list <- data_plot |>
-      dplyr::group_split(var_long) |>
-      purrr::map(
-        ~ {
-          question_name <- unique(.x$var_long)
+    # Check if multiple panels will be drawn side-by-side to set wrap width
+    n_vars <- dplyr::n_distinct(data_plot$var_long)
+    title_wrap_width <- ifelse(n_vars > 1, 35, 65)
 
-          ggplot2::ggplot(
-            .x,
-            ggplot2::aes(x = Time, y = Value, fill = Var_Answer)
-          ) +
-            ggplot2::geom_col(position = "stack") +
-            ggplot2::theme_minimal() +
-            ggplot2::labs(
-              title = question_name |>
-                stringr::str_remove("Combined") |>
-                stringr::str_trim(),
-              x = '',
-              y = "Proportion",
-              fill = "Answer"
-            ) +
-            ggplot2::scale_fill_manual(values = plot_cols) +
-            ggplot2::theme(
-              plot.title = ggplot2::element_text(size = 10, face = "bold"),
-              legend.position = "right",
-              legend.text = ggplot2::element_text(size = 8)
-            )
-        }
+    # Clean and smart-wrap facet/plot titles
+    data_plot <- data_plot |>
+      dplyr::mutate(
+        clean_title = var_long |>
+          stringr::str_remove("Combined") |>
+          stringr::str_trim() |>
+          stringr::str_wrap(width = title_wrap_width)
       )
 
-    if (length(plot_list) > 1) {
-      p <- patchwork::wrap_plots(plot_list, ncol = 2)
+    # Check if every var_long has the exact same observed Var_Answer levels
+    levels_per_var <- data_plot |>
+      dplyr::group_split(var_long) |>
+      purrr::map(~ levels(droplevels(factor(.x$Var_Answer))))
+
+    same_levels <- length(unique(levels_per_var)) == 1
+
+    if (same_levels) {
+      # Drop unused global levels so the legend only shows relevant answers
+      data_plot$Var_Answer <- droplevels(factor(data_plot$Var_Answer))
+
+      p <- ggplot2::ggplot(
+        data_plot,
+        ggplot2::aes(x = Time, y = Value, fill = Var_Answer)
+      ) +
+        ggplot2::geom_col(position = "stack") +
+        ggplot2::theme_minimal() +
+        ggplot2::labs(
+          title = main_title,
+          x = "",
+          y = "Proportion",
+          fill = "Answer"
+        ) +
+        ggplot2::scale_fill_manual(values = plot_cols) +
+        ggplot2::theme(
+          plot.title = ggplot2::element_text(size = 13, face = "bold"),
+          legend.position = "bottom",
+          legend.text = ggplot2::element_text(size = 8)
+        )
+
+      # Facet if multiple variables share levels; use subtitle for question if single variable
+      if (n_vars > 1) {
+        p <- p +
+          ggplot2::facet_wrap(~clean_title, ncol = 2) +
+          ggplot2::theme(
+            strip.text = ggplot2::element_text(
+              size = 10,
+              face = "bold",
+              hjust = 0
+            )
+          )
+      } else {
+        p <- p +
+          ggplot2::labs(subtitle = unique(data_plot$clean_title)) +
+          ggplot2::theme(
+            plot.subtitle = ggplot2::element_text(size = 10, face = "bold")
+          )
+      }
     } else {
-      p <- plot_list[[1]]
+      # Different levels across var_long -> build individual plots and join via patchwork
+      plot_list <- data_plot |>
+        dplyr::group_split(var_long) |>
+        purrr::map(
+          ~ {
+            question_name <- unique(.x$clean_title)
+            .x$Var_Answer <- droplevels(factor(.x$Var_Answer))
+
+            ggplot2::ggplot(
+              .x,
+              ggplot2::aes(x = Time, y = Value, fill = Var_Answer)
+            ) +
+              ggplot2::geom_col(position = "stack") +
+              ggplot2::theme_minimal() +
+              ggplot2::labs(
+                title = question_name,
+                x = "",
+                y = "Proportion",
+                fill = "Answer"
+              ) +
+              ggplot2::scale_fill_manual(values = plot_cols) +
+              ggplot2::theme(
+                plot.title = ggplot2::element_text(size = 10, face = "bold"),
+                legend.position = "right",
+                legend.text = ggplot2::element_text(size = 8)
+              )
+          }
+        )
+
+      p <- patchwork::wrap_plots(plot_list, ncol = 2) +
+        patchwork::plot_annotation(
+          title = main_title,
+          theme = ggplot2::theme(
+            plot.title = ggplot2::element_text(size = 13, face = "bold")
+          )
+        )
     }
   }
 
@@ -234,16 +296,14 @@ plot_crew_survey <- function(
 attr(plot_crew_survey, "report") <- c("MidAtlantic", "NewEngland")
 attr(plot_crew_survey, "varName") <- c(
   # Var_Group
-  'port',
-  'fishery',
-  'demographic',
-  'personal_life',
-  'history',
-  'employment_history',
+  'age',
   'employment_conditions',
-  'compensation',
+  'employment_position',
   'expenses',
-  'satisfaction',
-  'perceptions'
+  'management',
+  'pay_shares',
+  'perceptions',
+  'personal_life',
+  'port',
+  'satisfaction'
 )
-attr(plot_crew_survey, 'plottype') <- c('time_series', 'bar')
