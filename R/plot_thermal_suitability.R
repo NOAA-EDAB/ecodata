@@ -10,6 +10,7 @@
 #' @param plottype Character string. Type of figure ("scaled" heatmap of percent
 #'   suitable scaled within species and binned by quantiles, "raw" heatmap of
 #'   percent suitable, or "spaghetti" species anomalies with the regional mean)
+#' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend in the regional mean ("spaghetti" plottype only). Default = 0 (No trend calculated)   
 #'
 #' @return ggplot object
 #'
@@ -17,9 +18,10 @@
 #'
 
 plot_thermal_suitability <- function(
-  shadedRegion = NULL,
-  report = "MidAtlantic",
-  plottype = "scaled"
+    shadedRegion = NULL,
+    report = "MidAtlantic",
+    plottype = "scaled",
+    n = 0
 ) {
   # generate plot setup list (same for all plot functions)
   setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
@@ -189,7 +191,21 @@ plot_thermal_suitability <- function(
         linewidth = 0.3
       ) +
       ggplot2::geom_line(data = meanLine, colour = "black", linewidth = 1.1) +
-      ecodata::geom_gls(data = meanLine, ggplot2::aes(x = Time, y = Value)) +
+      ecodata::geom_gls(
+        data = meanLine,
+        ggplot2::aes(x = Time, y = Value),
+        alpha = setup$trend.alpha,
+        size = setup$trend.size,
+        na.rm = TRUE
+      ) +
+      ecodata::geom_lm(
+        data = meanLine,
+        n = n,
+        ggplot2::aes(x = Time, y = Value),
+        alpha = setup$trend.alpha,
+        size = setup$trend.size,
+        na.rm = TRUE
+      ) +
       ggplot2::ylab("Anomaly (%)") +
       ggplot2::xlab(NULL) +
       ggplot2::ggtitle(paste0(
