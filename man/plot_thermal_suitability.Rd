@@ -7,7 +7,8 @@
 plot_thermal_suitability(
   shadedRegion = NULL,
   report = "MidAtlantic",
-  plottype = "scaled"
+  plottype = "scaled",
+  n = 0
 )
 }
 \arguments{
@@ -18,6 +19,8 @@ plot_thermal_suitability(
 \item{plottype}{Character string. Type of figure ("scaled" heatmap of percent
 suitable scaled within species and binned by quantiles, "raw" heatmap of
 percent suitable, or "spaghetti" species anomalies with the regional mean)}
+
+\item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend in the regional mean ("spaghetti" plottype only). Default = 0 (No trend calculated)}
 }
 \value{
 ggplot object
