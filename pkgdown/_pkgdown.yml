@@ -64,6 +64,7 @@ reference:
     - community_risks
     - crew_survey
     - engagement
+    - port_activity
     - hms_landings
     - hms_stock_status
     - recdat
@@ -90,6 +91,7 @@ reference:
     - lps_sharks
     - mab_inshore_survey
     - mass_inshore_survey
+    - menhaden_biomass
     - narw
     - ne_inshore_survey
     - ne_inshore_survey_species
@@ -143,4 +145,5 @@ reference:
     - zoo_abundance_anom
     - zoo_regime
     - zoo_strat_abun
+    - zooplankton_energy
 
