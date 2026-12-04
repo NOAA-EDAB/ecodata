@@ -70,4 +70,4 @@ plot_fuel_price <- function(
 }
 
 
-attr(plot_fuel_price, "report") <- c("MidAtlantic", "NewEngland")
+attr(plot_fuel_price, "report") <- c("MidAtlantic")
