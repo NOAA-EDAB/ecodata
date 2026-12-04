@@ -12,10 +12,6 @@
 #' @export
 #'
 
-#plottype based on Var_Group
-#Separate plots into barplots for proportions and timeseries for means
-# unique(ecodata::crew_survey$Var_Group)
-
 plot_crew_survey <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",

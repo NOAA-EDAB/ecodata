@@ -11,9 +11,7 @@ test_that("'crew_survey' has acceptable column names", {
       "Time",
       "EPU",
       "Var",
-      "Var.Long",
-      "Var.Answer",
-      "Var.Group",
+      "Var_Answer",
       "Value",
       "Units"
     )
