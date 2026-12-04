@@ -19,7 +19,7 @@ plot_communities_at_sea(
 
 \item{plottype}{Character string. Which type of plot to use ("region", "state")}
 
-\item{varName}{Character string. Which variable to plot ("n_communities","fisherdays","total_fisherdays","active_ports","diversity_catch","diversity_fisherdays","port_activity_prop","port_activity_count")}
+\item{varName}{Character string. Which variable to plot ("n_communities","fisherdays","diversity_catch","diversity_fisherdays","port_activity")}
 
 \item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
 }

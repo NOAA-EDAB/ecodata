@@ -13,8 +13,8 @@ A data set containing 384 rows and 4 columns.
 \item Var: Communities-at-sea variable
 \item State: state abbrevation or "all" for region-wide
 \item EPU: Ecological Production Unit (EPU) where data originated. Here "MAB" refers to the Mid-Atlantic Bight.
-\item Var.Group: Variable group (gear type)
-\item Var.Answer: Categorical response for the variable if applicable
+\item Var_Group: Variable group (gear type)
+\item Var_Answer: Categorical response for the variable if applicable
 \item Units: variable units
 
 }

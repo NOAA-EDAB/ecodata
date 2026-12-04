@@ -10,8 +10,8 @@ test_that("'communities_at_sea' has acceptable column names", {
     c(
       "Time",
       "Var",
-      "Var.Group",
-      "Var.Answer",
+      "Var_Group",
+      "Var_Answer",
       "State",
       "Value",
       "EPU",
