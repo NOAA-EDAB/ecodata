@@ -10,7 +10,7 @@ fuel_prices_input <- "fuel_prices.rds"
 
 get_fuel_price <- function(save_clean = F) {
   fuel_price <- readRDS(file.path(raw.dir, fuel_prices_input)) %>%
-    dplyr::mutate(EPU = 'All')
+    dplyr::mutate(EPU = 'All', Var = 'Average Monthly Diesel Price')
 
   if (save_clean) {
     usethis::use_data(fuel_price, overwrite = T)
