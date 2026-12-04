@@ -8,38 +8,29 @@ library(readr)
 raw.dir <- here::here("data-raw")
 
 #### Angela Silva
-wind_port_csv <- "wind_port_revenue_tyrell_2026-01-06 - Abigail Tyrell - NOAA Federal.csv"
+wind_port_csv <- "old_format_all_data_2026-11-24 - Abigail Tyrell - NOAA Federal.csv"
 
 get_wind_port <- function(save_clean = F) {
-  # df<- data.frame(State = c(" ME", " MA", " NH", " RI", " CT", " NY", " NJ", " MD", " VA", " NC"),
-  #                 EPU = c("NE", "NE", "NE", "NE", "NE","MAB","MAB","MAB","MAB","MAB"))
-
   # import data
-  wind_port <- read.csv(file.path(raw.dir, wind_port_csv)) %>%
-    # dplyr::filter(lease_status == "All leases") %>%
-    tidyr::separate(PORT_STATE, into = c("City", "State"), sep = ",") %>%
-    # don't think these are necessary anymore
-    dplyr::mutate(
-      City = dplyr::recode(City, "DAVISVILLE" = "NORTH KINGSTOWN"),
-      City = dplyr::recode(City, "HAMPTON BAY" = "HAMPTON BAY/SHINNECOCK"),
-      City = dplyr::recode(City, "SHINNECOCK" = "HAMPTON BAY/SHINNECOCK"),
-      City = dplyr::recode(City, "BARNEGAT" = "BARNEGAT LIGHT"),
-      City = dplyr::recode(City, "LONG BEACH" = "BARNEGAT LIGHT"),
-      City = dplyr::recode(City, "BASS RIVER/YARMOUTH" = "BASS RIVER")
-    ) %>%
+  wind_port <- read.csv(file.path(raw.dir, wind_port_csv)) |>
+    tidyr::separate_wider_delim(
+      PORT_STATE,
+      delim = ", ",
+      names = c("City", "State")
+    ) |>
     dplyr::mutate(
       perc_MAX = perc_MAX * 100,
       perc_MIN = perc_MIN * 100,
       perc_AVG = perc_AVG * 100,
       total_rev = 100 - perc_MIN - perc_MAX
-    ) %>%
-    dplyr::rename(Gentrification = Gent, MaxVal = WEA_MAX) %>%
+    ) |>
+    dplyr::rename(Gentrification = Gent, MaxVal = WEA_MAX) |>
     dplyr::mutate(
       EPU = dplyr::case_when(
         region == "MidAtlantic" ~ "MAB",
         region == "NewEngland" ~ "NE"
       )
-    ) %>%
+    ) |>
     dplyr::select(
       State,
       City,
@@ -51,26 +42,30 @@ get_wind_port <- function(save_clean = F) {
       Gentrification,
       MaxVal,
       lease_status
-    ) %>%
-    tidyr::pivot_wider(
-      names_from = lease_status,
-      values_from = c(
-        perc_MIN,
-        perc_AVG,
-        perc_MAX,
-        Demographics,
-        Gentrification,
-        MaxVal
-      ),
-      names_sep = "-"
-    ) %>%
+    ) |>
+    dplyr::mutate(
+      lease_status = dplyr::recode(
+        lease_status,
+        "Active leases" = "Leases, construction in progress or complete",
+        "Non-active leases" = "Leases, construction not in progress"
+      )
+    ) |>
     tidyr::pivot_longer(
-      cols = -(1:3),
+      cols = c(
+        "perc_MIN",
+        "perc_MAX",
+        "perc_AVG",
+        "Gentrification",
+        "MaxVal",
+        "Demographics"
+      ),
       names_to = "Var",
       values_to = "Value"
-    ) %>%
-    #tidyr::separate(City, into = c("City", "State"), sep = ",") %>%
+    ) |>
+    tidyr::unite(col = "Var", Var, lease_status, sep = "-") |>
     dplyr::arrange(State)
+
+  wind_port <- distinct(wind_port)
 
   if (save_clean) {
     usethis::use_data(wind_port, overwrite = T)
