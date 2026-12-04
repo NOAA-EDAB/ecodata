@@ -76,16 +76,16 @@ plot_crew_survey <- function(
   #over ride plottype argument if not a suitable combination in the data
 
   plottype_key <- data |>
-    dplyr::distinct(plot_group, plot_type)
+    dplyr::distinct(plot_group, metric)
 
   if (nrow(plottype_key) > 1) {
     warning('conflicting plot_types check crew_survey_key.csv')
   }
 
-  plottype_final <- plottype_key$plot_type[1]
+  plottype_final <- plottype_key$metric[1]
 
   #format data depending on plottype
-  if (plottype_final == 'time_series') {
+  if (plottype_final == 'mean') {
     data_plot <- data |>
       dplyr::filter(plot_type == 'time_series') |>
       dplyr::group_by(var_long) |>
@@ -96,8 +96,7 @@ plot_crew_survey <- function(
   }
 
   #Generate Timeseries plots
-  # Generate Timeseries plots
-  if (plottype_final == 'time_series') {
+  if (plottype_final == 'mean') {
     units_used <- unique(data_plot$Units)
 
     if (any(grepl(':', units_used))) {
@@ -143,9 +142,7 @@ plot_crew_survey <- function(
         linetype = setup$hline.lty
       ) +
       ecodata::theme_title()
-  }
-
-  if (plottype_final == 'bar') {
+  } else if (plottype_final == 'prop') {
     data_bar_group <- data_plot |>
       dplyr::distinct(var_long, Var_Answer) |>
       dplyr::group_by(var_long) |>
