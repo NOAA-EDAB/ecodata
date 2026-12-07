@@ -46,23 +46,11 @@ assigns the top-level plotting \code{aes()} to the GLS geom.}
 \item{...}{Other arguments may be passed to the stat, including fixed aesthetics.}
 }
 \value{
-Outputs a trendline (solid if p < pValThreshold, dashed if pValThreshold <= p < 0.20).
+If slope is significantly different from 0 (p < 0.05), then a line of best fit is returned. Otherwise output
+is \code{NULL}.
 }
 \description{
 A geom to fit a LM model to a short time series
-}
-\details{
-Evaluates short-term trends using a parametric bootstrap test under an
-autoregressive order 1 (AR1) assumption, alongside an asymptotic Chi-squared
-likelihood ratio test.
-
-Visual outcomes:
-\itemize{
-\item If there are 7 or fewer valid data points, no trend is evaluated or plotted.
-\item If both the bootstrapped p-value and the Chi-squared p-value are >= \code{pValThreshold} (default 0.05), no trendline is plotted.
-\item If the bootstrapped p-value < \code{pValThreshold}, a solid trendline is plotted.
-\item If the bootstrapped p-value >= \code{pValThreshold} but the Chi-squared p-value < \code{pValThreshold}, a dashed trendline is plotted. This highlights a descriptive physical trajectory that lacks strict statistical certainty under small-sample AR1 bootstrapping.
-}
 }
 \examples{
 library(ggplot2)

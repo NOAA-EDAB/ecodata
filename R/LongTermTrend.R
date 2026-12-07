@@ -15,18 +15,9 @@
 #'
 #'@export
 #'
-#'@return Outputs a linear trendline if ordinary least squares regression p < 0.05.
+#'@return If slope is significantly different from 0 (p < 0.05), then a line of best fit is returned. Otherwise output
+#'is \code{NULL}.
 #'
-#' @details
-#' Evaluates long-term trends by fitting a generalized least squares (GLS) model.
-#' The function compares a standard ordinary least squares (OLS) model against an
-#' autoregressive order 1 (AR1) model using AICc.
-#'
-#' Visual outcomes:
-#' * If there are fewer than 10 valid data points, no trend is evaluated or plotted.
-#' * If the OLS model p-value >= 0.05, no trendline is plotted.
-#' * If the OLS model p-value < 0.05, a trendline is plotted.
-#' * If the AR1 has a lower AICCc this can be examined from the model fit statistics using `get_trend_stats` on the resulting ggplot object
 #'
 #'@examples
 #'library(ggplot2)
@@ -68,6 +59,7 @@ geom_gls <- function(
   )
 }
 
+
 # defines line appearance
 GeomGLS <- ggplot2::ggproto(
   "GeomGLS",
@@ -88,24 +80,18 @@ GeomGLS <- ggplot2::ggproto(
     coords <- coord$transform(data, panel_params)
     first_row <- coords[1, , drop = FALSE]
 
-    # The Visibility Gatekeeper: If p >= 0.05, draw nothing
+    # Hide line if best model was not significant (p >= 0.05) or failed convergence
     if (!is.null(first_row$is_plotted) && !isTRUE(first_row$is_plotted)) {
       return(grid::nullGrob())
     }
 
-    # Select default color based on positive/negative trend
+    #Select default color based on positive/negative trend
     if (coords$y[1] < coords$y[which.max(coords$x)]) {
       first_row$color <- "orange"
     } else {
       first_row$color <- "purple"
     }
 
-    # Contextual Linetype Logic: Dashed (2) if autocorrelated, Solid (1) if not
-    if (!is.null(first_row$is_autocorrelated)) {
-      first_row$linetype <- 1
-    }
-
-    # Return just the trendline
     grid::linesGrob(
       coords$x,
       coords$y,
@@ -128,106 +114,105 @@ StatGLS <- ggplot2::ggproto(
     `%>%` <- magrittr::`%>%`
     data <- data %>%
       dplyr::arrange(x) %>%
+      #Fill in time steps if there are missing values
       tidyr::complete(x = tidyr::full_seq(min(data$x):max(data$x), 1))
-
-    # Minimum Sample Size Gate: Do not evaluate if fewer than 10 valid years
-    if (sum(!is.na(data$y)) < 10) {
-      return(data.frame(x = numeric(0), y = numeric(0)))
-    }
 
     if (warn & nrow(data) < 30) {
       message("N < 30")
     }
 
-    # Model fitting (suppressing errors) -----------------------------------
-    constant_norm <- try(
-      nlme::gls(y ~ 1, data = data, na.action = na.omit),
-      silent = TRUE
-    )
-    constant_ar1 <- try(
-      nlme::gls(
+    # Helper to preserve NA stats in ggplot_build without plotting on AR1 convergence errors
+    pass_na_stats <- function() {
+      valid_idx <- which(!is.na(data$y))[1]
+      data.frame(
+        x = if (!is.na(valid_idx)) data$x[valid_idx] else data$x[1],
+        y = if (!is.na(valid_idx)) data$y[valid_idx] else 0,
+        is_sig = FALSE,
+        is_plotted = FALSE,
+        is_autocorrelated = NA,
+        norm_aicc = NA_real_,
+        norm_pval = NA_real_,
+        norm_slope = NA_real_,
+        ar1_aicc = NA_real_,
+        ar1_pval = NA_real_,
+        ar1_slope = NA_real_
+      )
+    }
+
+    #Model fitting -------------------------------------------------------
+    constant_norm <-
+      nlme::gls(y ~ 1, data = data, na.action = na.omit)
+    constant_ar1 <-
+      try(nlme::gls(
         y ~ 1,
         data = data,
         correlation = nlme::corAR1(form = ~x),
         na.action = na.omit
-      ),
-      silent = TRUE
-    )
-    linear_norm <- try(
-      nlme::gls(y ~ x, data = data, na.action = na.omit),
-      silent = TRUE
-    )
-    linear_ar1 <- try(
-      nlme::gls(
+      ))
+    if (inherits(constant_ar1, "try-error")) {
+      return(pass_na_stats())
+    }
+
+    # Linear model with normal error
+    linear_norm <- nlme::gls(y ~ x, data = data, na.action = na.omit)
+
+    # Linear model with AR1 error
+    linear_ar1 <-
+      try(nlme::gls(
         y ~ x,
         data = data,
         correlation = nlme::corAR1(form = ~x),
         na.action = na.omit
-      ),
-      silent = TRUE
+      ))
+    if (inherits(linear_ar1, "try-error")) {
+      return(pass_na_stats())
+    }
+
+    # Calculate AICs and p-values for both models (using ML for LRT)
+    norm_aicc <- AICcmodavg::AICc(linear_norm)
+    ar1_aicc <- AICcmodavg::AICc(linear_ar1)
+
+    norm_pval <- anova(
+      update(constant_norm, method = "ML"),
+      update(linear_norm, method = "ML")
+    )$`p-value`[2]
+    ar1_pval <- anova(
+      update(constant_ar1, method = "ML"),
+      update(linear_ar1, method = "ML")
+    )$`p-value`[2]
+
+    norm_slope <- as.numeric(coef(linear_norm)["x"])
+    ar1_slope <- as.numeric(coef(linear_ar1)["x"])
+
+    df_aicc <- data.frame(
+      model = c("linear_norm", "linear_ar1"),
+      aicc = c(norm_aicc, ar1_aicc),
+      pval = c(norm_pval, ar1_pval)
     )
 
-    # Initialize stats as NA
-    norm_aicc <- NA
-    norm_pval <- NA
-    norm_slope <- NA
-    ar1_aicc <- NA
-    ar1_pval <- NA
-    ar1_slope <- NA
+    best_lm <- df_aicc %>%
+      dplyr::filter(aicc == min(aicc)) # Select model with lowest AICc
 
-    # Extract stats if normal models succeeded
-    if (
-      !inherits(constant_norm, "try-error") &&
-        !inherits(linear_norm, "try-error")
-    ) {
-      norm_aicc <- AICcmodavg::AICc(linear_norm)
-      norm_pval <- anova(
-        update(constant_norm, method = "ML"),
-        update(linear_norm, method = "ML")
-      )$`p-value`[2]
-      norm_slope <- as.numeric(coef(linear_norm)["x"])
-    }
-
-    # Extract stats if AR1 models succeeded
-    if (
-      !inherits(constant_ar1, "try-error") && !inherits(linear_ar1, "try-error")
-    ) {
-      ar1_aicc <- AICcmodavg::AICc(linear_ar1)
-      ar1_pval <- anova(
-        update(constant_ar1, method = "ML"),
-        update(linear_ar1, method = "ML")
-      )$`p-value`[2]
-      ar1_slope <- as.numeric(coef(linear_ar1)["x"])
-    }
-
-    # Abort if the Normal linear model failed (since it's the geometric baseline)
-    if (is.na(norm_aicc)) {
-      return(data.frame(x = numeric(0), y = numeric(0)))
-    }
-
-    # Determine if system is autocorrelated (AR1 provides a better fit)
-    sys_autocorrelated <- FALSE
-    if (!is.na(ar1_aicc) && ar1_aicc < norm_aicc) {
+    if (best_lm$model[1] == "linear_norm") {
+      model <- linear_norm
+      sys_autocorrelated <- FALSE
+    } else {
+      model <- linear_ar1
       sys_autocorrelated <- TRUE
     }
 
-    # Evaluate strict significance for the plot gate
-    is_significant <- !is.na(norm_pval) && norm_pval < 0.05
+    is_significant <- !is.na(best_lm$pval[1]) && best_lm$pval[1] < 0.05
 
-    # ALWAYS calculate the normal model coordinates to pass the stats through ggplot_build
+    # Always compute coordinates from the winning AICc model so stats survive ggplot_build
     newtime <- seq(min(data$x), max(data$x), length.out = length(data$x))
     newdata <- data.frame(x = newtime, x2 = newtime^2)
-    lm_pred <- AICcmodavg::predictSE(
-      linear_norm,
-      newdata = newdata,
-      se.fit = TRUE
-    )
+    lm_pred <- AICcmodavg::predictSE(model, newdata = newdata, se.fit = TRUE)
 
     return(data.frame(
-      x = newtime,
+      x = data$x,
       y = lm_pred$fit,
       is_sig = is_significant,
-      is_plotted = is_significant, # <--- Flag tells Geom strictly to draw if p < 0.05
+      is_plotted = is_significant,
       is_autocorrelated = sys_autocorrelated,
       norm_aicc = norm_aicc,
       norm_pval = norm_pval,
