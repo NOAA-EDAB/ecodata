@@ -1,34 +1,61 @@
-## plotting functions ----
-
+#' plot stock status time series
+#'
+#' Plot time series of stock status
+#' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
+#' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
+#' @param varName Character string. Which variable to plot ("b_present", "b_historic", "f_present", "f_historic", "b_kobe", "f_kobe")
+#' @param plottype Character string. Which plot ("log" = log y-axis, "raw" = untransformed y-axis, "percent" = proportion of stocks meeting target)
+#' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
+#'
+#' @return ggplot object
+#' @export
+#'
 plot_stock_status_timeseries <- function(
   data,
-  ##TODO: add option for time series of kobe plot data
+  ## TODO: add option for time series of kobe plot data
+  ## TODO: add n variable to calculate short term trend (default = 0, no trend calculated)
   varName = c("b_present", "b_historic", "f_present", "f_historic"),
   plottype = c("log", "raw", "percent"),
-  region = c("MidAtlantic", "NewEngland")
+  report = c("MidAtlantic", "NewEngland"),
+  shadedRegion = NULL
 ) {
+  setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
+
   ### set variables
   filter_vars <- dplyr::case_when(
     varName == "b_present" ~ c("b_bmsy", "present_perception"),
     varName == "b_historic" ~ c("b_bmsy", "historic_perception"),
     varName == "f_present" ~ c("f_fmsy", "present_perception"),
-    varName == "f_historic" ~ c("f_fmsy", "historic_perception")
+    varName == "f_historic" ~ c("f_fmsy", "historic_perception"),
+    varName == "b_kobe" ~ c("b_bmsy", "kobe_plot_timeseries"),
+    varName == "f_kobe" ~ c("f_fmsy", "kobe_plot_timeseries")
   )
   juris <- dplyr::case_when(
-    region == "MidAtlantic" ~ "MAFMC",
-    region == "NewEngland" ~ "NEFMC"
+    report == "MidAtlantic" ~ "MAFMC",
+    report == "NewEngland" ~ "NEFMC"
   )
   title_region <- ifelse(
-    region == "MidAtlantic",
+    report == "MidAtlantic",
     "Mid-Atlantic",
     "New England"
   )
 
   ### wrangle data
-  plt_dat <- data |>
+  ## temp fix -- pull data before it's integrated from workflows
+  source(
+    "https://raw.githubusercontent.com/NEFSC/READ_EDAB_SOE_Workflows/refs/heads/feature/i95-format-stock-status/R/create_stock_status_timeseries.R"
+  )
+  source(
+    "https://raw.githubusercontent.com/NEFSC/READ_EDAB_SOE_Workflows/refs/heads/feature/i95-format-stock-status/R/msys_helpers.R"
+  )
+  stock_status_timeseries <- create_stock_status_timeseries(
+    input_path_present_key = "\\\\nefscdata\\EDAB_Resources\\static_workflow_inputs\\msy_conversions_present_reviewed.csv",
+    input_path_historic_key = "\\\\nefscdata\\EDAB_Resources\\static_workflow_inputs\\msy_conversions_historic_reviewed.csv"
+  )
+  plt_dat <- stock_status_timeseries |>
     dplyr::filter(
       Var == filter_vars[1],
-      Var.Group == filter_vars[2],
+      Var_Group == filter_vars[2],
       stringr::str_detect(Jurisdiction, juris)
     )
 
@@ -45,7 +72,7 @@ plot_stock_status_timeseries <- function(
     )
     title <- paste(
       title_region,
-      unique(plt_dat$Var.Group) |>
+      unique(plt_dat$Var_Group) |>
         stringr::str_replace_all("_", " ") |>
         stringr::str_to_lower(),
       "of",
@@ -78,7 +105,7 @@ plot_stock_status_timeseries <- function(
 
     title <- paste(
       title_region,
-      unique(plt_dat$Var.Group) |>
+      unique(plt_dat$Var_Group) |>
         stringr::str_replace_all("_", " ") |>
         stringr::str_to_lower(),
       "of stocks meeting",
@@ -142,83 +169,13 @@ plot_stock_status_timeseries <- function(
   return(plt)
 }
 
-## Mid
-
-# params <- expand.grid(
-#   plottype = c("log", "percent"),
-#   varName = c("b_present", "b_historic", "f_present", "f_historic"),
-#   region = c("MidAtlantic", "NewEngland")
-# )
-#
-# dat <- create_stock_status_timeseries()
-# plts_out <- list()
-# purrr::pwalk(
-#   .l = params,
-#   .f = function(region, varName, plottype) {
-#     plt <- plot_stock_status_timeseries(
-#       data = dat,
-#       region = region,
-#       varName = varName,
-#       plottype = plottype
-#     )
-#     plts_out <<- append(plts_out, list(plt))
-#   }
-# )
-#
-# ggpubr::ggarrange(plotlist = plts_out, ncol = 4, nrow = 4)
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "b_present",
-#   plottype = "log"
-# )
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "b_historic",
-#   plottype = "log"
-# )
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "b_present",
-#   plottype = "percent"
-# )
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "b_historic",
-#   plottype = "percent"
-# )
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "f_present",
-#   plottype = "log"
-# )
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "f_historic",
-#   plottype = "log"
-# )
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "f_present",
-#   plottype = "percent"
-# )
-#
-# plot_stock_status_timeseries(
-#   data = stock_status_timeseries,
-#   region = "MidAtlantic",
-#   varName = "f_historic",
-#   plottype = "percent"
-# )
+attr(plot_stock_status_timeseries, "report") <- c("NewEngland", "MidAtlantic")
+attr(plot_stock_status_timeseries, "plottype") <- c("log", "raw", "percent")
+attr(plot_stock_status_timeseries, "varName") <- c(
+  "b_present",
+  "b_historic",
+  "f_present",
+  "f_historic",
+  "b_kobe",
+  "f_kobe"
+)
