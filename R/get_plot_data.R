@@ -1,3 +1,20 @@
+#' Extract and standardize underlying data from an ecodata ggplot object
+#'
+#' Extracts plotted datasets directly from a `ggplot` object—or from attached
+#' `attr(p, "subplots")` on multi-panel `ggpubr::ggarrange` plots—and normalizes
+#' them into a consistent schema (`Time`, `Var`, `EPU`, `Source`, `Value`, `Units`).
+#'
+#' @param p A `ggplot` (or `ggarrange`) object returned by an `ecodata` plot function.
+#' @param var Character string. Optional fallback `Var` name if missing from data.
+#' @param epu Character string. Optional fallback `EPU` name if missing from data.
+#' @param units Character string. Optional fallback `Units` string if missing from data.
+#' @param value_col Character string. Primary measurement column to rename to `"Value"`
+#'   if `"Value"` is not present. Default is `"Value"` (also auto-detects `"Mean"`).
+#' @param drop_cols Character vector of internal plotting helper columns to strip.
+#'   Default is `c("hline")`.
+#'
+#' @return A standardized `data.frame` (or `tibble`), or `NULL` if no data can be extracted.
+#' @export
 get_plot_data <- function(
   p,
   var = NULL,
