@@ -1,10 +1,10 @@
 ## Forage Index
 raw.dir <- here::here("data-raw/")
 #ann<- "annualforageindex - Sarah Gaichas - NOAA Federal.rds"
-fal <- "fallforageindex - Sarah Gaichas - NOAA Federal.rds"
-spr <- "springforageindex - Sarah Gaichas - NOAA Federal.rds"
-falcog <- "fallforagecog - Sarah Gaichas - NOAA Federal.rds"
-sprcog <- "springforagecog - Sarah Gaichas - NOAA Federal.rds"
+fal <- "fallforageindex_2026-10-06 - Abigail Tyrell - NOAA Federal.rds"
+spr <- "springforageindex_2026-10-06 - Abigail Tyrell - NOAA Federal.rds"
+falcog <- "fallforagecog_2026-10-06 - Abigail Tyrell - NOAA Federal.rds"
+sprcog <- "springforagecog_2026-10-06 - Abigail Tyrell - NOAA Federal.rds"
 
 get_forage_index <- function(save_clean = F) {
   #annual<-readRDS(file.path(raw.dir, ann))
