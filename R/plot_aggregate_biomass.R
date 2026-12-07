@@ -218,7 +218,6 @@ plot_aggregate_biomass <- function(
       ggplot2::theme(legend.position = "none")
   }
 
-
   p <- ggpubr::ggarrange(p1, p2, p3, p4, nrow = 4)
 
   p <- ggpubr::annotate_figure(
