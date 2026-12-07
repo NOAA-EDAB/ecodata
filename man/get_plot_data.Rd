@@ -14,39 +14,25 @@ get_plot_data(
 )
 }
 \arguments{
-\item{p}{A \code{ggplot} object returned by an \code{ecodata} plot function.}
+\item{p}{A \code{ggplot} (or \code{ggarrange}) object returned by an \code{ecodata} plot function.}
 
-\item{var}{Character string. Fallback variable name to populate \code{Var} if
-missing from the plot data. If \code{NULL}, attempts to use \code{p$labels$title}.}
+\item{var}{Character string. Optional fallback \code{Var} name if missing from data.}
 
-\item{epu}{Character string or vector. Fallback Ecological Production Unit
-(\code{EPU}) value(s) to populate \code{EPU} if missing. Default is \code{NULL}.}
+\item{epu}{Character string. Optional fallback \code{EPU} name if missing from data.}
 
-\item{units}{Character string. Fallback units string to populate \code{Units} if
-missing. If \code{NULL}, attempts to use \code{p$labels$y}.}
+\item{units}{Character string. Optional fallback \code{Units} string if missing from data.}
 
-\item{value_col}{Character string. Name of the primary measurement column to
-rename to \code{"Value"} if \code{"Value"} is not already present (e.g., \code{"Mean"} or
-\code{"Forage_Mean"}). Default is \code{"Value"}.}
+\item{value_col}{Character string. Primary measurement column to rename to \code{"Value"}
+if \code{"Value"} is not present. Default is \code{"Value"} (also auto-detects \code{"Mean"}).}
 
-\item{drop_cols}{Character vector of internal plotting-only column names to
-strip from the exported dataset. Default is \code{c("hline")}.}
+\item{drop_cols}{Character vector of internal plotting helper columns to strip.
+Default is \code{c("hline")}.}
 }
 \value{
-A standardized, ungrouped \code{data.frame} (or \code{tibble}) with canonical
-metadata columns ordered first, followed by any remaining auxiliary columns
-(such as \code{upper}, \code{lower}, or \code{category}). Returns \code{NULL} if \code{p} is not a
-\code{ggplot} object or contains no extractable data.
+A standardized \code{data.frame} (or \code{tibble}), or \code{NULL} if no data can be extracted.
 }
 \description{
-Extracts the plotted dataset(s) directly from a \code{ggplot} object returned by
-an \code{ecodata} plotting function and normalizes it into a consistent column
-schema (\code{Time}, \code{Var}, \code{EPU}, \code{Source}, \code{Value}, \code{Units}, followed by any
-plot-specific auxiliary columns).
-}
-\examples{
-\dontrun{
-p <- ecodata::plot_gsi(n = 10)
-dat <- get_plot_data(p)
-}
+Extracts plotted datasets directly from a \code{ggplot} object—or from attached
+\code{attr(p, "subplots")} on multi-panel \code{ggpubr::ggarrange} plots—and normalizes
+them into a consistent schema (\code{Time}, \code{Var}, \code{EPU}, \code{Source}, \code{Value}, \code{Units}).
 }

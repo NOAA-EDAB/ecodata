@@ -574,6 +574,11 @@ plot_aggregate_biomass <- function(
     left = ggpubr::text_grob("Biomass (kg tow ^-1)", rot = 90, size = 16)
   )
 
+  attr(p, "subplots") <- list(p1, p2, p3, p4)
+  if (report == 'MidAtlantic') {
+    attr(p, "series") <- c("NEFSC", "NEAMAP")
+  }
+
   return(p)
 }
 
