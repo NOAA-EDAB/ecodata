@@ -602,7 +602,10 @@ plot_comdat <- function(
         ggplot2::xlab(ggplot2::element_blank()) +
         ecodata::theme_ts() +
         ggplot2::scale_color_manual(values = series.col2) +
-        ggplot2::theme(legend.position = "bottom") +
+        ggplot2::theme(
+          legend.position = "bottom",
+          legend.title = ggplot2::element_blank()
+        ) +
         ggplot2::ggtitle(plot_title) +
         ecodata::theme_title()
 
