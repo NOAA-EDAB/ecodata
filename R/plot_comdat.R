@@ -409,6 +409,7 @@ plot_comdat <- function(
       plottype == "proportion" |
       plottype == "region"
   ) {
+    ### wrangle data ----
     new_comdat <- ecodata::comdat |>
       dplyr::mutate(
         category = dplyr::case_when(
@@ -450,13 +451,14 @@ plot_comdat <- function(
         guild != "All"
       )
 
+    #### preserve guild in wrangling. will combine before plotting if needed
     comdat_council_epu <- new_comdat |>
       dplyr::filter(
         !is.na(managed_by),
         details == "Landings weight" |
           details == "Revenue"
       ) |>
-      dplyr::group_by(Time, EPU, managed_by, category) |>
+      dplyr::group_by(Time, EPU, managed_by, category, guild) |>
       dplyr::summarise(total_value = sum(Value, na.rm = TRUE)) |>
       dplyr::ungroup()
 
@@ -485,7 +487,7 @@ plot_comdat <- function(
         details == "Seafood Landings" |
           details == "Non-Seafood Landings"
       ) |>
-      dplyr::group_by(Time, EPU, managed_by, details) |>
+      dplyr::group_by(Time, EPU, managed_by, details, guild) |>
       dplyr::summarise(total_value = sum(Value, na.rm = TRUE)) |>
       dplyr::ungroup()
 
@@ -504,21 +506,41 @@ plot_comdat <- function(
       ) |>
       dplyr::rename(Var = category, Value = total_value)
 
+    ### TODO: simplified data wrangling to prep for plots ----
+    ### filter by Var based on varName
+    ### filter by council or EPU based on plottype
+    ### add any unit conversions
+    ### within if() statements, create ylabdat, plot_title, series.col2
+    ### create point and line time series with same plotting code (add facets with if)
+    ### create proportion plot in its own if chunk
+
+    ### data wrangling for total ----
+
+    ### data wrangling for managed_species ----
     if (plottype == "managed_species") {
       council_filter <- c("JOINT", setup$council_abbr)
 
-      if (varName == "landings") {
+      if (stringr::str_detect(varName, "landings")) {
+        long_grouping_vars <- c("Time", "Var", "details")
+        short_grouping_vars <- c("details")
+
+        # add guild grouping if needed
+        if (varName == "landings_guild") {
+          long_grouping_vars <- c(long_grouping_vars, "guild")
+          short_grouping_vars <- c(short_grouping_vars, "guild")
+        }
+
         totdat <- new_dat |>
           dplyr::filter(
             managed_by %in% council_filter,
             Var == "Landings"
           ) |>
-          dplyr::group_by(Time, Var, details) |>
+          dplyr::group_by(dplyr::across(dplyr::all_of(long_grouping_vars))) |>
           dplyr::summarise(
             Value = sum(Value, na.rm = TRUE),
             .groups = "drop"
           ) |>
-          dplyr::group_by(details) |>
+          dplyr::group_by(dplyr::across(dplyr::all_of(short_grouping_vars))) |>
           dplyr::mutate(hline = mean(Value, na.rm = TRUE)) |>
           dplyr::ungroup()
 
@@ -531,18 +553,27 @@ plot_comdat <- function(
         )
       }
 
-      if (varName == "revenue") {
+      if (stringr::str_detect(varName, "revenue")) {
+        long_grouping_vars <- c("Time", "Var", "details")
+        short_grouping_vars <- c("details")
+
+        # add guild grouping if needed
+        if (varName == "revenue_guild") {
+          long_grouping_vars <- c(long_grouping_vars, "guild")
+          short_grouping_vars <- c(short_grouping_vars, "guild")
+        }
+
         totdat <- new_dat |>
           dplyr::filter(
             managed_by %in% council_filter,
             Var == "Revenue"
           ) |>
-          dplyr::group_by(Time, Var, details) |>
+          dplyr::group_by(dplyr::across(dplyr::all_of(long_grouping_vars))) |>
           dplyr::summarise(
             Value = sum(Value, na.rm = TRUE) / 1000000,
             .groups = "drop"
           ) |>
-          dplyr::group_by(details) |>
+          dplyr::group_by(dplyr::across(dplyr::all_of(short_grouping_vars))) |>
           dplyr::mutate(hline = mean(Value, na.rm = TRUE)) |>
           dplyr::ungroup()
 
@@ -555,6 +586,7 @@ plot_comdat <- function(
         )
       }
 
+      ### plot managed_species ----
       p <- totdat |>
         ggplot2::ggplot(ggplot2::aes(x = Time, y = Value)) +
 
@@ -609,11 +641,16 @@ plot_comdat <- function(
         ggplot2::ggtitle(plot_title) +
         ecodata::theme_title()
 
+      if (stringr::str_detect(varName, "guild")) {
+        p <- p + ggplot2::facet_wrap(~guild)
+      }
+
       if (varName == "revenue") {
         p <- p + ggplot2::theme(legend.position = "none")
       }
     }
 
+    ### data wrangling for region ----
     if (plottype == "region") {
       if (varName == "landings") {
         totdat <- new_dat |>
@@ -663,6 +700,7 @@ plot_comdat <- function(
         )
       }
 
+      ### plot region ----
       p <- totdat |>
         ggplot2::ggplot(ggplot2::aes(x = Time, y = Value)) +
         ecodata::geom_gls(
@@ -730,6 +768,7 @@ plot_comdat <- function(
       }
     }
 
+    ### data wrangling for proportion ----
     if (plottype == "proportion") {
       if (varName == "landings") {
         propdat <- comdat_council_epu |>
@@ -769,6 +808,7 @@ plot_comdat <- function(
         plot_title <- "Proportion of revenue by council jurisdiction and EPU"
       }
 
+      ### plot proportion ----
       p <- propdat |>
         ggplot2::ggplot(ggplot2::aes(
           x = Time,
