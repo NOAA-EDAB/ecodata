@@ -36,8 +36,8 @@ plot_comdat <- function(
 
   ### colors
   series.col2 <- c(
-    "Council Seafood" = "indianred",
-    "Seafood Landings" = "steelblue4",
+    "Seafood Landings" = "indianred",
+    "Council Seafood" = "steelblue4",
     "Total Landings" = "black",
     "Revenue" = "black"
   )
