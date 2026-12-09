@@ -70,11 +70,11 @@ geom_lm <- function(
   )
 }
 
-## GeomLM based on GeomGLS - add dashed linetype
+## GeomLM based on GeomGLS
 GeomLM <- ggplot2::ggproto(
   "GeomLM",
   ggplot2::Geom,
-  requird_aes = c("x", "y"),
+  required_aes = c("x", "y"),
   extra_params = c("n", "na.rm", "pValThreshold", "nBootSamples"),
 
   default_aes = ggplot2::aes(
@@ -90,6 +90,11 @@ GeomLM <- ggplot2::ggproto(
   draw_group = function(data, panel_params, coord) {
     coords <- coord$transform(data, panel_params)
     first_row <- coords[1, , drop = FALSE]
+
+    # Hide line if trend was not significant (pValue > pValThreshold) or failed convergence
+    if (!is.null(first_row$is_plotted) && !isTRUE(first_row$is_plotted)) {
+      return(grid::nullGrob())
+    }
 
     #Select default color based on positive/negative trend
     if (coords$y[1] < coords$y[which.max(coords$x)]) {
@@ -111,7 +116,7 @@ GeomLM <- ggplot2::ggproto(
   }
 )
 
-#' StatLM Stat protto based on ecodata StatGLS
+#' StatLM Stat proto based on ecodata StatGLS
 #' Need to pass arguments
 #'
 #' nBootSamples, pVal significance, number datapoints
@@ -124,6 +129,26 @@ StatLM <- ggplot2::ggproto(
 
   extra_params = c("n", "pValThreshold", "nBootSamples", "na.rm"),
   compute_group = function(data, scales, warn, n, pValThreshold, nBootSamples) {
+    # Helper to preserve NA stats in ggplot_build without plotting on fit/sample errors
+    pass_na_stats <- function(pval_override = NA_real_) {
+      valid_idx <- which(!is.na(data$y))[1]
+      data.frame(
+        x = if (nrow(data) > 0 && !is.na(valid_idx)) {
+          data$x[valid_idx]
+        } else if (nrow(data) > 0) {
+          data$x[1]
+        } else {
+          NA_real_
+        },
+        y = if (nrow(data) > 0 && !is.na(valid_idx)) data$y[valid_idx] else 0,
+        is_sig = FALSE,
+        is_plotted = FALSE,
+        pval = pval_override,
+        pval_chi2 = NA_real_,
+        slope = NA_real_
+      )
+    }
+
     ## Geom removes NAs from data. arfit needs full timeseries with NAs
     # arfit pads the time series and returns this padded data set.
     # the returned data set is used in plotting the fitted model
@@ -131,7 +156,6 @@ StatLM <- ggplot2::ggproto(
     if (n > nlimit) {
       # find dimensions of the data and adjust n accordingly.
       # Otherwise if n > nrow(data) fitted values get overwritten
-
       if (n > nrow(data)) {
         # Allows user to overshoot n and fit will be to whole time series
         n <- nrow(data)
@@ -143,68 +167,49 @@ StatLM <- ggplot2::ggproto(
         dplyr::filter(x %in% (max(x) - (n - 1)):max(x)) |>
         dplyr::mutate(x = x - min(x) + 1)
 
-      # print("########RAW##########")
-      # print(data)
-      # print((max(data$x)-(n-1)))
-      # print(max(data$x))
-      # print(data$x-min(data$x)+1)
-      #
-      # print("#######USE##########")
-      # print(dataUse)
-      # print("#######################")
-
       if (nrow(data) < nlimit) {
-        # too many NAs then exit
-        linear_ar1 <- data.frame(x = NA, y = NA, pValue = 1)
-      } else {
-        xmax <- max(data$x)
-        xmin <- xmax - n + 1
-
-        # Linear model with AR1 error
-        set.seed(1234)
-        linear_ar1 <-
-          try(arfit::fit_real_data(dataUse, nBootSims = nBootSamples))
-        #print(linear_ar1$pValue)
-        if (is.na(linear_ar1$pValue)) {
-          return(
-            best_lm <- data.frame(
-              model = NA,
-              coefs.Intercept = NA,
-              coefs.time = NA,
-              coefs.time2 = NA,
-              pval = NA
-            )
-          )
-        }
+        # too many NAs then exit (preserving original pValue = 1 fallback)
+        return(pass_na_stats(pval_override = 1))
       }
 
-      # pick out model. Either null (no trend) or alternative (trend)
-      if (linear_ar1$pValue <= pValThreshold) {
-        # Trend detected
-        dataNAs <- linear_ar1$data # arfit package returns data after padding for NAs
-        coefs <- linear_ar1$alt$betaEst
-        xMat <- as.matrix(cbind(rep(1, n), dataNAs$x)) # design matrix
+      xmax <- max(data$x)
+      xmin <- xmax - n + 1
 
-        # } else { # no trend
-        #   coefs <- linear_ar1$null$betaEst
-        #   xMat <- as.matrix(cbind(rep(1,n))) # design matrix
-        # }
+      # Linear model with AR1 error
+      set.seed(1234)
+      linear_ar1 <- try(
+        arfit::fit_real_data(dataUse, nBootSims = nBootSamples),
+        silent = TRUE
+      )
 
-        # predict
-
-        predy <- xMat %*% coefs
-
-        newtime <- seq(xmin, xmax, length.out = n)
-        fittedData <- data.frame(
-          x = newtime,
-          y = predy,
-          pval = linear_ar1$pValue
-        )
-
-        #print(fittedData)
-
-        return(fittedData)
+      if (inherits(linear_ar1, "try-error") || is.na(linear_ar1$pValue)) {
+        return(pass_na_stats())
       }
+
+      is_significant <- linear_ar1$pValue <= pValThreshold
+
+      # Always compute fitted coordinates so stats survive ggplot_build
+      dataNAs <- linear_ar1$data # arfit package returns data after padding for NAs
+      coefs <- linear_ar1$alt$betaEst
+      xMat <- as.matrix(cbind(rep(1, n), dataNAs$x)) # design matrix
+      predy <- xMat %*% coefs
+      newtime <- seq(xmin, xmax, length.out = n)
+
+      fittedData <- data.frame(
+        x = newtime,
+        y = predy,
+        is_sig = is_significant,
+        is_plotted = is_significant,
+        pval = linear_ar1$pValue,
+        pval_chi2 = if (!is.null(linear_ar1$pValChi2)) {
+          linear_ar1$pValChi2
+        } else {
+          NA_real_
+        },
+        slope = as.numeric(coefs[2])
+      )
+
+      return(fittedData)
     }
   }
 )

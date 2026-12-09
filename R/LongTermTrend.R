@@ -80,6 +80,11 @@ GeomGLS <- ggplot2::ggproto(
     coords <- coord$transform(data, panel_params)
     first_row <- coords[1, , drop = FALSE]
 
+    # Hide line if best model was not significant (p >= 0.05) or failed convergence
+    if (!is.null(first_row$is_plotted) && !isTRUE(first_row$is_plotted)) {
+      return(grid::nullGrob())
+    }
+
     #Select default color based on positive/negative trend
     if (coords$y[1] < coords$y[which.max(coords$x)]) {
       first_row$color <- "orange"
@@ -116,6 +121,24 @@ StatGLS <- ggplot2::ggproto(
       message("N < 30")
     }
 
+    # Helper to preserve NA stats in ggplot_build without plotting on AR1 convergence errors
+    pass_na_stats <- function() {
+      valid_idx <- which(!is.na(data$y))[1]
+      data.frame(
+        x = if (!is.na(valid_idx)) data$x[valid_idx] else data$x[1],
+        y = if (!is.na(valid_idx)) data$y[valid_idx] else 0,
+        is_sig = FALSE,
+        is_plotted = FALSE,
+        is_autocorrelated = NA,
+        norm_aicc = NA_real_,
+        norm_pval = NA_real_,
+        norm_slope = NA_real_,
+        ar1_aicc = NA_real_,
+        ar1_pval = NA_real_,
+        ar1_slope = NA_real_
+      )
+    }
+
     #Model fitting -------------------------------------------------------
     constant_norm <-
       nlme::gls(y ~ 1, data = data, na.action = na.omit)
@@ -126,17 +149,8 @@ StatGLS <- ggplot2::ggproto(
         correlation = nlme::corAR1(form = ~x),
         na.action = na.omit
       ))
-    if (class(constant_ar1) == "try-error") {
-      return(
-        best_lm <- data.frame(
-          model = NA,
-          aicc = NA,
-          coefs..Intercept = NA,
-          coefs.time = NA,
-          coefs.time2 = NA,
-          pval = NA
-        )
-      )
+    if (inherits(constant_ar1, "try-error")) {
+      return(pass_na_stats())
     }
 
     # Linear model with normal error
@@ -150,75 +164,62 @@ StatGLS <- ggplot2::ggproto(
         correlation = nlme::corAR1(form = ~x),
         na.action = na.omit
       ))
-    if (class(linear_ar1) == "try-error") {
-      return(
-        best_lm <- data.frame(
-          model = NA,
-          aicc = NA,
-          coefs..Intercept = NA,
-          coefs.time = NA,
-          coefs.time2 = NA,
-          pval = NA
-        )
-      )
+    if (inherits(linear_ar1, "try-error")) {
+      return(pass_na_stats())
     }
 
-    # Polynomial model with normal error
-    # data$x2 <- data$x^2
-    # poly_norm <- nlme::gls(y ~ x + x2, data = data, na.action = na.omit)
-    #
-    # # Polynomial model with AR1 error
-    # poly_ar1 <-
-    #   try(nlme::gls(y ~ x + x2,
-    #                 data = data,
-    #                 correlation = nlme::corAR1(form = ~x),
-    #                 na.action = na.omit))
-    # if (class(poly_ar1) == "try-error"){
-    #   return(best_lm <- data.frame(model = NA,
-    #                                aicc  = NA,
-    #                                coefs..Intercept = NA,
-    #                                coefs.time = NA,
-    #                                coefs.time2 = NA,
-    #                                pval = NA))
-    # }
+    # Calculate AICs and p-values for both models (using ML for LRT)
+    norm_aicc <- AICcmodavg::AICc(linear_norm)
+    ar1_aicc <- AICcmodavg::AICc(linear_ar1)
 
-    # Calculate AICs for all models
-    df_aicc <-
-      data.frame(
-        model = c("linear_norm", "linear_ar1"),
-        aicc = c(AICcmodavg::AICc(linear_norm), AICcmodavg::AICc(linear_ar1)),
-        coefs = rbind(c(coef(linear_norm), NA), c(coef(linear_ar1), NA)),
-        # Calculate overall significance (need to use
-        # ML not REML for this)
-        pval = c(
-          anova(
-            update(constant_norm, method = "ML"),
-            update(linear_norm, method = "ML")
-          )$`p-value`[2],
-          anova(
-            update(constant_ar1, method = "ML"),
-            update(linear_ar1, method = "ML")
-          )$`p-value`[2]
-        )
-      )
+    norm_pval <- anova(
+      update(constant_norm, method = "ML"),
+      update(linear_norm, method = "ML")
+    )$`p-value`[2]
+    ar1_pval <- anova(
+      update(constant_ar1, method = "ML"),
+      update(linear_ar1, method = "ML")
+    )$`p-value`[2]
+
+    norm_slope <- as.numeric(coef(linear_norm)["x"])
+    ar1_slope <- as.numeric(coef(linear_ar1)["x"])
+
+    df_aicc <- data.frame(
+      model = c("linear_norm", "linear_ar1"),
+      aicc = c(norm_aicc, ar1_aicc),
+      pval = c(norm_pval, ar1_pval)
+    )
 
     best_lm <- df_aicc %>%
-      #dplyr::filter(grepl("linear",model)) %>% #Select only linear models (removal of poly fit)
-      dplyr::filter(aicc == min(aicc)) #Select model with lowest AICc
+      dplyr::filter(aicc == min(aicc)) # Select model with lowest AICc
 
-    if (best_lm$model == "linear_norm") {
+    if (best_lm$model[1] == "linear_norm") {
       model <- linear_norm
-    } else if (best_lm$model == "linear_ar1") {
+      sys_autocorrelated <- FALSE
+    } else {
       model <- linear_ar1
+      sys_autocorrelated <- TRUE
     }
 
-    if (best_lm$pval < 0.05) {
-      newtime <- seq(min(data$x), max(data$x), length.out = length(data$x))
-      newdata <- data.frame(x = newtime, x2 = newtime^2)
-      lm_pred <- AICcmodavg::predictSE(model, newdata = newdata, se.fit = TRUE) #Get BLUE
-      data <- data.frame(x = data$x, y = lm_pred$fit)
+    is_significant <- !is.na(best_lm$pval[1]) && best_lm$pval[1] < 0.05
 
-      return(data)
-    }
+    # Always compute coordinates from the winning AICc model so stats survive ggplot_build
+    newtime <- seq(min(data$x), max(data$x), length.out = length(data$x))
+    newdata <- data.frame(x = newtime, x2 = newtime^2)
+    lm_pred <- AICcmodavg::predictSE(model, newdata = newdata, se.fit = TRUE)
+
+    return(data.frame(
+      x = data$x,
+      y = lm_pred$fit,
+      is_sig = is_significant,
+      is_plotted = is_significant,
+      is_autocorrelated = sys_autocorrelated,
+      norm_aicc = norm_aicc,
+      norm_pval = norm_pval,
+      norm_slope = norm_slope,
+      ar1_aicc = ar1_aicc,
+      ar1_pval = ar1_pval,
+      ar1_slope = ar1_slope
+    ))
   }
 )
