@@ -223,6 +223,9 @@ plot_comdat <- function(
 
   ### final data wrangling -- group and summarise, add hline value ----
   if (plottype == "proportion") {
+    plt_dat <- plt_dat |>
+      dplyr::filter(!details %in% c("Council Seafood", "Seafood Landings"))
+
     if (stringr::str_detect(varName, "guild")) {
       totdat <- plt_dat |>
         dplyr::group_by(Time, EPU, guild) |>
@@ -362,16 +365,28 @@ plot_comdat <- function(
 
   if (plottype == "proportion") {
     if (stringr::str_detect(varName, "guild")) {
-      p <- p +
-        ggplot2::facet_grid(EPU ~ guild) +
-        ggplot2::theme(
-          axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
-        )
+      p <- p + ggplot2::facet_grid(EPU ~ guild)
     } else {
       p <- p + ggplot2::facet_wrap(~EPU)
     }
+  } else if (report == "NewEngland" & plottype == "total") {
+    if (stringr::str_detect(varName, "guild")) {
+      p <- p + ggplot2::facet_wrap(EPU ~ guild, scales = "free_y")
+    } else {
+      p <- p + ggplot2::facet_wrap(~EPU)
+    }
+  } else {
+    if (stringr::str_detect(varName, "guild")) {
+      p <- p + ggplot2::facet_wrap(~guild, scales = "free_y")
+    }
+  }
 
-    return(p)
+  # Rotate x-axis labels for all guild-faceted plots
+  if (stringr::str_detect(varName, "guild")) {
+    p <- p +
+      ggplot2::theme(
+        axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
+      )
   }
 
   if (report == "NewEngland" & plottype == "total") {
