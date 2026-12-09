@@ -35,7 +35,12 @@ plot_comdat <- function(
   }
 
   ### colors
-  series.col2 <- c("indianred", "black", "steelblue4")
+  series.col2 <- c(
+    "Council Seafood" = "indianred",
+    "Seafood Landings" = "steelblue4",
+    "Total Landings" = "black",
+    "Revenue" = "black"
+  )
 
   ### consolidated data wrangling to prep for plots ----
   ### this should probably be transferred to the workflow
@@ -188,7 +193,10 @@ plot_comdat <- function(
     )
   } else if (plottype == "managed_species") {
     plt_dat <- plt_dat |>
-      dplyr::filter(managed_by %in% council_filter)
+      dplyr::filter(
+        managed_by %in% council_filter,
+        details != "Council Seafood"
+      )
 
     plt_title_ending <- paste0("of ", setup$council_abbr, "-managed species")
   } else if (plottype == "proportion") {
@@ -307,7 +315,11 @@ plot_comdat <- function(
       ecodata::theme_ts() +
       ggplot2::scale_color_manual(values = series.col2) +
       ggplot2::theme(
-        legend.position = "bottom",
+        legend.position = ifelse(
+          stringr::str_detect(varName, "revenue"),
+          "none",
+          "bottom"
+        ),
         legend.title = ggplot2::element_blank()
       ) +
       ggplot2::ggtitle(plot_title) +
@@ -350,7 +362,11 @@ plot_comdat <- function(
 
   if (plottype == "proportion") {
     if (stringr::str_detect(varName, "guild")) {
-      p <- p + ggplot2::facet_grid(EPU ~ guild)
+      p <- p +
+        ggplot2::facet_grid(EPU ~ guild) +
+        ggplot2::theme(
+          axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
+        )
     } else {
       p <- p + ggplot2::facet_wrap(~EPU)
     }
@@ -360,13 +376,23 @@ plot_comdat <- function(
 
   if (report == "NewEngland" & plottype == "total") {
     if (stringr::str_detect(varName, "guild")) {
-      p <- p + ggplot2::facet_grid(EPU ~ guild, scales = "free_y")
+      p <- p +
+        ggplot2::facet_wrap(EPU ~ guild, scales = "free_y") +
+        ggplot2::theme(
+          axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
+        )
     } else {
       p <- p + ggplot2::facet_wrap(~EPU)
     }
   } else {
     if (stringr::str_detect(varName, "guild")) {
-      p <- p + ggplot2::facet_wrap(~guild)
+      p <- p + ggplot2::facet_wrap(~guild, scales = "free_y")
+      if (plottype == "total") {
+        p <- p +
+          ggplot2::theme(
+            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
+          )
+      }
     }
   }
 
