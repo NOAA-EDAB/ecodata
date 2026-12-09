@@ -1,35 +1,26 @@
 #' Compute 5-point summary statistics across detected plot groupings
 #'
-#' Dynamically detects canonical (`Var`, `EPU`, `Source`, `Units`) and plot-specific
-#' categorical grouping columns in extracted plot data, returning a 5-point summary
+#' Groups standardized plot data by `Var`, `EPU`, `Source`, and any extra
+#' categorical columns (excluding `Units`), returning a 5-point summary
 #' (`min`, `q25`, `median`, `q75`, `max`) alongside `n`, `mean`, and `sd`.
 #'
-#' @param df A standardized `data.frame` produced by `get_plot_info()`.
-#' @return A `data.frame` of summary statistics per grouping, or an empty `data.frame()`
-#'   if `df` is empty or lacks numeric `Value` entries.
+#' @param df A standardized `data.frame` produced by `get_plot_stats()`.
+#' @return A `data.frame` of summary statistics per grouping.
 #' @keywords internal
 summarize_plot_data <- function(df) {
-  if (
-    is.null(df) ||
-      !is.data.frame(df) ||
-      nrow(df) == 0 ||
-      !"Value" %in% names(df)
-  ) {
+  if (is.null(df) || !is.data.frame(df) || nrow(df) == 0) {
     return(data.frame())
   }
 
-  # Ensure Value is numeric before summarizing
-  val_num <- suppressWarnings(as.numeric(df$Value))
-  if (all(is.na(val_num))) {
+  df$Value <- suppressWarnings(as.numeric(df$Value))
+  df_valid <- df[!is.na(df$Value), , drop = FALSE]
+  if (nrow(df_valid) == 0) {
     return(data.frame())
   }
-  df$Value <- val_num
 
-  # 1. Identify appropriate grouping columns:
-  # Canonical metadata columns + any extra character/factor grouping columns
-  canonical_groups <- intersect(c("Var", "EPU", "Source", "Units"), names(df))
-
+  canonical_groups <- intersect(c("Var", "EPU", "Source"), names(df_valid))
   non_group_cols <- c(
+    "Units",
     "Time",
     "Value",
     "SD",
@@ -44,58 +35,44 @@ summarize_plot_data <- function(df) {
     "x",
     "y"
   )
-  extra_cat_cols <- names(df)[vapply(
-    names(df),
+
+  extra_cat_cols <- names(df_valid)[vapply(
+    names(df_valid),
     function(col) {
       !(col %in% c(canonical_groups, non_group_cols)) &&
-        (is.character(df[[col]]) || is.factor(df[[col]]))
+        (is.character(df_valid[[col]]) || is.factor(df_valid[[col]]))
     },
     logical(1)
   )]
 
   group_cols <- c(canonical_groups, extra_cat_cols)
 
-  # 2. Group (if grouping columns exist) and calculate 5-point summary + n/mean/sd
   grouped_df <- if (length(group_cols) > 0) {
-    dplyr::group_by(df, dplyr::across(dplyr::all_of(group_cols)))
+    dplyr::group_by(df_valid, dplyr::across(dplyr::all_of(group_cols)))
   } else {
-    df
+    df_valid
   }
 
   grouped_df |>
     dplyr::summarise(
-      n = sum(!is.na(.data$Value)),
-      min = if (sum(!is.na(.data$Value)) > 0) {
-        min(.data$Value, na.rm = TRUE)
-      } else {
-        NA_real_
-      },
-      q25 = if (sum(!is.na(.data$Value)) > 0) {
-        stats::quantile(.data$Value, probs = 0.25, na.rm = TRUE, names = FALSE)
-      } else {
-        NA_real_
-      },
-      median = if (sum(!is.na(.data$Value)) > 0) {
-        stats::median(.data$Value, na.rm = TRUE)
-      } else {
-        NA_real_
-      },
-      q75 = if (sum(!is.na(.data$Value)) > 0) {
-        stats::quantile(.data$Value, probs = 0.75, na.rm = TRUE, names = FALSE)
-      } else {
-        NA_real_
-      },
-      max = if (sum(!is.na(.data$Value)) > 0) {
-        max(.data$Value, na.rm = TRUE)
-      } else {
-        NA_real_
-      },
-      mean = if (sum(!is.na(.data$Value)) > 0) {
-        mean(.data$Value, na.rm = TRUE)
-      } else {
-        NA_real_
-      },
-      sd = if (sum(!is.na(.data$Value)) > 1) {
+      n = dplyr::n(),
+      min = min(.data$Value, na.rm = TRUE),
+      q25 = stats::quantile(
+        .data$Value,
+        probs = 0.25,
+        na.rm = TRUE,
+        names = FALSE
+      ),
+      median = stats::median(.data$Value, na.rm = TRUE),
+      q75 = stats::quantile(
+        .data$Value,
+        probs = 0.75,
+        na.rm = TRUE,
+        names = FALSE
+      ),
+      max = max(.data$Value, na.rm = TRUE),
+      mean = mean(.data$Value, na.rm = TRUE),
+      sd = if (dplyr::n() > 1) {
         stats::sd(.data$Value, na.rm = TRUE)
       } else {
         NA_real_
@@ -106,117 +83,101 @@ summarize_plot_data <- function(df) {
 }
 
 
+#' Validate and standardize a single plot dataframe against the required schema
+#' @keywords internal
+validate_and_clean_df <- function(d, layer_label = "plot$data") {
+  d <- dplyr::ungroup(d)
+  cols <- names(d)
+
+  missing_meta <- setdiff(c("Time", "EPU", "Var", "Units"), cols)
+  has_val_col <- any(c("Value", "Mean") %in% cols)
+
+  missing_all <- c(
+    missing_meta,
+    if (!has_val_col) "Value (or Mean)" else character(0)
+  )
+
+  if (length(missing_all) > 0) {
+    stop(
+      "`get_plot_stats()` does not support this plot type yet. ",
+      "Missing required column(s) in ",
+      layer_label,
+      ": ",
+      paste(missing_all, collapse = ", "),
+      ".",
+      call. = FALSE
+    )
+  }
+
+  if (!"Value" %in% cols && "Mean" %in% cols) {
+    d <- dplyr::rename(d, Value = Mean)
+  }
+
+  dplyr::mutate(d, dplyr::across(dplyr::where(is.factor), as.character))
+}
+
+
 #' Extract standardized plot data, trend statistics, and summary metrics from an ecodata plot
 #'
 #' Inspects a `ggplot` object—or attached `attr(p, "subplots")` on multi-panel
-#' `ggpubr::ggarrange` plots—and returns the standardized underlying dataset(s)
-#' (`Time`, `Var`, `EPU`, `Source`, `Value`, `Units`), any long-term (`geom_gls`)
-#' or short-term (`geom_lm`) trend model statistics, and a grouped 5-point summary
-#' of the plotted data.
+#' `ggpubr::ggarrange` plots—requiring underlying data layers to contain at least
+#' `Time`, `EPU`, `Var`, `Units`, and `Value` (or `Mean`). Returns the standardized
+#' dataset, any long-term (`geom_gls`) or short-term (`geom_lm`) trend statistics,
+#' and a grouped 5-point summary.
 #'
 #' @param p A `ggplot` (or `ggarrange`) object returned by an `ecodata` plot function.
-#' @param var Character string. Optional fallback `Var` name if missing from data.
-#' @param epu Character string. Optional fallback `EPU` name if missing from data.
-#' @param units Character string. Optional fallback `Units` string if missing from data.
-#' @param value_col Character string. Primary measurement column to rename to `"Value"`
-#'   if `"Value"` is not present. Default is `"Value"` (also auto-detects `"Mean"`).
 #' @param drop_cols Character vector of internal plotting helper columns to strip
 #'   from the extracted dataset. Default is `c("hline")`.
 #'
 #' @return A named `list` with three elements:
 #'   \describe{
-#'     \item{data}{A standardized `data.frame` (or `tibble`) of plotted data, or `NULL` if unavailable.}
+#'     \item{data}{A standardized `data.frame` ordered with `Time`, `Var`, `EPU`, `Source`, `Value`, `Units` first.}
 #'     \item{stats}{A `data.frame` of long-term and short-term trend statistics (empty `data.frame()` if no trends were evaluated).}
-#'     \item{summary}{A `data.frame` containing a 5-point summary (`min`, `q25`, `median`, `q75`, `max`, plus `n`, `mean`, `sd`) for each grouping in `data` (empty `data.frame()` if unavailable).}
+#'     \item{summary}{A `data.frame` containing a 5-point summary (`min`, `q25`, `median`, `q75`, `max`, plus `n`, `mean`, `sd`) for each grouping in `data`.}
 #'   }
 #'
 #' @export
-#'
-#' @examples
-#' \dontrun{
-#' p <- ecodata::plot_gsi(n = 10)
-#' out <- get_plot_info(p)
-#' out$data
-#' out$stats
-#' out$summary
-#' }
-get_plot_stats <- function(
-  p,
-  var = NULL,
-  epu = NULL,
-  units = NULL,
-  value_col = "Value",
-  drop_cols = c("hline")
-) {
-  # Internal worker handles subplot recursion so summarize_plot_data() runs once at top level
-  extract_core <- function(p_obj, var_arg, epu_arg, units_arg) {
-    if (!inherits(p_obj, "ggplot")) {
-      return(list(data = NULL, stats = data.frame()))
-    }
+get_plot_stats <- function(p, drop_cols = c("hline")) {
+  if (!inherits(p, "ggplot")) {
+    stop(
+      "`get_plot_stats()` does not support this plot type yet. ",
+      "Expected a `ggplot` object, but received class: ",
+      paste(class(p), collapse = "/"),
+      ".",
+      call. = FALSE
+    )
+  }
 
+  extract_core <- function(p_obj) {
     series_labels <- attr(p_obj, "series")
     subplots <- attr(p_obj, "subplots")
 
-    # 1. Handle multi-panel subplots recursively in a single pass
+    # 1. Handle multi-panel subplots recursively
     if (!is.null(subplots) && is.list(subplots)) {
-      parent_units <- units_arg
-      if (
-        is.null(parent_units) &&
-          !is.null(p_obj$layers) &&
-          length(p_obj$layers) > 0
-      ) {
-        for (lyr in p_obj$layers) {
-          grob <- lyr$geom_params$grob
-          if (inherits(grob, "gTree") && !is.null(grob$children)) {
-            for (child in grob$children) {
-              if (
-                inherits(child, "text") &&
-                  is.character(child$label) &&
-                  nzchar(child$label)
-              ) {
-                parent_units <- child$label
-                break
-              }
-            }
-          }
-        }
-      }
-
       sub_results <- purrr::imap(subplots, function(sp, idx) {
+        if (!inherits(sp, "ggplot")) {
+          stop(
+            "`get_plot_stats()` does not support non-ggplot elements in `attr(p, 'subplots')`.",
+            call. = FALSE
+          )
+        }
         attr(sp, "subplots") <- NULL
         if (is.null(attr(sp, "series")) && !is.null(series_labels)) {
           attr(sp, "series") <- series_labels
         }
-
-        res <- extract_core(
-          p_obj = sp,
-          var_arg = var_arg,
-          epu_arg = epu_arg,
-          units_arg = parent_units
-        )
-
-        has_name <- is.character(idx) && nzchar(idx)
-        if (!is.null(res$data) && has_name && !"Var" %in% names(res$data)) {
-          res$data$Var <- idx
-        }
-        if (nrow(res$stats) > 0 && has_name && !"Var" %in% names(res$stats)) {
-          res$stats <- cbind(Panel = idx, res$stats)
-        }
-        res
+        extract_core(sp)
       })
 
-      data_list <- Filter(Negate(is.null), lapply(sub_results, `[[`, "data"))
-      combined_data <- if (length(data_list) > 0) {
-        dplyr::distinct(dplyr::bind_rows(data_list))
-      } else {
-        NULL
-      }
+      combined_data <- dplyr::distinct(dplyr::bind_rows(lapply(
+        sub_results,
+        `[[`,
+        "data"
+      )))
       combined_stats <- dplyr::bind_rows(lapply(sub_results, `[[`, "stats"))
-
       return(list(data = combined_data, stats = combined_stats))
     }
 
-    # Guardrail warning if a ggarrange plot forgot to attach attr(p, "subplots")
+    # Fail fast on ggarrange objects missing the subplots attribute
     if (
       (inherits(p_obj, "ggarrange") ||
         is.null(p_obj$data) ||
@@ -224,122 +185,154 @@ get_plot_stats <- function(
         length(p_obj$layers) <= 1 &&
         !is.data.frame(p_obj$data)
     ) {
-      warning(
-        "Plot appears to be a composite `ggarrange`/`annotate_figure` object without ",
-        "`attr(p, 'subplots')` attached. Attach subplots before returning `p`."
+      stop(
+        "`get_plot_stats()` does not support composite `ggarrange`/`annotate_figure` plots ",
+        "unless `attr(p, 'subplots')` is attached prior to returning `p`.",
+        call. = FALSE
       )
-      return(list(data = NULL, stats = data.frame()))
     }
 
     # -----------------------------------------------------------------------
-    # PART A: Extract and standardize underlying plot data
+    # PART A: Validate and extract standardized plot data
     # -----------------------------------------------------------------------
-    normalize_layer_df <- function(d, source_label = NULL) {
-      d <- dplyr::ungroup(d)
-
-      if (!"Time" %in% names(d) && "x" %in% names(d)) {
-        d <- dplyr::rename(d, Time = x)
+    is_duplicate_dataset <- function(cand_df, existing_list) {
+      if (length(existing_list) == 0) {
+        return(FALSE)
       }
-      if (!"Value" %in% names(d)) {
-        if (value_col %in% names(d)) {
-          d <- dplyr::rename(d, Value = dplyr::all_of(value_col))
-        } else if ("Mean" %in% names(d)) {
-          d <- dplyr::rename(d, Value = Mean)
-        } else if ("y" %in% names(d)) {
-          d <- dplyr::rename(d, Value = y)
-        }
-      }
+      cand_cmp <- dplyr::select(cand_df, -dplyr::any_of(c("Source", drop_cols)))
 
-      if (!is.null(source_label) && !"Source" %in% names(d)) {
-        d$Source <- source_label
-      }
-
-      dplyr::mutate(d, dplyr::across(dplyr::where(is.factor), as.character))
+      any(vapply(
+        existing_list,
+        function(ref_df) {
+          ref_cmp <- dplyr::select(
+            ref_df,
+            -dplyr::any_of(c("Source", drop_cols))
+          )
+          if (isTRUE(all.equal(cand_cmp, ref_cmp, check.attributes = FALSE))) {
+            return(TRUE)
+          }
+          shared <- intersect(names(cand_cmp), names(ref_cmp))
+          if (
+            all(c("Time", "Value") %in% shared) &&
+              all(names(cand_cmp) %in% names(ref_cmp))
+          ) {
+            diff_rows <- tryCatch(
+              suppressMessages(dplyr::anti_join(
+                cand_cmp,
+                ref_cmp,
+                by = shared
+              )),
+              error = function(e) NULL
+            )
+            if (!is.null(diff_rows) && nrow(diff_rows) == 0) return(TRUE)
+          }
+          FALSE
+        },
+        logical(1)
+      ))
     }
 
-    raw_datasets <- list()
+    datasets <- list()
+
     if (is.data.frame(p_obj$data) && nrow(p_obj$data) > 0) {
-      raw_datasets[[1]] <- p_obj$data
+      datasets[[1]] <- validate_and_clean_df(
+        p_obj$data,
+        layer_label = "plot$data"
+      )
     }
+
+    skip_geoms <- c(
+      "GeomRect",
+      "GeomText",
+      "GeomLabel",
+      "GeomHline",
+      "GeomVline",
+      "GeomAbline",
+      "GeomCustomAnn",
+      "GeomPolygon",
+      "GeomSf",
+      "GeomGLS",
+      "GeomLM"
+    )
 
     for (i in seq_along(p_obj$layers)) {
       lyr <- p_obj$layers[[i]]
       ld <- lyr$data
 
-      is_non_series_annot <- inherits(
-        lyr$geom,
-        c(
-          "GeomRect",
-          "GeomText",
-          "GeomLabel",
-          "GeomHline",
-          "GeomVline",
-          "GeomCustomAnn",
-          "GeomGLS",
-          "GeomLM"
-        )
-      )
+      if (
+        is.data.frame(ld) && nrow(ld) > 0 && !inherits(lyr$geom, skip_geoms)
+      ) {
+        # Skip standalone uncertainty-band layers that carry only ribbon/errorbar bounds
+        is_band_only <- inherits(
+          lyr$geom,
+          c("GeomRibbon", "GeomErrorbar", "GeomLinerange", "GeomPointrange")
+        ) &&
+          !any(c("Value", "Mean") %in% names(ld))
 
-      if (is.data.frame(ld) && nrow(ld) > 0 && !is_non_series_annot) {
-        is_dup <- any(vapply(raw_datasets, identical, logical(1), ld))
-        if (!is_dup) {
-          raw_datasets[[length(raw_datasets) + 1]] <- ld
+        if (!is_band_only) {
+          lbl <- paste0("layer ", i, " (", class(lyr$geom)[1], ")")
+          cand <- validate_and_clean_df(ld, layer_label = lbl)
+
+          if (
+            any(!is.na(cand$Value)) && !is_duplicate_dataset(cand, datasets)
+          ) {
+            datasets[[length(datasets) + 1]] <- cand
+          }
         }
       }
     }
 
-    if (length(raw_datasets) == 0) {
-      plot_df <- NULL
+    if (length(datasets) == 0) {
+      stop(
+        "`get_plot_stats()` does not support this plot type yet. ",
+        "No extractable data layers found containing required columns: ",
+        "Time, EPU, Var, Units, Value (or Mean).",
+        call. = FALSE
+      )
+    }
+
+    if (length(datasets) == 1 && is.null(series_labels)) {
+      df <- datasets[[1]]
     } else {
-      if (length(raw_datasets) == 1 && is.null(series_labels)) {
-        df <- normalize_layer_df(raw_datasets[[1]], source_label = NULL)
-      } else {
-        default_names <- c(
-          "primary",
-          paste0("overlay_", seq_len(max(0, length(raw_datasets) - 1)))
-        )
-        if (!is.null(series_labels)) {
-          idx <- seq_len(min(length(series_labels), length(default_names)))
-          default_names[idx] <- series_labels[idx]
+      default_names <- c(
+        "primary",
+        paste0("overlay_", seq_len(max(0, length(datasets) - 1)))
+      )
+      if (!is.null(series_labels)) {
+        idx <- seq_len(min(length(series_labels), length(default_names)))
+        default_names[idx] <- series_labels[idx]
+      }
+      names(datasets) <- default_names
+      df <- purrr::imap_dfr(datasets, function(d, src_nm) {
+        if (!"Source" %in% names(d)) {
+          d$Source <- src_nm
         }
-        names(raw_datasets) <- default_names
-        df <- purrr::imap_dfr(raw_datasets, normalize_layer_df)
-      }
-
-      fallback_var <- if (!is.null(var_arg)) var_arg else p_obj$labels$title
-      fallback_units <- if (!is.null(units_arg)) units_arg else p_obj$labels$y
-
-      if (
-        !"Var" %in% names(df) &&
-          is.character(fallback_var) &&
-          length(fallback_var) == 1 &&
-          nzchar(fallback_var)
-      ) {
-        df$Var <- fallback_var
-      }
-      if (!"EPU" %in% names(df) && !is.null(epu_arg)) {
-        df$EPU <- epu_arg
-      }
-      if (
-        !"Units" %in% names(df) &&
-          is.character(fallback_units) &&
-          length(fallback_units) == 1 &&
-          nzchar(fallback_units)
-      ) {
-        df$Units <- fallback_units
-      }
-
-      df <- dplyr::select(df, -dplyr::any_of(drop_cols))
-      core_cols <- intersect(
-        c("Time", "Var", "EPU", "Source", "Value", "Units"),
-        names(df)
-      )
-      plot_df <- dplyr::select(
-        df,
-        dplyr::all_of(core_cols),
-        dplyr::everything()
-      )
+        d
+      })
     }
+
+    # Drop any unpopulated (all-NA) Source / Var / EPU combinations
+    if ("Source" %in% names(df)) {
+      df <- df |>
+        dplyr::group_by(dplyr::across(dplyr::all_of(c(
+          "Source",
+          "Var",
+          "EPU"
+        )))) |>
+        dplyr::filter(any(!is.na(.data$Value))) |>
+        dplyr::ungroup()
+    }
+
+    plot_df <- df |>
+      dplyr::select(-dplyr::any_of(drop_cols)) |>
+      dplyr::relocate(dplyr::any_of(c(
+        "Time",
+        "Var",
+        "EPU",
+        "Source",
+        "Value",
+        "Units"
+      )))
 
     # -----------------------------------------------------------------------
     # PART B: Extract long-term and short-term trend statistics
@@ -357,14 +350,13 @@ get_plot_stats <- function(
       stats_df <- data.frame()
     } else {
       built_p <- ggplot2::ggplot_build(p_obj)
-
       panel_layout <- built_p$layout$layout
       facet_cols <- setdiff(
         names(panel_layout),
         c("PANEL", "ROW", "COL", "SCALE_X", "SCALE_Y")
       )
 
-      attach_facet_cols <- function(df, panel_id) {
+      attach_facet_cols <- function(d_stat, panel_id) {
         if (length(facet_cols) > 0 && !is.null(panel_id)) {
           meta <- panel_layout[
             panel_layout$PANEL == panel_id,
@@ -375,16 +367,15 @@ get_plot_stats <- function(
             meta,
             dplyr::across(dplyr::where(is.factor), as.character)
           )
-          df <- cbind(meta[rep(1, nrow(df)), , drop = FALSE], df)
-          rownames(df) <- NULL
+          d_stat <- cbind(meta[rep(1, nrow(d_stat)), , drop = FALSE], d_stat)
+          rownames(d_stat) <- NULL
         }
-        df
+        d_stat
       }
 
       stats_list <- list()
 
       for (layer_data in built_p$data) {
-        # Long-Term GLS stats
         if ("norm_aicc" %in% names(layer_data)) {
           gls_cols <- intersect(
             c(
@@ -426,7 +417,6 @@ get_plot_stats <- function(
           }
         }
 
-        # Short-Term LM Boot stats
         if ("pval_chi2" %in% names(layer_data)) {
           lm_cols <- intersect(
             c("PANEL", "group", "pval", "pval_chi2", "slope", "is_plotted"),
@@ -464,13 +454,7 @@ get_plot_stats <- function(
     list(data = plot_df, stats = stats_df)
   }
 
-  # Run extraction once, then compute 5-point summary on the final assembled dataset
-  core <- extract_core(
-    p_obj = p,
-    var_arg = var,
-    epu_arg = epu,
-    units_arg = units
-  )
+  core <- extract_core(p)
 
   list(
     data = core$data,

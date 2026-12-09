@@ -7,15 +7,14 @@
 summarize_plot_data(df)
 }
 \arguments{
-\item{df}{A standardized \code{data.frame} produced by \code{get_plot_info()}.}
+\item{df}{A standardized \code{data.frame} produced by \code{get_plot_stats()}.}
 }
 \value{
-A \code{data.frame} of summary statistics per grouping, or an empty \code{data.frame()}
-if \code{df} is empty or lacks numeric \code{Value} entries.
+A \code{data.frame} of summary statistics per grouping.
 }
 \description{
-Dynamically detects canonical (\code{Var}, \code{EPU}, \code{Source}, \code{Units}) and plot-specific
-categorical grouping columns in extracted plot data, returning a 5-point summary
+Groups standardized plot data by \code{Var}, \code{EPU}, \code{Source}, and any extra
+categorical columns (excluding \code{Units}), returning a 5-point summary
 (\code{min}, \code{q25}, \code{median}, \code{q75}, \code{max}) alongside \code{n}, \code{mean}, and \code{sd}.
 }
 \keyword{internal}
