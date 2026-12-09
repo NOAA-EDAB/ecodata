@@ -496,7 +496,10 @@ comparison_audit <- map_dfr(all_targets, function(tgt) {
 
 # 3. Side-by-Side Scorecard: Raw p$data vs. get_plot_data(p)
 valid_plots <- comparison_audit |>
-  filter(!is.na(call), !return_class %in% c("error", "character"))
+  filter(
+    !is.na(call),
+    !return_class %in% c("error", "character", "flextable", "list")
+  )
 
 scorecard <- tibble(
   Metric = c(
@@ -537,3 +540,10 @@ print(scorecard)
 
 # Save full side-by-side audit table
 readr::write_csv(comparison_audit, "ecodata_pdata_vs_get_plot_data_audit.csv")
+
+case2_issues <- comparison_audit |>
+  filter(pdata_flag2_ambig == T & gpd_flag2_ambig == T) |>
+  distinct(target, gpd_issues, gpd_issues, .keep_all = T) |>
+  select(target, call, gpd_issues, gpd_cols)
+
+write.csv(case2_issues, 'data-raw/ecodata_ambiguous_columns.csv')
