@@ -6,9 +6,9 @@ library(stars)
 raw.dir <- here::here("data-raw")
 
 # Chesapeake bay sst files from Ron
-ches_1_nc <- "ACSPOCW_SEASON-1_ANOMALY-2025vs2007-2024_MULTISAT_SST-NGT_CD_750M - Julie Reichert-Nguyen - NOAA Federal.nc4" #Winter
-ches_2_nc <- "ACSPOCW_SEASON-2_ANOMALY-2025vs2007-2024_MULTISAT_SST-NGT_CD_750M - Julie Reichert-Nguyen - NOAA Federal.nc4" #Spring
-ches_3_nc <- "ACSPOCW_SEASON-3_ANOMALY-2025vs2007-2024_MULTISAT_SST-NGT_CD_750M - Julie Reichert-Nguyen - NOAA Federal.nc4" #Summer
+ches_1_nc <- "REICHERT_WINTER_ANOMALY-2026vs2007-2025_MULTISAT_SST-NGT_CD_750M - Julie Reichert-Nguyen - NOAA Federal.nc4" #Winter
+ches_2_nc <- "REICHERT_SPRING_ANOMALY-2026vs2007-2025_MULTISAT_SST-NGT_CD_750M - Julie Reichert-Nguyen - NOAA Federal.nc4" #Spring
+ches_3_nc <- "REICHERT_SUMMER__ANOMALY-2026vs2007-2025_MULTISAT_SST-NGT_CD_750M - Julie Reichert-Nguyen - NOAA Federal.nc4" #Summer
 ches_4_nc <- "ACSPOCW_SEASON-4_ANOMALY-2025vs2007-2024_MULTISAT_SST-NGT_CD_750M - Julie Reichert-Nguyen - NOAA Federal.nc4" #Fall
 
 
@@ -41,10 +41,10 @@ get_ches_bay_sst <- function(save_clean = F) {
 
   ches_bay_sst <- r %>%
     dplyr::rename(
-      Winter = "sea_surface_subskin_temperature.anomaly.2025.minus.2007.2024.1",
-      Spring = "sea_surface_subskin_temperature.anomaly.2025.minus.2007.2024.2",
-      Summer = "sea_surface_subskin_temperature.anomaly.2025.minus.2007.2024.3",
-      Fall = "sea_surface_subskin_temperature.anomaly.2025.minus.2007.2024.4"
+      Winter = "sea_surface_subskin_temperature.anomaly.2026.minus.2007.2025.1",
+      Spring = "sea_surface_subskin_temperature.anomaly.2026.minus.2007.2025.2",
+      Summer = "sea_surface_subskin_temperature.anomaly.2026.minus.2007.2025.3",
+      Fall = "sea_surface_subskin_temperature.anomaly.2025.minus.2007.2024"
     ) %>%
     tidyr::pivot_longer(!c(x, y), names_to = "Season", values_to = "Value") %>%
     dplyr::rename(Longitude = "y", Latitude = "x", Var = "Season") %>%
