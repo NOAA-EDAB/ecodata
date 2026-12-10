@@ -7,6 +7,6 @@ test_that("'wind_port' is a tibble", {
 test_that("'wind_port' has acceptable column names", {
   expect_in(
     colnames(ecodata::wind_port),
-    c("Time", "Var", "Value", "EPU", "Units")
+    c("Time", "Var", "Value", "EPU", "Units", "State", "City")
   )
 })
