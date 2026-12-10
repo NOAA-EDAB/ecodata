@@ -4,7 +4,7 @@
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
-#' @param varName Character string. Zooplankton group ("Calfin", "Euph", "Smallcopesoe","Lgcopeall","Zoopvol","Smallcopeall")
+#' @param varName Character string. Zooplankton group ("Calfin", "Euph", "Smallcopesoe","Lgcalanoida", "Smcalanoida", "Total")
 #' @param plottype Character string. Zooplankton biomass index by region, or coastwide center of gravity ("index", "cog")
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
 #'
@@ -31,14 +31,25 @@ plot_zooplankton_index <- function(
         "Calfin",
         "Euph",
         "Smallcopesoe",
-        "Lgcopeall",
-        "Zoopvol",
-        "Smallcopeall"
+        "Lgcalanoida",
+        "Smcalanoida",
+        "Total"
       ))
   ) {
     stop(
-      "varName should be one of the following: either Calfin, Euph, Smallcopesoe, Lgcopeall, Zoopvol, Smallcopeall"
+      "varName should be one of the following: either Calfin, Euph, Smallcope Soe, Lgcalanoida, Smcalanoida, Total"
     )
+  }
+
+  # Recode existin varNames to match new dataset variables
+  if (varName == "Calfin") {
+    varName <- "Calanus Finmarchicus"
+  } else if (varName == "Euph") {
+    varName <- "Euphausiacea"
+  } else if (varName == "Total") {
+    varName <- "Total Abundance"
+  } else if (varName == "Smallcopesoe") {
+    varName <- "Smallcope Soe"
   }
 
   if (plottype == "index") {
@@ -52,8 +63,8 @@ plot_zooplankton_index <- function(
       dplyr::filter(
         Var %in%
           c(
-            paste("Fall", varName, "Abundance Index Estimate"),
-            paste("Spring", varName, "Abundance Index Estimate")
+            paste0("Log Abundance Index Estimate_Fall_", varName),
+            paste0("Log Abundance Index Estimate_Spring_", varName)
           ),
         EPU %in% filterEPUs
       ) |>
@@ -64,16 +75,17 @@ plot_zooplankton_index <- function(
       dplyr::filter(
         Var %in%
           c(
-            paste("Fall", varName, "Abundance Index Estimate"),
-            paste("Fall", varName, "Abundance Index Estimate SE"),
-            paste("Spring", varName, "Abundance Index Estimate"),
-            paste("Spring", varName, "Abundance Index Estimate SE")
+            paste0("Log Abundance Index Estimate_Fall_", varName),
+            paste0("Log Abundance Index Estimate SE_Fall_", varName),
+            paste0("Log Abundance Index Estimate_Spring_", varName),
+            paste0("Log Abundance Index Estimate SE_Spring_", varName)
           ),
         EPU %in% filterEPUs
       ) |>
       dplyr::group_by(EPU) |>
-      tidyr::separate(Var, into = c("Season", "A", "B", "C", "D", "Var")) |>
-      dplyr::mutate(Var = tidyr::replace_na(Var, "Mean")) |> #,
+      tidyr::separate(Var, c("Var", "Season", "Species"), sep = "_") |>
+      dplyr::mutate(Var = gsub("Log Abundance Index Estimate SE", "SE", Var)) |>
+      dplyr::mutate(Var = gsub("Log Abundance Index Estimate", "Mean", Var)) |>
       #max = as.numeric(Value)) |>
       tidyr::pivot_wider(names_from = Var, values_from = Value) |>
       dplyr::left_join(fix) |>
@@ -123,6 +135,11 @@ plot_zooplankton_index <- function(
           legend.title = ggplot2::element_blank()
         )
     }
+  } else {
+    # As of 12/08/2026, center of gravity plots are unavailable due to dataset overhaul. This stop should be removed when overhaul is complete.
+    stop(
+      "Center of gravity plots are being redesigned. Please use plottype = `index`"
+    )
   }
 
   if (plottype == "cog") {
@@ -191,8 +208,8 @@ attr(plot_zooplankton_index, "varName") <- c(
   "Calfin",
   "Euph",
   "Smallcopesoe",
-  "Lgcopeall",
-  "Zoopvol",
-  "Smallcopeall"
+  "Lgcalanoida",
+  "Smcalanoida",
+  "Total"
 )
-attr(plot_zooplankton_index, "plottype") <- c("index", "cog")
+attr(plot_zooplankton_index, "plottype") <- c("index") # As of 12/08/2026, "cog" was removed whilst undergoing an overhaul. Should be replaced upon completion.
