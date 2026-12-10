@@ -74,23 +74,23 @@ plot_wea_sound <- function(
       names = c("location", "Category")
     )
 
-  data$Category = factor(
+  data$Category <- factor(
     data$Category,
     levels = c("High", "Typical", "Low")
   )
 
   ### assign thresholds for plotting ----
-  thresholdsAllData = as.data.frame(quantile(
+  thresholdsAllData <- as.data.frame(quantile(
     wea_sound$Value,
     probs = c(0.01, 0.25, 0.5, 0.75, 0.99),
     na.rm = TRUE
   ))
-  colnames(thresholdsAllData) = "thresholds"
+  colnames(thresholdsAllData) <- "thresholds"
 
   quantThresholds <- thresholdsAllData |>
     dplyr::mutate(id = dplyr::row_number()) |>
     tidyr::pivot_wider(names_from = id, values_from = thresholds)
-  colnames(quantThresholds) = c("q01", "q25", "q50", "q75", "q99")
+  colnames(quantThresholds) <- c("q01", "q25", "q50", "q75", "q99")
 
   threshold_bands <- data.frame(
     Category = c("Low", "Typical", "High"),
@@ -99,7 +99,7 @@ plot_wea_sound <- function(
     fill = c("#99CCFF", "#CCCCCC", "#FF9999")
   )
 
-  threshold_bands$Category = factor(
+  threshold_bands$Category <- factor(
     threshold_bands$Category,
     levels = c("High", "Typical", "Low")
   )
