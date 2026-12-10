@@ -8,7 +8,7 @@ library(stringr)
 library(readxl)
 
 raw.dir <- here::here("data-raw")
-narw_csv <- "Linden_NARW_abundance_2025-10-01 - Daniel Linden - NOAA Federal.csv"
+narw_csv <- "Linden_NARW_abundance_2026-10-20 - Daniel Linden - NOAA Federal.csv"
 calves_csv <- "Linden_NARW_Calves_Observed_1990-present - Daniel Linden - NOAA Federal.csv"
 
 get_narw <- function(save_clean = F) {
