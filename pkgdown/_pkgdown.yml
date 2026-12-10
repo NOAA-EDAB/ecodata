@@ -71,6 +71,7 @@ reference:
     - wea_landings_rev
     - wind_dev_speed
     - wind_revenue
+    - wea_sound
   - title: "Megafauna Indicators"
     desc: "Data files containing megafauna indicators used in the State of the Ecosystem Reports"
     contents:

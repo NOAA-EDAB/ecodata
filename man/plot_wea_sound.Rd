@@ -21,7 +21,7 @@ locations, rendered either as a daily time series overlaid on quantile-based
 acoustic regime bands or as an annual stacked bar chart of category proportions.
 }
 \details{
-The function reads the \code{wea_sound} dataset directly from the global or package
+The function reads the \code{wea_sound} dataset directly from the package
 environment, parses \code{Time} into \code{Date} objects, and splits the \code{Var} string
 (\code{"<location>_<Category>"}) into \code{location} and \code{Category} (\code{"High"}, \code{"Typical"},
 \code{"Low"}).

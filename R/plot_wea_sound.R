@@ -7,7 +7,7 @@
 #' acoustic regime bands or as an annual stacked bar chart of category proportions.
 #'
 #' @details
-#' The function reads the `wea_sound` dataset directly from the global or package
+#' The function reads the `wea_sound` dataset directly from the package
 #' environment, parses `Time` into `Date` objects, and splits the `Var` string
 #' (`"<location>_<Category>"`) into `location` and `Category` (`"High"`, `"Typical"`,
 #' `"Low"`).
@@ -128,7 +128,7 @@ plot_wea_sound <- function(
       ggplot2::facet_wrap(~location, ncol = 2) +
       ggplot2::theme_bw() +
       ggplot2::theme(
-        legend.position = "right",
+        legend.position = "bottom",
         axis.title.x = ggplot2::element_blank(),
         axis.text = ggplot2::element_text(size = 10),
         axis.title.y = ggplot2::element_text(size = 12),
@@ -163,9 +163,10 @@ plot_wea_sound <- function(
       ggplot2::xlab("Year") +
       ggplot2::ylab("Proportion of days in each category") +
       ggplot2::theme(
-        legend.position = "right",
+        legend.position = "bottom",
         axis.title.x = ggplot2::element_blank(),
         axis.text = ggplot2::element_text(size = 10),
+        axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
         axis.title.y = ggplot2::element_text(size = 12),
         legend.text = ggplot2::element_text(size = 12),
         legend.title = ggplot2::element_blank()
