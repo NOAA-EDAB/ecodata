@@ -21,6 +21,6 @@ Ambient noise data at 2 locations in the Northwest Atlantic
 }
 \details{
 More information available at
-\url{https://noaa-edab.github.io/tech-doc.html}.
+\url{https://noaa-edab.github.io/tech-doc/wea_sound.html}.
 }
 \keyword{datasets}
