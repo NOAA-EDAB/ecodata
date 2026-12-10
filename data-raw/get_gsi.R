@@ -9,7 +9,7 @@ library(lubridate)
 library(readxl)
 
 raw.dir <- here::here("data-raw")
-gsi_xlsx <- "CHEN_T200-based_GSI_EN4_195401-202509_monthly - Zhuomin Chen.csv"
+gsi_xlsx <- "Chen_T200-based_GSI_EN4_195401-202608_monthly - Zhuomin (Jasmine) Chen.csv"
 get_gsi <- function(save_clean = F) {
   gsi <- read.csv(file.path(raw.dir, gsi_xlsx)) %>%
     dplyr::rename(
