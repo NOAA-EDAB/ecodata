@@ -11,7 +11,7 @@ library(tidyr)
 
 #Get raw
 raw.dir <- here::here("data-raw") #input raw
-slopewater_csv <- "fratantoni_slopewater_proportions - Paula Fratantoni - NOAA Federal.csv"
+slopewater_csv <- "fratantoni_slopewater_proportions.csv"
 get_slopewater <- function(save_clean = F) {
   d <- read.csv(file.path(raw.dir, slopewater_csv))
 
