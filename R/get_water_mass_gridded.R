@@ -57,7 +57,8 @@ get_water_mass_gridded <- function(save_clean = F) {
 
   water_mass_gridded <- stability_gridded |>
     dplyr::bind_rows(composite_gridded) |>
-    filter(!is.na(Value))
+    filter(!is.na(Value)) |>
+    tibble::as_tibble()
 
   if (save_clean) {
     usethis::use_data(water_mass_gridded, overwrite = T)
