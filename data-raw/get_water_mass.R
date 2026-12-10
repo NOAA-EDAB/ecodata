@@ -25,7 +25,7 @@ get_water_mass <- function(save_clean = F) {
       Var_Group = gsub('\\.', '_', Var_Group),
       Var = 'Monthly Percent Coverage',
       Time = as.Date(Time),
-      Units = 'percent'
+      Units = 'percent area'
     ) |>
     dplyr::select(Time, EPU, Var, Var_Group, Value, Units)
 
@@ -50,8 +50,9 @@ get_water_mass <- function(save_clean = F) {
           'std_num_masses_pixel' ~ 'Standard Deviation Number of Water Masses per Pixel'
       ),
       Units = dplyr::case_when(
-        Var == 'Mean Percent Dominant Water Mass' ~ 'percent',
-        Var == 'Standard Deviation Percent Dominant Water Mass' ~ 'percent',
+        Var == 'Mean Percent Dominant Water Mass' ~ 'percent area',
+        Var ==
+          'Standard Deviation Percent Dominant Water Mass' ~ 'percent area',
         Var == 'Mean Number of Water Masses per Pixel' ~ 'count',
         Var == 'Standard Deviation Number of Water Masses per Pixel' ~ 'count'
       ),
