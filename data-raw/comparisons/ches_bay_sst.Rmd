@@ -9,13 +9,13 @@ output:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 library(ecodata)
-library(ecodata25)
+library(ecodata26)
 library(dplyr)
 library(knitr)
 
 # Replace 'ches_bay_sst' with intended dataset
 dataset<-ecodata::ches_bay_sst
-dataset24<-ecodata25::ches_bay_sst
+dataset24<-ecodata26::ches_bay_sst
 
 # Define dataset-specific arguments for plot functions
 report<-list("MidAtlantic","NewEngland")
@@ -29,8 +29,8 @@ report<-list("MidAtlantic","NewEngland")
 ## `r paste(report[1])`
 ```{r, fig.show="hold", out.width="50%", echo=FALSE, message=FALSE, warning=FALSE}
 ecodata::plot_ches_bay_sst(report = report[1]) + 
-  ggplot2::ggtitle("SOE 2026") + ggplot2::theme(plot.title = ggplot2::element_text(size = 20))
+  ggplot2::ggtitle("SOE 2027") + ggplot2::theme(plot.title = ggplot2::element_text(size = 20))
 
-ecodata25::plot_ches_bay_sst(report = report[1]) + 
-  ggplot2::ggtitle("SOE 2025") + ggplot2::theme(plot.title = ggplot2::element_text(size = 20))
+ecodata26::plot_ches_bay_sst(report = report[1]) + 
+  ggplot2::ggtitle("SOE 2026") + ggplot2::theme(plot.title = ggplot2::element_text(size = 20))
 ```
