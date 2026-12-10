@@ -18,9 +18,9 @@ plot_comdat(
 
 \item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
 
-\item{varName}{Character string. Which Variable to plot ("landings", "revenue")}
+\item{varName}{Character string. Which Variable to plot ("landings", "revenue", "landings_guild", "revenue_guild")}
 
-\item{plottype}{Character string. Which plot ("total", "guild")}
+\item{plottype}{Character string. Which plot ("total", "managed_species", "proportion")}
 
 \item{NAFOyear}{Numeric value. Year that NAFO landings are separated.
 Defaults to 2019, as NAFO data was missing 2019-2021 in 2022.}
