@@ -2,19 +2,28 @@ library(tidyverse)
 library(readxl)
 
 raw.dir <- here::here("data-raw")
-energy_density_csv <- "2026_SOE_line_plot_data - Joseph Warren - NOAA Affiliate.csv"
+energy_density_csv <- "Fig1_2027SOE_shelf_wide_line_plot_data_Warren - Joseph Warren - NOAA Affiliate.csv"
 
 get_forage_energy_density <- function(save_clean = F) {
   energy_density <-
     read.csv(file.path(raw.dir, energy_density_csv)) %>%
     dplyr::mutate(
-      SPECIES = dplyr::recode(SPECIES, "Loligo" = "Loligo squid")
+      SPECIES = dplyr::recode(
+        SPECIES,
+        "alewife" = "Alewife",
+        "northern sand lance" = "Sand lance",
+        "Atlantic herring" = "Atl. Herring",
+        "silver hake" = "Silver hake",
+        "butterfish" = "Butterfish",
+        "Atlantic mackerel" = "Atl. Mackerel",
+        "Loligo" = "Loligo squid",
+        "Illex" = "Illex squid"
+      )
     ) %>%
-    dplyr::mutate(SPECIES = dplyr::recode(SPECIES, "Illex" = "Illex squid")) %>%
     dplyr::rename(
       Species = "SPECIES",
-      Energy.Density_Mean = "Energy.Density",
-      Energy.Density_SD = "StdDev.of.Energy.Density",
+      Energy.Density_Mean = "Energy_density",
+      Energy.Density_SD = "StdDev_of_Energy_density",
       Time = Year
     ) %>%
     dplyr::select(
