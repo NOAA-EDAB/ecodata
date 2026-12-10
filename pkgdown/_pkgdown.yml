@@ -140,6 +140,8 @@ reference:
     - seasonal_oisst_anom
     - seasonal_oisst_anom_gridded
     - slopewater
+    - water_mass
+    - water_mass_gridded
     - wcr
     - zoo_diversity
     - zoo_abundance_anom
