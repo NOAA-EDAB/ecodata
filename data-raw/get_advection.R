@@ -1,6 +1,6 @@
 # Processing Advection index
 raw.dir <- here::here("data-raw")
-adv_input <- "NEUS_AdvIdx - Laurel Smith - NOAA Federal.csv"
+adv_input <- "SOE_AdvIdx_2025 - Zhitao Yu - NOAA Federal.csv"
 
 get_advection <- function(save_clean = F) {
   advection <- read.csv(file.path(raw.dir, adv_input)) |>
