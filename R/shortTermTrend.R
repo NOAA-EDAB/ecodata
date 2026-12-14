@@ -17,8 +17,9 @@
 #'
 #'@export
 #'
-#'@return If slope is significantly different from 0 (p < 0.05), then a line of best fit is returned. Otherwise output
-#'is \code{NULL}.
+#'@return If bootstrapped AR1 slope is significant (\code{p < pValThreshold}), a solid line of best fit is returned.
+#'Otherwise, if an OLS linear fit is significant (\code{p < pValThreshold}), a dashed line of best fit is returned.
+#'Otherwise output is \code{NULL}.
 #'
 #'
 #'@examples
@@ -155,7 +156,7 @@ StatLM <- ggplot2::ggproto(
 
       if (nrow(data) < nlimit) {
         # too many NAs then exit
-        linear_ar1 <- data.frame(x = NA, y = NA, pValue = 1)
+        return(NULL)
       } else {
         xmax <- max(data$x)
         xmin <- xmax - n + 1
@@ -163,48 +164,52 @@ StatLM <- ggplot2::ggproto(
         # Linear model with AR1 error
         set.seed(1234)
         linear_ar1 <-
-          try(arfit::fit_real_data(dataUse, nBootSims = nBootSamples))
-        #print(linear_ar1$pValue)
-        if (is.na(linear_ar1$pValue)) {
-          return(
-            best_lm <- data.frame(
-              model = NA,
-              coefs.Intercept = NA,
-              coefs.time = NA,
-              coefs.time2 = NA,
-              pval = NA
-            )
+          try(
+            arfit::fit_real_data(dataUse, nBootSims = nBootSamples),
+            silent = TRUE
           )
-        }
       }
 
-      # pick out model. Either null (no trend) or alternative (trend)
-      if (linear_ar1$pValue <= pValThreshold) {
-        # Trend detected
+      ar1_ok <- !inherits(linear_ar1, "try-error") && !is.na(linear_ar1$pValue)
+
+      # Case 1: Bootstrapped AR1 p-value < pValThreshold -> solid line (linetype = 1)
+      if (ar1_ok && linear_ar1$pValue < pValThreshold) {
         dataNAs <- linear_ar1$data # arfit package returns data after padding for NAs
         coefs <- linear_ar1$alt$betaEst
         xMat <- as.matrix(cbind(rep(1, n), dataNAs$x)) # design matrix
-
-        # } else { # no trend
-        #   coefs <- linear_ar1$null$betaEst
-        #   xMat <- as.matrix(cbind(rep(1,n))) # design matrix
-        # }
-
-        # predict
-
         predy <- xMat %*% coefs
 
         newtime <- seq(xmin, xmax, length.out = n)
         fittedData <- data.frame(
           x = newtime,
           y = predy,
-          pval = linear_ar1$pValue
+          pval = linear_ar1$pValue,
+          linetype = 1
         )
 
-        #print(fittedData)
-
         return(fittedData)
+
+        # Case 2: Otherwise fit OLS -> dashed line (linetype = 2) if p < pValThreshold
+      } else if (nrow(dataUse) >= 3 && sum(!is.na(dataUse$y)) >= 3) {
+        ols_fit <- stats::lm(y ~ x, data = dataUse)
+        ols_pval <- summary(ols_fit)$coefficients["x", "Pr(>|t|)"]
+
+        if (!is.na(ols_pval) && ols_pval < pValThreshold) {
+          new_x <- seq(1, max(dataUse$x), length.out = n)
+          predy <- stats::predict(ols_fit, newdata = data.frame(x = new_x))
+          newtime <- seq(xmin, xmax, length.out = n)
+
+          fittedData <- data.frame(
+            x = newtime,
+            y = predy,
+            pval = ols_pval,
+            linetype = 2
+          )
+
+          return(fittedData)
+        }
       }
+      # Case 3: Neither < pValThreshold -> returns NULL (no line plotted)
     }
   }
 )
