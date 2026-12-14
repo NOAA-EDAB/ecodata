@@ -362,7 +362,6 @@ plot_comdat <- function(
   }
 
   ### add facets with if() ----
-
   if (plottype == "proportion") {
     if (stringr::str_detect(varName, "guild")) {
       p <- p + ggplot2::facet_grid(EPU ~ guild)
@@ -371,7 +370,9 @@ plot_comdat <- function(
     }
   } else if (report == "NewEngland" & plottype == "total") {
     if (stringr::str_detect(varName, "guild")) {
-      p <- p + ggplot2::facet_wrap(EPU ~ guild, scales = "free_y")
+      p <- p +
+        ggplot2::facet_grid(guild ~ EPU, scales = "free_y") +
+        ggplot2::theme(strip.text.y = ggplot2::element_text(size = 8))
     } else {
       p <- p + ggplot2::facet_wrap(~EPU)
     }
@@ -387,28 +388,6 @@ plot_comdat <- function(
       ggplot2::theme(
         axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
       )
-  }
-
-  if (report == "NewEngland" & plottype == "total") {
-    if (stringr::str_detect(varName, "guild")) {
-      p <- p +
-        ggplot2::facet_wrap(EPU ~ guild, scales = "free_y") +
-        ggplot2::theme(
-          axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
-        )
-    } else {
-      p <- p + ggplot2::facet_wrap(~EPU)
-    }
-  } else {
-    if (stringr::str_detect(varName, "guild")) {
-      p <- p + ggplot2::facet_wrap(~guild, scales = "free_y")
-      if (plottype == "total") {
-        p <- p +
-          ggplot2::theme(
-            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
-          )
-      }
-    }
   }
 
   return(p)
