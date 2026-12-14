@@ -27,6 +27,9 @@ plot_comdat <- function(
   # generate plot setup list (same for all plot functions)
   setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
 
+  # Dynamic label for council seafood ("MAFMC seafood" or "NEFMC seafood")
+  council_seafood_label <- paste(setup$council_abbr, "seafood")
+
   # which report? this may be bypassed for some figures
   if (report == "MidAtlantic") {
     filterEPUs <- c("MAB")
@@ -35,11 +38,9 @@ plot_comdat <- function(
   }
 
   ### colors
-  series.col2 <- c(
-    "Seafood Landings" = "indianred",
-    "Council Seafood" = "steelblue4",
-    "Total Landings" = "black",
-    "Revenue" = "black"
+  series.col2 <- stats::setNames(
+    c("indianred", "steelblue4", "black", "black"),
+    c("Seafood Landings", council_seafood_label, "Total Landings", "Revenue")
   )
 
   ### consolidated data wrangling to prep for plots ----
@@ -65,7 +66,7 @@ plot_comdat <- function(
         # "Other managed" is the species not managed by NE or Mid
         # https://github.com/NEFSC/READ_EDAB_SOE_Workflows/blob/main/R/comdat.R#L206
         # could be state managed or unmanaged
-        stringr::str_detect(Var, "Other managed") ~ "Not federally managed",
+        stringr::str_detect(Var, "Other managed") ~ "Other",
         TRUE ~ NA_character_
       ),
       guild = dplyr::case_when(
@@ -126,7 +127,7 @@ plot_comdat <- function(
       details == "Seafood Landings"
     ) |>
     dplyr::mutate(
-      details = "Council Seafood"
+      details = council_seafood_label
     )
 
   seafood_dat <- dplyr::bind_rows(
@@ -138,7 +139,7 @@ plot_comdat <- function(
       !is.na(managed_by),
       details == "Seafood Landings" |
         details == "Non-Seafood Landings" |
-        details == "Council Seafood"
+        details == council_seafood_label
     ) |>
     dplyr::group_by(Time, EPU, managed_by, details, guild) |>
     dplyr::summarise(total_value = sum(Value, na.rm = TRUE)) |>
@@ -148,7 +149,7 @@ plot_comdat <- function(
     dplyr::bind_rows(
       seafood_dat |>
         dplyr::filter(
-          details == "Seafood Landings" | details == "Council Seafood"
+          details == "Seafood Landings" | details == council_seafood_label
         ) |>
         dplyr::mutate(category = "Landings")
     ) |>
@@ -195,7 +196,7 @@ plot_comdat <- function(
     plt_dat <- plt_dat |>
       dplyr::filter(
         managed_by %in% council_filter,
-        details != "Council Seafood"
+        details != council_seafood_label
       )
 
     plt_title_ending <- paste0("of ", setup$council_abbr, "-managed species")
@@ -213,7 +214,7 @@ plot_comdat <- function(
       "JOINT" = "indianred",
       "MAFMC" = "darkolivegreen4",
       "NEFMC" = "steelblue4",
-      "Not federally managed" = "grey65"
+      "Other" = "grey65"
     )
   }
 
@@ -224,22 +225,45 @@ plot_comdat <- function(
   ### final data wrangling -- group and summarise, add hline value ----
   if (plottype == "proportion") {
     plt_dat <- plt_dat |>
-      dplyr::filter(!details %in% c("Council Seafood", "Seafood Landings"))
+      dplyr::filter(!details %in% c(council_seafood_label, "Seafood Landings"))
 
     if (stringr::str_detect(varName, "guild")) {
       totdat <- plt_dat |>
+        dplyr::group_by(Time, EPU, guild, managed_by) |>
+        dplyr::summarise(
+          Value = sum(Value, na.rm = TRUE),
+          .groups = "drop"
+        ) |>
         dplyr::group_by(Time, EPU, guild) |>
         dplyr::mutate(
           proportion = Value / sum(Value, na.rm = TRUE)
         ) |>
-        dplyr::ungroup()
+        dplyr::ungroup() |>
+        tidyr::complete(
+          Time,
+          EPU,
+          guild,
+          managed_by,
+          fill = list(proportion = 0)
+        )
     } else {
       totdat <- plt_dat |>
+        dplyr::group_by(Time, EPU, managed_by) |>
+        dplyr::summarise(
+          Value = sum(Value, na.rm = TRUE),
+          .groups = "drop"
+        ) |>
         dplyr::group_by(Time, EPU) |>
         dplyr::mutate(
           proportion = Value / sum(Value, na.rm = TRUE)
         ) |>
-        dplyr::ungroup()
+        dplyr::ungroup() |>
+        tidyr::complete(
+          Time,
+          EPU,
+          managed_by,
+          fill = list(proportion = 0)
+        )
     }
   } else {
     vars1 <- c("Time", "Var", "details")
@@ -337,7 +361,7 @@ plot_comdat <- function(
         y = proportion,
         fill = managed_by
       )) +
-      ggplot2::geom_col(width = 0.85) +
+      ggplot2::geom_area(position = "stack") +
       ggplot2::facet_wrap(~EPU) +
       ggplot2::scale_x_continuous(
         breaks = seq(1980, 2020, by = 10),
