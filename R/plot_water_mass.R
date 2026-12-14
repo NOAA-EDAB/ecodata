@@ -168,4 +168,9 @@ plot_water_mass <- function(
 }
 
 attr(plot_water_mass, "report") <- c("MidAtlantic", 'NewEngland')
-attr(plot_water_mass, "varName") <- c("coverage", "dominant", "number")
+attr(plot_water_mass, "varName") <- c(
+  "coverage",
+  "coverage_anomaly",
+  "dominant",
+  "number"
+)

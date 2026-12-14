@@ -16,7 +16,7 @@ plot_water_mass(
 
 \item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
 
-\item{varName}{Character string. Which variable to plot ('coverage','dominant','number')}
+\item{varName}{Character string. Which variable to plot ('coverage','coverage_anomaly','dominant','number')}
 
 \item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
 }
