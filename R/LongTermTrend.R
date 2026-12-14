@@ -8,15 +8,15 @@
 #'@param na.rm remove NAs
 #'@param show.legend show legend
 #'@param inherit.aes inherit aesthetics
-#'@param warn Conditional. If \code{TRUE}, a warning message will be returned when N < 30.
+#'@param warn Conditional. Retained for backwards compatibility.
 #'
 #'@param ... Other arguments may be passed to the stat, including fixed aesthetics.
 #'
 #'
 #'@export
 #'
-#'@return If slope is significantly different from 0 (p < 0.05), then a line of best fit is returned. Otherwise output
-#'is \code{NULL}.
+#'@return If time series length is at least 30 and OLS slope is significantly different from 0 (p < 0.05),
+#'then a line of best fit is returned. Otherwise output is \code{NULL}.
 #'
 #'
 #'@examples
@@ -112,10 +112,6 @@ StatGLS <- ggplot2::ggproto(
       #Fill in time steps if there are missing values
       tidyr::complete(x = tidyr::full_seq(min(data$x):max(data$x), 1))
 
-    if (warn & nrow(data) < 30) {
-      message("N < 30")
-    }
-
     #Model fitting -------------------------------------------------------
     constant_norm <-
       nlme::gls(y ~ 1, data = data, na.action = na.omit)
@@ -163,25 +159,6 @@ StatGLS <- ggplot2::ggproto(
       )
     }
 
-    # Polynomial model with normal error
-    # data$x2 <- data$x^2
-    # poly_norm <- nlme::gls(y ~ x + x2, data = data, na.action = na.omit)
-    #
-    # # Polynomial model with AR1 error
-    # poly_ar1 <-
-    #   try(nlme::gls(y ~ x + x2,
-    #                 data = data,
-    #                 correlation = nlme::corAR1(form = ~x),
-    #                 na.action = na.omit))
-    # if (class(poly_ar1) == "try-error"){
-    #   return(best_lm <- data.frame(model = NA,
-    #                                aicc  = NA,
-    #                                coefs..Intercept = NA,
-    #                                coefs.time = NA,
-    #                                coefs.time2 = NA,
-    #                                pval = NA))
-    # }
-
     # Calculate AICs for all models
     df_aicc <-
       data.frame(
@@ -203,8 +180,7 @@ StatGLS <- ggplot2::ggproto(
       )
 
     best_lm <- df_aicc %>%
-      #dplyr::filter(grepl("linear",model)) %>% #Select only linear models (removal of poly fit)
-      dplyr::filter(aicc == min(aicc)) #Select model with lowest AICc
+      dplyr::filter(model == "linear_norm") #Select OLS model for plotting decision
 
     if (best_lm$model == "linear_norm") {
       model <- linear_norm
@@ -212,7 +188,8 @@ StatGLS <- ggplot2::ggproto(
       model <- linear_ar1
     }
 
-    if (best_lm$pval < 0.05) {
+    # Still fits models above when N < 30, but only plots trendline when N >= 30 and OLS p < 0.05
+    if (nrow(data) >= 30 && best_lm$pval < 0.05) {
       newtime <- seq(min(data$x), max(data$x), length.out = length(data$x))
       newdata <- data.frame(x = newtime, x2 = newtime^2)
       lm_pred <- AICcmodavg::predictSE(model, newdata = newdata, se.fit = TRUE) #Get BLUE
