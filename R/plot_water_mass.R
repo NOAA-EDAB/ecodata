@@ -5,7 +5,7 @@
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
-#' @param varName Character string. Which variable to plot ('coverage','dominant','number')
+#' @param varName Character string. Which variable to plot ('coverage','coverage_anomaly','dominant','number')
 #'
 #' @return ggplot object
 #'
@@ -33,6 +33,10 @@ plot_water_mass <- function(
     filterVars <- 'Monthly Percent Coverage'
     plot_var <- 'Percent Coverage'
     plot_colors <- c(RColorBrewer::brewer.pal(8, 'Paired'), 'grey70')
+  } else if (varName == 'coverage_anomaly') {
+    filterVars <- 'Monthly Percent Coverage'
+    plot_var <- 'Percent Coverage Anomaly'
+    plot_colors <- c(RColorBrewer::brewer.pal(8, 'Paired'), 'grey70')
   } else if (varName == 'dominant') {
     filterVars <- c(
       'Mean Percent Dominant Water Mass',
@@ -56,7 +60,29 @@ plot_water_mass <- function(
   if (varName == 'coverage') {
     fix <- ecodata::water_mass |>
       dplyr::filter(EPU %in% filterEPUs & Var %in% filterVars) |>
-      dplyr::mutate(Var_Group = gsub('_', ' ', Var_Group))
+      dplyr::mutate(
+        Var_Group = gsub('_', ' ', Var_Group)
+      )
+  } else if (varName == 'coverage_anomaly') {
+    fix <- ecodata::water_mass |>
+      dplyr::filter(EPU %in% filterEPUs & Var %in% filterVars) |>
+      dplyr::mutate(
+        Var_Group = gsub('_', ' ', Var_Group),
+        Year = as.numeric(format(Time, format = "%Y")),
+        Month = as.numeric(format(Time, format = '%m'))
+      )
+
+    coverage_mean <- fix |>
+      dplyr::filter(Year %in% 2000:2025) |>
+      dplyr::group_by(Month, EPU, Var, Var_Group) |>
+      dplyr::summarise(Value_Mean = mean(Value, na.rm = T))
+
+    fix <- fix |>
+      dplyr::left_join(coverage_mean) |>
+      dplyr::mutate(Value_anom = Value - Value_Mean) |>
+      dplyr::group_by(Year, EPU, Var, Var_Group) |>
+      dplyr::summarise(Value_anom = mean(Value_anom, na.rm = T)) |>
+      dplyr::mutate(Units = 'percent area (anomaly)')
   } else {
     fix <- ecodata::water_mass |>
       dplyr::filter(EPU %in% filterEPUs & Var %in% filterVars) |>
@@ -84,12 +110,29 @@ plot_water_mass <- function(
       ggplot2::aes(x = Time, y = Value, fill = Var_Group)
     ) +
       ggplot2::geom_area(stat = 'identity', position = 'stack') +
-      ggplot2::scale_fill_manual(values = plot_colors) +
       ggplot2::ggtitle(plot_title) +
       ggplot2::ylab(fix$Units[1]) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::theme_ts() +
-      ecodata::theme_title()
+      ecodata::theme_title() +
+      ggplot2::scale_fill_manual(values = plot_colors) +
+      ggplot2::scale_color_manual(values = plot_colors) +
+      ggplot2::guides(fill = ggplot2::guide_legend(nrow = 3))
+  } else if (varName == 'coverage_anomaly') {
+    p <- ggplot2::ggplot(
+      data = fix,
+      ggplot2::aes(x = Year, y = Value_anom, fill = Var_Group)
+    ) +
+      ggplot2::geom_bar(stat = 'identity', position = 'stack') +
+      ggplot2::geom_hline(yintercept = 0, color = 'black') +
+      ggplot2::ggtitle(plot_title) +
+      ggplot2::ylab(fix$Units[1]) +
+      ggplot2::xlab(ggplot2::element_blank()) +
+      ecodata::theme_ts() +
+      ecodata::theme_title() +
+      ggplot2::scale_fill_manual(values = plot_colors) +
+      ggplot2::scale_color_manual(values = plot_colors) +
+      ggplot2::guides(fill = ggplot2::guide_legend(nrow = 3))
   } else {
     p <- ggplot2::ggplot(data = fix, ggplot2::aes(x = Time, y = Mean)) +
       ggplot2::annotate(
