@@ -116,66 +116,64 @@ StatGLS <- ggplot2::ggproto(
     constant_norm <-
       nlme::gls(y ~ 1, data = data, na.action = na.omit)
     constant_ar1 <-
-      try(nlme::gls(
-        y ~ 1,
-        data = data,
-        correlation = nlme::corAR1(form = ~x),
-        na.action = na.omit
-      ))
-    if (class(constant_ar1) == "try-error") {
-      return(
-        best_lm <- data.frame(
-          model = NA,
-          aicc = NA,
-          coefs..Intercept = NA,
-          coefs.time = NA,
-          coefs.time2 = NA,
-          pval = NA
-        )
+      try(
+        nlme::gls(
+          y ~ 1,
+          data = data,
+          correlation = nlme::corAR1(form = ~x),
+          na.action = na.omit
+        ),
+        silent = TRUE
       )
-    }
 
     # Linear model with normal error
     linear_norm <- nlme::gls(y ~ x, data = data, na.action = na.omit)
 
     # Linear model with AR1 error
     linear_ar1 <-
-      try(nlme::gls(
-        y ~ x,
-        data = data,
-        correlation = nlme::corAR1(form = ~x),
-        na.action = na.omit
-      ))
-    if (class(linear_ar1) == "try-error") {
-      return(
-        best_lm <- data.frame(
-          model = NA,
-          aicc = NA,
-          coefs..Intercept = NA,
-          coefs.time = NA,
-          coefs.time2 = NA,
-          pval = NA
-        )
+      try(
+        nlme::gls(
+          y ~ x,
+          data = data,
+          correlation = nlme::corAR1(form = ~x),
+          na.action = na.omit
+        ),
+        silent = TRUE
       )
-    }
 
-    # Calculate AICs for all models
+    ar1_ok <- !inherits(constant_ar1, "try-error") &&
+      !inherits(linear_ar1, "try-error")
+
+    # Calculate AICs for all models (preserving NA for AR1 if it failed to converge)
     df_aicc <-
       data.frame(
         model = c("linear_norm", "linear_ar1"),
-        aicc = c(AICcmodavg::AICc(linear_norm), AICcmodavg::AICc(linear_ar1)),
-        coefs = rbind(c(coef(linear_norm), NA), c(coef(linear_ar1), NA)),
-        # Calculate overall significance (need to use
-        # ML not REML for this)
+        aicc = c(
+          AICcmodavg::AICc(linear_norm),
+          if (ar1_ok) AICcmodavg::AICc(linear_ar1) else NA_real_
+        ),
+        coefs = rbind(
+          c(coef(linear_norm), NA),
+          if (ar1_ok) {
+            c(coef(linear_ar1), NA)
+          } else {
+            c(NA_real_, NA_real_, NA_real_)
+          }
+        ),
+        # Calculate overall significance (need to use ML not REML for this)
         pval = c(
           anova(
             update(constant_norm, method = "ML"),
             update(linear_norm, method = "ML")
           )$`p-value`[2],
-          anova(
-            update(constant_ar1, method = "ML"),
-            update(linear_ar1, method = "ML")
-          )$`p-value`[2]
+          if (ar1_ok) {
+            anova(
+              update(constant_ar1, method = "ML"),
+              update(linear_ar1, method = "ML")
+            )$`p-value`[2]
+          } else {
+            NA_real_
+          }
         )
       )
 
