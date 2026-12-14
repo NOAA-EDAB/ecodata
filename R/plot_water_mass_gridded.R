@@ -27,15 +27,42 @@ plot_water_mass_gridded <- function(
 
   fix <- ecodata::water_mass_gridded |>
     dplyr::filter(Var %in% filterVars)
+
+  this_year <- format(fix$Time, format = '%Y')[1]
   if (varName == 'stability') {
     fix <- fix |>
       dplyr::mutate(Value = as.numeric(Value))
   } else {
+    season_key <- data.frame(
+      month = month.name,
+      season = rep(c('Winter', 'Spring', 'Summer', 'Fall'), each = 3)
+    )
+    pick_seasonal_mass <- function(x, tie_label = "Well Mixed Regions") {
+      x <- x[!is.na(x)]
+      if (length(x) == 0) {
+        return(NA_character_)
+      }
+      if (length(x) == 1) {
+        return(x)
+      }
+
+      dup_idx <- anyDuplicated(x)
+      if (dup_idx > 0) {
+        x[dup_idx] # Appears 2 or 3 times in a 3-month season
+      } else {
+        tie_label # All values in the season are unique (1-1-1 tie, or 1-1 if 2 months)
+      }
+    }
+
     fix <- fix |>
       dplyr::mutate(
+        year = format(Time, format = '%Y'),
         month = format(Time, format = '%B'),
         month = factor(month, levels = intersect(month.name, month))
-      )
+      ) |>
+      dplyr::left_join(season_key) |>
+      dplyr::group_by(Longitude, Latitude, season, year, EPU) |>
+      dplyr::summarise(Value = pick_seasonal_mass(Value))
   }
 
   p <-
@@ -73,7 +100,7 @@ plot_water_mass_gridded <- function(
     ggplot2::ggtitle(paste0(
       filterVars,
       ': ',
-      format(fix$Time[1], format = '%Y')
+      this_year
     )) +
     ecodata::theme_title()
 
@@ -83,7 +110,7 @@ plot_water_mass_gridded <- function(
     plot_colors <- c(RColorBrewer::brewer.pal(8, 'Paired'), 'grey50')
     p <- p +
       ggplot2::scale_fill_manual(values = plot_colors, name = plot_units) +
-      ggplot2::facet_wrap(~month)
+      ggplot2::facet_wrap(~season, nrow = 2)
   }
 
   return(p)
