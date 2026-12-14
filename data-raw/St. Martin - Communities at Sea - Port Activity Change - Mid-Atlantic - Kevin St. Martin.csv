@@ -1,0 +1,166 @@
+"geargroup","com_port","com_state","port_lat","port_lon","baseline_fisherdays","recent_fisherdays","status","baseline_active_years","recent_active_years","baseline_start","baseline_end","recent_start","recent_end","trend_status","first_spatial_year","last_spatial_year","spatial_years"
+"dredge","atlantic.city_nj","nj",39.36416667,-74.42333333,777.25,1252.4,"Active in both periods",3,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","barnegat.light_nj","nj",39.7575,-74.10666667,0,10020.1,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","barnegat_nj","nj",39.75305556,-74.22333333,0,3124.4,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","beaufort_nc","nc",34.71805556,-76.66416667,3877.83333333333,624.2,"Active in both periods",4,4,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","belford_nj","nj",40.42583333,-74.08722222,99.75,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","brielle_nj","nj",40.10777778,-74.05694444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","cape.may_nj","nj",38.935,-74.90638889,34409.9166666667,11127.8,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","chincoteague_va","va",37.93305556,-75.37916667,444.333333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","engelhard_nc","nc",35.50944444,-75.99638889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","hampton_va","va",37.02972222,-76.34555556,11179.1666666667,1834.5,"Active in both periods",6,3,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","hobucken_nc","nc",35.24555556,-76.56944444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","islip_ny","ny",40.72972222,-73.21083333,74.1666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","long.beach_nj","nj",39.68555556,-74.14527778,15764.75,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","lowland_nc","nc",35.29888889,-76.56472222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","montauk_ny","ny",41.03583333,-71.955,287.333333333333,94.2,"Active in both periods",2,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","newport.news_va","va",36.97861111,-76.42833333,33748,1999.2,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","ocean.city_md","md",38.33638889,-75.08527778,1000.66666666667,341.8,"Active in both periods",2,2,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","oceanside_ny","ny",40.63861111,-73.64055556,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","oriental_nc","nc",35.03083333,-76.69333333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","other.atlantic_nj","nj",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","other.new.jersey_nj","nj",NA,NA,0,127.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","other.york_va","va",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","point.pleasant_nj","nj",40.08305556,-74.06861111,11395.3611111111,10481.2,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","seaford_va","va",37.19805556,-76.43333333,23415.5833333333,6262.36666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","virginia.beach_va","va",36.85277778,-75.97833333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","wanchese_nc","nc",35.8425,-75.63888889,485.166666666667,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","wildwood_nj","nj",38.99166667,-74.81527778,3020,840.4,"Active in both periods",5,4,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","atlantic.city_nj","nj",39.36416667,-74.42333333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","barnegat.light_nj","nj",39.7575,-74.10666667,0,2900,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","belford_nj","nj",40.42583333,-74.08722222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","cape.may_nj","nj",38.935,-74.90638889,87.25,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","center.moriches_ny","ny",40.80027778,-72.79027778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","chincoteague_va","va",37.93305556,-75.37916667,2783.25,1750.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","engelhard_nc","nc",35.50944444,-75.99638889,626.5,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","freeport_ny","ny",40.6575,-73.58361111,412.666666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","greenbackville_va","va",38.01138889,-75.39055556,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","hampton.bays_ny","ny",40.86888889,-72.51805556,3560.16666666667,2218.3,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","hatteras_nc","nc",35.21916667,-75.69055556,1758.08333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","islip_ny","ny",40.72972222,-73.21083333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","long.beach_nj","nj",39.68555556,-74.14527778,13694.1944444444,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","maurice.river_nj","nj",39.23166667,-75.02916667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","montauk_ny","ny",41.03583333,-71.955,1082.66666666667,1411.2,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","newport.news_va","va",36.97861111,-76.42833333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","ocean.city_md","md",38.33638889,-75.08527778,1409.83333333333,720.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","other.accomack_va","va",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","other.dare_nc","nc",NA,NA,0,613.8,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","other.suffolk_ny","ny",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","other.worcester_md","md",38.0421,-75.36006,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","point.lookout_ny","ny",40.59222222,-73.58111111,133.5,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","point.pleasant_nj","nj",40.08305556,-74.06861111,2777.83333333333,2142.7,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","sea.isle.city_nj","nj",39.15333333,-74.69333333,72.25,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","virginia.beach_va","va",36.85277778,-75.97833333,813.666666666667,1158.4,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","wachapreague_va","va",37.60416667,-75.69,167.666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","wanchese_nc","nc",35.8425,-75.63888889,2202.91666666667,2630.8,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","waretown_nj","nj",39.79138889,-74.19527778,1472.41666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","wildwood_nj","nj",38.99166667,-74.81527778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","atlantic.city_nj","nj",39.36416667,-74.42333333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","barnegat.light_nj","nj",39.7575,-74.10666667,0,947,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","beaufort_nc","nc",34.71805556,-76.66416667,46.3333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","belford_nj","nj",40.42583333,-74.08722222,13753.6666666667,4109.3,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","brooklyn_ny","ny",40.65,-73.95,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","cape.may_nj","nj",38.935,-74.90638889,253.833333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","chincoteague_va","va",37.93305556,-75.37916667,2242,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","east.hampton_ny","ny",40.96333333,-72.18527778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","engelhard_nc","nc",35.50944444,-75.99638889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","freeport_ny","ny",40.6575,-73.58361111,905.166666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","greenport_ny","ny",41.10333333,-72.35972222,1112.16666666667,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","hampton.bays_ny","ny",40.86888889,-72.51805556,23247.7222222222,14686.1,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","hampton_va","va",37.02972222,-76.34555556,370.166666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","islip_ny","ny",40.72972222,-73.21083333,19.8333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","long.beach_nj","nj",39.68555556,-74.14527778,153.833333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","mattituck_ny","ny",40.99111111,-72.53472222,696.916666666667,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","montauk_ny","ny",41.03583333,-71.955,46159.7777777778,29942.7,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","ocean.city_md","md",38.33638889,-75.08527778,4635.83333333333,1468.8,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","point.pleasant_nj","nj",40.08305556,-74.06861111,4083.25,4849.3,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","virginia.beach_va","va",36.85277778,-75.97833333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","wachapreague_va","va",37.60416667,-75.69,22.3333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","wanchese_nc","nc",35.8425,-75.63888889,280,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","wildwood_nj","nj",38.99166667,-74.81527778,140.833333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","bayboro_nc","nc",35.14277778,-76.77055556,74,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","beaufort_nc","nc",34.71805556,-76.66416667,5627.66666666667,2172.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","cape.may_nj","nj",38.935,-74.90638889,19844.0416666667,16508.9980952381,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","chincoteague_va","va",37.93305556,-75.37916667,2890.58333333333,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","engelhard_nc","nc",35.50944444,-75.99638889,2898.22222222222,1970.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","freeport_ny","ny",40.6575,-73.58361111,3909.83333333333,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","greenport_ny","ny",41.10333333,-72.35972222,2122.55555555556,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","hampton.bays_ny","ny",40.86888889,-72.51805556,19589.0833333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","hampton_va","va",37.02972222,-76.34555556,11381.4166666667,2247.5,"Active in both periods",6,4,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","hobucken_nc","nc",35.24555556,-76.56944444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","lowland_nc","nc",35.29888889,-76.56472222,563.333333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","montauk_ny","ny",41.03583333,-71.955,34635.5277777778,20889.7666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","newport.news_va","va",36.97861111,-76.42833333,7092.33333333333,921.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","norfolk_va","va",36.84666667,-76.28555556,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","ocean.city_md","md",38.33638889,-75.08527778,1053.66666666667,1699.6,"Active in both periods",3,2,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","oriental_nc","nc",35.03083333,-76.69333333,3203.08333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","other.cape.may_nj","nj",NA,NA,0,408.2,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","other.carteret_nc","nc",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","other.pamlico_nc","nc",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","point.lookout_ny","ny",40.59222222,-73.58111111,1677.83333333333,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","point.pleasant_nj","nj",40.08305556,-74.06861111,9592.63888888889,17632.5666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","swan.quarter_nc","nc",35.405,-76.33111111,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","vandemere_nc","nc",35.18388889,-76.66388889,288,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","wanchese_nc","nc",35.8425,-75.63888889,10621.75,171.8,"Active in both periods",6,1,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","wildwood_nj","nj",38.99166667,-74.81527778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","belford_nj","nj",40.42583333,-74.08722222,1216.75,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","belmar_nj","nj",40.17833333,-74.02222222,173.666666666667,302.5,"Active in both periods",5,4,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","brooklyn_ny","ny",40.65,-73.95,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","cape.may_nj","nj",38.935,-74.90638889,168.333333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","engelhard_nc","nc",35.50944444,-75.99638889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","freeport_ny","ny",40.6575,-73.58361111,421.166666666667,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","hampton.bays_ny","ny",40.86888889,-72.51805556,74,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","highlands_nj","nj",40.40361111,-73.99194444,126.333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","montauk_ny","ny",41.03583333,-71.955,1685.75,1326.6,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","neptune_nj","nj",40.20833333,-74.05833333,50.3333333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","ocean.city_md","md",38.33638889,-75.08527778,472.666666666667,259.2,"Active in both periods",6,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","other.monmouth_nj","nj",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","other.suffolk_ny","ny",NA,NA,2.5,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","point.pleasant_nj","nj",40.08305556,-74.06861111,903.333333333333,2376,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","sea.isle.city_nj","nj",39.15333333,-74.69333333,345.5,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","barnegat.light_nj","nj",39.7575,-74.10666667,0,11441.2333333333,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","hampton.bays_ny","ny",40.86888889,-72.51805556,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","long.beach_nj","nj",39.68555556,-74.14527778,3894.66666666667,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","montauk_ny","ny",41.03583333,-71.955,7388.33333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","ocean.city_md","md",38.33638889,-75.08527778,0,1387.11333333333,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","wanchese_nc","nc",35.8425,-75.63888889,0,488.273333333333,"Recent activity only",0,3,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","atlantic.city_nj","nj",39.36416667,-74.42333333,328.25,64.4,"Active in both periods",6,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","barnegat.light_nj","nj",39.7575,-74.10666667,0,126.2,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","belford_nj","nj",40.42583333,-74.08722222,19.5,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","brooklyn_ny","ny",40.65,-73.95,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","cape.may_nj","nj",38.935,-74.90638889,601.833333333333,962.9,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","chincoteague_va","va",37.93305556,-75.37916667,155.333333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","engelhard_nc","nc",35.50944444,-75.99638889,30,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","hampton.bays_ny","ny",40.86888889,-72.51805556,0,187,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","long.beach_nj","nj",39.68555556,-74.14527778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","montauk_ny","ny",41.03583333,-71.955,396,1140.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","newport.news_va","va",36.97861111,-76.42833333,38.5,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","norfolk_va","va",36.84666667,-76.28555556,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","ocean.city_md","md",38.33638889,-75.08527778,1628.5,354.1,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","other.atlantic_nj","nj",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","other.dare_nc","nc",NA,NA,0,176.2,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","other.virginia_va","va",NA,NA,7.66666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","point.lookout_ny","ny",40.59222222,-73.58111111,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","point.pleasant_nj","nj",40.08305556,-74.06861111,79,236,"Active in both periods",1,2,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","sea.isle.city_nj","nj",39.15333333,-74.69333333,603.666666666667,772.2,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","virginia.beach_va","va",36.85277778,-75.97833333,980.333333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","wachapreague_va","va",37.60416667,-75.69,58,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","wanchese_nc","nc",35.8425,-75.63888889,26.3333333333333,74.4,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","wildwood_nj","nj",38.99166667,-74.81527778,237.333333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","beaufort_nc","nc",34.71805556,-76.66416667,238.5,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","belford_nj","nj",40.42583333,-74.08722222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","cape.may_nj","nj",38.935,-74.90638889,2049.66666666667,963.6,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","other.cape.may_nj","nj",NA,NA,0,220.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"shrimptrawl","atlantic_nc","nc",34.88472222,-76.34083333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","bayboro_nc","nc",35.14277778,-76.77055556,333.666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","beaufort_nc","nc",34.71805556,-76.66416667,6119,189.2,"Active in both periods",5,1,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","engelhard_nc","nc",35.50944444,-75.99638889,2436.5,1077.4,"Active in both periods",5,4,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","hampton_va","va",37.02972222,-76.34555556,0,524.2,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","hobucken_nc","nc",35.24555556,-76.56944444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","lowland_nc","nc",35.29888889,-76.56472222,211.666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","newport.news_va","va",36.97861111,-76.42833333,0,173.8,"Recent activity only",0,3,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","oriental_nc","nc",35.03083333,-76.69333333,3441.5,321.8,"Active in both periods",6,2,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","other.dare_nc","nc",NA,NA,0,175.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","swan.quarter_nc","nc",35.405,-76.33111111,0,78.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","vandemere_nc","nc",35.18388889,-76.66388889,290.166666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1997,2024,27
+"shrimptrawl","wanchese_nc","nc",35.8425,-75.63888889,5332,45.2,"Active in both periods",4,1,2000,2005,2020,2024,"ok",1997,2024,27
