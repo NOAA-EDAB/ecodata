@@ -4,26 +4,27 @@
 \alias{get_plot_stats}
 \title{Extract standardized plot data, trend statistics, and summary metrics from an ecodata plot}
 \usage{
-get_plot_stats(p, drop_cols = c("hline"))
+get_plot_stats(
+  p,
+  drop_cols = c("hline"),
+  group_cols = ECODATA_GROUP_COLS,
+  metadata_cols = ECODATA_METADATA_COLS
+)
 }
 \arguments{
 \item{p}{A \code{ggplot} (or \code{ggarrange}) object returned by an \code{ecodata} plot function.}
 
 \item{drop_cols}{Character vector of internal plotting helper columns to strip
 from the extracted dataset. Default is \code{c("hline")}.}
+
+\item{group_cols}{Character vector of known grouping columns (defaults to \code{ECODATA_GROUP_COLS}).
+Columns explicitly mapped to discrete aesthetics or facets in \code{p} are automatically appended.}
+
+\item{metadata_cols}{Character vector of non-grouping metadata columns (defaults to \code{ECODATA_METADATA_COLS}).}
 }
 \value{
-A named \code{list} with three elements:
-\describe{
-\item{data}{A standardized \code{data.frame} ordered with \code{Time}, \code{Var}, \code{EPU}, \code{Source}, \code{Value}, \code{Units} first.}
-\item{stats}{A \code{data.frame} of long-term and short-term trend statistics (empty \code{data.frame()} if no trends were evaluated).}
-\item{summary}{A \code{data.frame} containing a 5-point summary (\code{min}, \code{q25}, \code{median}, \code{q75}, \code{max}, plus \code{n}, \code{mean}, \code{sd}) for each grouping in \code{data}.}
-}
+A named \code{list} with \code{data}, \code{stats}, and \code{summary}.
 }
 \description{
-Inspects a \code{ggplot} object—or attached \code{attr(p, "subplots")} on multi-panel
-\code{ggpubr::ggarrange} plots—requiring underlying data layers to contain at least
-\code{Time}, \code{EPU}, \code{Var}, \code{Units}, and \code{Value} (or \code{Mean}). Returns the standardized
-dataset, any long-term (\code{geom_gls}) or short-term (\code{geom_lm}) trend statistics,
-and a grouped 5-point summary.
+Extract standardized plot data, trend statistics, and summary metrics from an ecodata plot
 }
