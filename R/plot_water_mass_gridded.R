@@ -10,6 +10,8 @@
 plot_water_mass_gridded <- function(
   varName = 'stability'
 ) {
+  setup <- ecodata::plot_setup(shadedRegion = NULL, report = 'MidAtlantic')
+
   if (varName == 'stability') {
     filterVars <- c('Water mass stability')
     plot_units <- 'Stability (%)'
