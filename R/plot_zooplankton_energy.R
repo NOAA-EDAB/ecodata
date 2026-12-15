@@ -266,4 +266,9 @@ plot_zooplankton_energy <- function(
 }
 
 attr(plot_zooplankton_energy, "report") <- c("NewEngland")
-attr(plot_zooplankton_energy, "plottype") <- c("monthly", "year")
+attr(plot_zooplankton_energy, "plottype") <- c(
+  "monthly",
+  "year",
+  "seasonal",
+  "spaghetti"
+)
