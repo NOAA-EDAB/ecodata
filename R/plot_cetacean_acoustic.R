@@ -1,7 +1,56 @@
+#' Plot Monthly Cetacean Acoustic Presence by Region
+#'
+#' @description
+#' `plot_cetacean_acoustic()` generates a multi-panel acoustic scene plot depicting
+#' the seasonal (monthly) presence of six baleen and toothed whale species across
+#' regions, wrapping \code{\link[PAMscapes]{plotAcousticScene}} with custom `ecodata`
+#' styling and color palettes.
+#'
+#' @details
+#' The function reads the `cetacean_acoustic` dataset directly from the package or
+#' global environment and prepares it for \code{\link[PAMscapes]{plotAcousticScene}} by:
+#' \itemize{
+#'   \item Mapping six species codes (`"SPWH"`, `"HUWH"`, `"RIWH"`, `"SEWH"`,
+#'         `"FIWH"`, `"BLWH"`) to a 6-color `RColorBrewer` `"Set1"` palette.
+#'   \item Extracting distinct `sound_source_code` and `sound_source_name` pairs
+#'         to populate human-readable legend labels (wrapped to 15 characters).
+#'   \item Renaming `date` to `UTC` and `sound_source_code` to `species` as
+#'         required by `PAMscapes::plotAcousticScene()`, faceting by `region`, and
+#'         aggregating detections across years (`combineYears = TRUE`).
+#' }
+#'
+#' @return A `ggplot` object displaying monthly acoustic presence faceted by `region`,
+#'   with month abbreviations along the x-axis and a bottom species legend.
+#'
+#' @note
+#' \strong{Data & Color Alignment Notes:}
+#' \itemize{
+#'   \item Relies on an external/package dataset named `cetacean_acoustic` containing
+#'         at least `date`, `region`, `sound_source_code`, and `sound_source_name`.
+#' }
+#'
+#' @importFrom dplyr select distinct rename
+#' @importFrom ggplot2 scale_x_date theme_bw theme element_text element_blank
+#'   element_rect ylab xlab scale_fill_manual labs
+#' @importFrom PAMscapes plotAcousticScene
+#' @importFrom RColorBrewer brewer.pal
+#' @importFrom stringr str_wrap
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' # Generate monthly cetacean acoustic presence plot across regions
+#' p <- plot_cetacean_acoustic()
+#' print(p)
+#' }
+
 plot_cetacean_acoustic <- function() {
   speciesColors <- data.frame(
     species = c('SPWH', 'HUWH', 'RIWH', 'SEWH', 'FIWH', 'BLWH'),
-    color = c('#0D4C5B', '#CC79A7', '#E69F00', '#800000', '#009E73', '#08519c')
+    # color = c('#0D4C5B', '#CC79A7', '#E69F00', '#800000', '#009E73', '#08519c')
+    # RColorBrewer palette to go with ecodata best practices
+    color = RColorBrewer::brewer.pal(6, "Set1")
   )
 
   # get full species names to add to legend
@@ -14,9 +63,8 @@ plot_cetacean_acoustic <- function() {
   ## create plot
   plt <- PAMscapes::plotAcousticScene(
     cetacean_acoustic |>
-      ## TODO: this is probably wrong, just trying to test plot abilities
       dplyr::rename(
-        UTC = recording_usable_end_datetime,
+        UTC = date,
         species = sound_source_code
       ),
     facet = "region",
@@ -43,15 +91,12 @@ plot_cetacean_acoustic <- function() {
         fill = NA,
         size = 0.75
       ),
-      legend.title = ggplot2::element_blank()
+      legend.title = ggplot2::element_blank(),
+      legend.position = "bottom"
     ) +
     ggplot2::ylab(ggplot2::element_blank()) +
-    ggplot2::xlab("Time (Months)") +
+    ggplot2::xlab(ggplot2::element_blank()) +
     # ggplot2::guides(fill = ggplot2::guide_legend(title = "Species")) +
-    ggplot2::scale_fill_manual(
-      labels = species_codes_label |> stringr::str_wrap(15),
-      values = speciesColors$color
-    ) +
     ggplot2::labs(title = "Monthly Cetacean Presence")
   # plt
 
