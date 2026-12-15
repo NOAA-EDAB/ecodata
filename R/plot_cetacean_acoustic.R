@@ -46,6 +46,15 @@
 #' }
 
 plot_cetacean_acoustic <- function() {
+  # plot data
+  plt_data <- cetacean_acoustic |>
+    dplyr::rename(
+      UTC = Time,
+      species = Var_code,
+      presence = Var_presence
+    )
+
+  # color palette
   speciesColors <- data.frame(
     species = c('SPWH', 'HUWH', 'RIWH', 'SEWH', 'FIWH', 'BLWH'),
     # color = c('#0D4C5B', '#CC79A7', '#E69F00', '#800000', '#009E73', '#08519c')
@@ -54,20 +63,16 @@ plot_cetacean_acoustic <- function() {
   )
 
   # get full species names to add to legend
-  species_codes <- cetacean_acoustic |>
-    dplyr::select(sound_source_code, sound_source_name) |>
+  species_codes <- plt_data |>
+    dplyr::select(species, Var_name) |>
     dplyr::distinct()
-  species_codes_label <- species_codes$sound_source_name
-  names(species_codes_label) <- species_codes$sound_source_code
+  species_codes_label <- species_codes$Var_name
+  names(species_codes_label) <- species_codes$species
 
   ## create plot
   plt <- PAMscapes::plotAcousticScene(
-    cetacean_acoustic |>
-      dplyr::rename(
-        UTC = date,
-        species = sound_source_code
-      ),
-    facet = "region",
+    plt_data,
+    facet = "EPU",
     combineYears = TRUE,
     freqMap = speciesColors
   ) +
