@@ -441,6 +441,8 @@ summarize_plot_data <- function(df, group_cols) {
     return(data.frame())
   }
 
+  has_time <- "Time" %in% names(df_valid)
+
   grouped_df <- if (length(group_cols) > 0) {
     dplyr::group_by(df_valid, dplyr::across(dplyr::all_of(group_cols)))
   } else {
@@ -460,6 +462,14 @@ summarize_plot_data <- function(df, group_cols) {
         stats::sd(.data$Value, na.rm = TRUE)
       } else {
         NA_real_
+      },
+      recent_year = if (has_time) {
+        max(.data$Time, na.rm = T)
+      },
+      recent_value = if (has_time && any(!is.na(.data$Time))) {
+        .data$Value[which.max(.data$Time)]
+      } else {
+        dplyr::last(.data$Value)
       },
       .groups = "drop"
     ) |>
