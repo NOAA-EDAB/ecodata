@@ -2,19 +2,11 @@
 % Please edit documentation in R/get_plot_stats.R
 \name{summarize_plot_data}
 \alias{summarize_plot_data}
-\title{Compute 5-point summary statistics across detected plot groupings}
+\title{Compute 5-point summary across active ECODATA_GROUP_COLS}
 \usage{
-summarize_plot_data(df)
-}
-\arguments{
-\item{df}{A standardized \code{data.frame} produced by \code{get_plot_stats()}.}
-}
-\value{
-A \code{data.frame} of summary statistics per grouping.
+summarize_plot_data(df, group_cols)
 }
 \description{
-Groups standardized plot data by \code{Var}, \code{EPU}, \code{Source}, and any extra
-categorical columns (excluding \code{Units}), returning a 5-point summary
-(\code{min}, \code{q25}, \code{median}, \code{q75}, \code{max}) alongside \code{n}, \code{mean}, and \code{sd}.
+Compute 5-point summary across active ECODATA_GROUP_COLS
 }
 \keyword{internal}
