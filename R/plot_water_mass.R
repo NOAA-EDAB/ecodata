@@ -31,24 +31,28 @@ plot_water_mass <- function(
 
   if (varName == 'coverage') {
     filterVars <- 'Monthly Percent Coverage'
-    plot_var <- 'Percent Coverage'
+    plot_var <- 'Proportion of Area Coverage'
     plot_colors <- c(RColorBrewer::brewer.pal(8, 'Paired'), 'grey70')
+    plot_units <- 'Proportion'
   } else if (varName == 'coverage_anomaly') {
     filterVars <- 'Monthly Percent Coverage'
-    plot_var <- 'Percent Coverage Anomaly'
+    plot_var <- 'Proportion of Area Coverage Anomaly'
     plot_colors <- c(RColorBrewer::brewer.pal(8, 'Paired'), 'grey70')
+    plot_units <- 'Proportion (anomaly)'
   } else if (varName == 'dominant') {
     filterVars <- c(
       'Mean Percent Dominant Water Mass',
       'Standard Deviation Percent Dominant Water Mass'
     )
-    plot_var <- 'Percent Dominant Water Mass'
+    plot_var <- 'Proportion of Area in Dominant Water Mass'
+    plot_units <- 'Proportion'
   } else if (varName == 'number') {
     filterVars <- c(
       'Mean Number of Water Masses per Pixel',
       'Standard Deviation Number of Water Masses per Pixel'
     )
     plot_var <- 'Number of Water Masses'
+    plot_units <- 'Count'
   } else {
     stop('varName not found: choose one of "coverage", "dominant", "number"')
   }
@@ -98,6 +102,23 @@ plot_water_mass <- function(
       )
   }
 
+  if ('Var_Group' %in% colnames(fix)) {
+    fix$Var_Group <- factor(
+      fix$Var_Group,
+      levels = c(
+        'Sargasso Sea',
+        'Gulf Stream',
+        'Slope Sea',
+        'Shelfbreak transition',
+        'Mid Atlantic Shelf',
+        'Gulf of Maine',
+        'Scotian Shelf',
+        'Offshore Shelf',
+        'Well Mixed Regions'
+      )
+    )
+  }
+
   # code for generating plot object p
   # ensure that setup list objects are called as setup$...
   # e.g. fill = setup$shade.fill, alpha = setup$shade.alpha,
@@ -111,7 +132,7 @@ plot_water_mass <- function(
     ) +
       ggplot2::geom_area(stat = 'identity', position = 'stack') +
       ggplot2::ggtitle(plot_title) +
-      ggplot2::ylab(fix$Units[1]) +
+      ggplot2::ylab(plot_units) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::theme_ts() +
       ecodata::theme_title() +
@@ -126,7 +147,7 @@ plot_water_mass <- function(
       ggplot2::geom_bar(stat = 'identity', position = 'stack') +
       ggplot2::geom_hline(yintercept = 0, color = 'black') +
       ggplot2::ggtitle(plot_title) +
-      ggplot2::ylab(fix$Units[1]) +
+      ggplot2::ylab(plot_units) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::theme_ts() +
       ecodata::theme_title() +
@@ -151,7 +172,7 @@ plot_water_mass <- function(
       ggplot2::geom_point() +
       ggplot2::geom_line() +
       ggplot2::ggtitle(plot_title) +
-      ggplot2::ylab(fix$Units[1]) +
+      ggplot2::ylab(plot_units) +
       ggplot2::xlab(ggplot2::element_blank()) +
       ecodata::geom_gls() +
       ecodata::geom_lm(n = n) +
