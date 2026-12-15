@@ -61,14 +61,20 @@ plot_water_mass <- function(
   # optional code to wrangle ecodata object prior to plotting
   # e.g., calculate mean, max or other needed values to join below
 
+  fix <- ecodata::water_mass |>
+    dplyr::filter(EPU %in% filterEPUs & Var %in% filterVars)
+
+  if (varName != 'number') {
+    fix$Value <- fix$Value / 100
+  }
+
   if (varName == 'coverage') {
-    fix <- ecodata::water_mass |>
-      dplyr::filter(EPU %in% filterEPUs & Var %in% filterVars) |>
+    fix <- fix |>
       dplyr::mutate(
         Var_Group = gsub('_', ' ', Var_Group)
       )
   } else if (varName == 'coverage_anomaly') {
-    fix <- ecodata::water_mass |>
+    fix <- fix |>
       dplyr::filter(EPU %in% filterEPUs & Var %in% filterVars) |>
       dplyr::mutate(
         Var_Group = gsub('_', ' ', Var_Group),
@@ -88,8 +94,7 @@ plot_water_mass <- function(
       dplyr::summarise(Value_anom = mean(Value_anom, na.rm = T)) |>
       dplyr::mutate(Units = 'percent area (anomaly)')
   } else {
-    fix <- ecodata::water_mass |>
-      dplyr::filter(EPU %in% filterEPUs & Var %in% filterVars) |>
+    fix <- fix |>
       tidyr::pivot_wider(names_from = Var, values_from = Value) |>
       dplyr::rename(
         Mean = dplyr::starts_with('Mean '),
