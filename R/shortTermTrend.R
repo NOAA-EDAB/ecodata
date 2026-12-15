@@ -122,94 +122,15 @@ StatLM <- ggplot2::ggproto(
   "StatLM",
   ggplot2::Stat,
   required_aes = c("x", "y"),
-
   extra_params = c("n", "pValThreshold", "nBootSamples", "na.rm"),
   compute_group = function(data, scales, warn, n, pValThreshold, nBootSamples) {
-    ## Geom removes NAs from data. arfit needs full timeseries with NAs
-    # arfit pads the time series and returns this padded data set.
-    # the returned data set is used in plotting the fitted model
-    nlimit <- 7
-    if (n > nlimit) {
-      # find dimensions of the data and adjust n accordingly.
-      # Otherwise if n > nrow(data) fitted values get overwritten
-
-      if (n > nrow(data)) {
-        # Allows user to overshoot n and fit will be to whole time series
-        n <- nrow(data)
-      }
-
-      dataUse <- data |>
-        dplyr::arrange(x) |>
-        # Select last n years
-        dplyr::filter(x %in% (max(x) - (n - 1)):max(x)) |>
-        dplyr::mutate(x = x - min(x) + 1)
-
-      # print("########RAW##########")
-      # print(data)
-      # print((max(data$x)-(n-1)))
-      # print(max(data$x))
-      # print(data$x-min(data$x)+1)
-      #
-      # print("#######USE##########")
-      # print(dataUse)
-      # print("#######################")
-
-      if (nrow(data) < nlimit) {
-        # too many NAs then exit
-        return(NULL)
-      } else {
-        xmax <- max(data$x)
-        xmin <- xmax - n + 1
-
-        # Linear model with AR1 error
-        set.seed(1234)
-        linear_ar1 <-
-          try(
-            arfit::fit_real_data(dataUse, nBootSims = nBootSamples),
-            silent = TRUE
-          )
-      }
-
-      ar1_ok <- !inherits(linear_ar1, "try-error") && !is.na(linear_ar1$pValue)
-
-      # Case 1: Bootstrapped AR1 p-value < pValThreshold -> solid line (linetype = 1)
-      if (ar1_ok && linear_ar1$pValue < pValThreshold) {
-        dataNAs <- linear_ar1$data # arfit package returns data after padding for NAs
-        coefs <- linear_ar1$alt$betaEst
-        xMat <- as.matrix(cbind(rep(1, n), dataNAs$x)) # design matrix
-        predy <- xMat %*% coefs
-
-        newtime <- seq(xmin, xmax, length.out = n)
-        fittedData <- data.frame(
-          x = newtime,
-          y = predy,
-          pval = linear_ar1$pValue,
-          linetype = 1
-        )
-
-        return(fittedData)
-
-        # Case 2: Otherwise fit OLS -> dashed line (linetype = 2) if p < pValThreshold
-      } else if (nrow(dataUse) >= 3 && sum(!is.na(dataUse$y)) >= 3) {
-        ols_fit <- stats::lm(y ~ x, data = dataUse)
-        ols_pval <- summary(ols_fit)$coefficients["x", "Pr(>|t|)"]
-
-        if (!is.na(ols_pval) && ols_pval < pValThreshold) {
-          new_x <- seq(1, max(dataUse$x), length.out = n)
-          predy <- stats::predict(ols_fit, newdata = data.frame(x = new_x))
-          newtime <- seq(xmin, xmax, length.out = n)
-
-          fittedData <- data.frame(
-            x = newtime,
-            y = predy,
-            pval = ols_pval,
-            linetype = 2
-          )
-
-          return(fittedData)
-        }
-      }
-      # Case 3: Neither < pValThreshold -> returns NULL (no line plotted)
-    }
+    compute_trend_group(
+      data = data,
+      type = "short",
+      warn = warn,
+      n = n,
+      pValThreshold = pValThreshold,
+      nBootSamples = nBootSamples
+    )
   }
 )
