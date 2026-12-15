@@ -17,9 +17,9 @@ get_wea_sound <- function(save_clean = F) {
       Var = paste(location, Category, sep = "_"),
       Units = "Broadband SPL 10Hz - 10kHz"
     ) |>
-    dplyr::select(-c(Date, X, platform, year, effortS, Category, location)) |>
     dplyr::rename(Value = med_BB_10_10K) |>
-    tibble::as_tibble()
+    tibble::as_tibble() |>
+    dplyr::select(Time, Var, Value, Units)
 
   if (save_clean) {
     usethis::use_data(wea_sound, overwrite = T)

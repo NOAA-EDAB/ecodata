@@ -72,6 +72,12 @@ plot_wea_sound <- function(
       cols = Var,
       delim = "_",
       names = c("location", "Category")
+    ) |>
+    dplyr::mutate(
+      location = dplyr::case_when(
+        location == "COX01" ~ "Site Within Wind Energy Area",
+        location == "NS02" ~ "Site Adjacent to Wind Energy Area"
+      )
     )
 
   data$Category <- factor(
@@ -81,7 +87,7 @@ plot_wea_sound <- function(
 
   ### assign thresholds for plotting ----
   thresholdsAllData <- as.data.frame(quantile(
-    wea_sound$Value,
+    ecodata::wea_sound$Value,
     probs = c(0.01, 0.25, 0.5, 0.75, 0.99),
     na.rm = TRUE
   ))
@@ -112,8 +118,8 @@ plot_wea_sound <- function(
       ggplot2::geom_rect(
         data = threshold_bands,
         ggplot2::aes(
-          xmin = -Inf,
-          xmax = Inf,
+          xmin = min(data$Time),
+          xmax = max(data$Time),
           ymin = ymin,
           ymax = ymax,
           fill = Category
@@ -157,7 +163,8 @@ plot_wea_sound <- function(
       ) +
       ggplot2::coord_cartesian(expand = FALSE) +
       ggplot2::scale_x_continuous(
-        breaks = seq(min(plt_data$year), max(plt_data$year), by = 1)
+        breaks = seq(min(plt_data$year), max(plt_data$year), by = 1) |>
+          lubridate::make_date()
       ) +
       ggplot2::facet_wrap(~location, ncol = 2) +
       ggplot2::xlab("Year") +
