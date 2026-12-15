@@ -7,7 +7,7 @@ library(tidyr)
 raw.dir <- here::here("data-raw")
 
 # Define input files
-finfish_traits_csv <- "cwmtraits_forSOE.csv"
+finfish_traits_csv <- "alltraits_EPUscale - Bart DiFiore.csv"
 
 get_finfish_traits <- function(save_clean = F) {
   finfish_units <- data.frame(
@@ -41,13 +41,13 @@ get_finfish_traits <- function(save_clean = F) {
 
   finfish_traits <- read.csv(file.path(raw.dir, finfish_traits_csv)) |>
     tidyr::pivot_longer(
-      cols = -c(region, year, season),
+      cols = -c(epu, year, season),
       names_to = "Var",
       values_to = "Value"
     ) |>
     dplyr::left_join(finfish_units) |>
     dplyr::mutate(Var = paste0(season, "-", Var)) |>
-    dplyr::rename("Time" = "year", "EPU" = "region") |>
+    dplyr::rename("Time" = "year", "EPU" = "epu") |>
     dplyr::select(Time, Var, Value, EPU, Units)
 
   if (save_clean) {
