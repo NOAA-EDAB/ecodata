@@ -12,14 +12,14 @@ cetacean_acoustic_csv <- "CetaceanPAMData4plot.csv"
 
 get_cetacean_acoustic <- function(save_clean = F) {
   cetacean_acoustic <- read.csv(file.path(raw.dir, cetacean_acoustic_csv)) |>
-    dplyr::select(-X) |>
+    dplyr::select(-X, -sound_source_name) |>
     dplyr::rename(
       Time = date,
       EPU = region,
-      Var_code = sound_source_code,
-      Var_name = sound_source_name,
-      Var_presence = presence
-    )
+      Var = sound_source_code,
+      Value = presence
+    ) |>
+    tibble::as_tibble()
 
   if (save_clean) {
     usethis::use_data(cetacean_acoustic, overwrite = T)

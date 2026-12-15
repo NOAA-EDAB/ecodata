@@ -50,24 +50,28 @@ plot_cetacean_acoustic <- function() {
   plt_data <- cetacean_acoustic |>
     dplyr::rename(
       UTC = Time,
-      species = Var_code,
-      presence = Var_presence
+      species = Var,
+      presence = Value
+    ) |>
+    dplyr::mutate(
+      Var_name = dplyr::case_when(
+        species == "HUWH" ~ "Humpback Whale",
+        species == "FIWH" ~ "Fin Whale",
+        species == "RIWH" ~ "North Atlantic Right Whale",
+        species == "SEWH" ~ "Sei Whale",
+        species == "SPWH" ~ "Sperm Whale",
+        species == "BLWH" ~ "Blue Whale"
+      )
     )
 
   # color palette
   speciesColors <- data.frame(
-    species = c('SPWH', 'HUWH', 'RIWH', 'SEWH', 'FIWH', 'BLWH'),
+    species = unique(plt_data$species),
+    name = unique(plt_data$Var_name),
     # color = c('#0D4C5B', '#CC79A7', '#E69F00', '#800000', '#009E73', '#08519c')
     # RColorBrewer palette to go with ecodata best practices
     color = RColorBrewer::brewer.pal(6, "Set1")
   )
-
-  # get full species names to add to legend
-  species_codes <- plt_data |>
-    dplyr::select(species, Var_name) |>
-    dplyr::distinct()
-  species_codes_label <- species_codes$Var_name
-  names(species_codes_label) <- species_codes$species
 
   ## create plot
   plt <- PAMscapes::plotAcousticScene(
@@ -102,6 +106,10 @@ plot_cetacean_acoustic <- function() {
     ggplot2::ylab(ggplot2::element_blank()) +
     ggplot2::xlab(ggplot2::element_blank()) +
     # ggplot2::guides(fill = ggplot2::guide_legend(title = "Species")) +
+    ggplot2::scale_fill_manual(
+      labels = speciesColors$name |> stringr::str_wrap(15),
+      values = speciesColors$color
+    ) +
     ggplot2::labs(title = "Monthly Cetacean Presence")
   # plt
 
