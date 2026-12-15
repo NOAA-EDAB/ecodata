@@ -131,7 +131,10 @@ plot_zooplankton_energy <- function(
       ggplot2::facet_wrap(~season, nrow = 1) +
       ggplot2::scale_x_continuous(n.breaks = 3) +
       ggplot2::scale_y_continuous(transform = "log10") +
-      ggplot2::labs(x = "Year", y = expression(Energy ~ (kJ / 100 ~ m^3))) +
+      ggplot2::labs(
+        x = "Year",
+        y = expression("Mean Monthly Energy " ~ (kJ / 100 ~ m^3))
+      ) +
       ecodata::theme_ts() +
       ggplot2::theme(
         panel.grid = ggplot2::element_blank(),
