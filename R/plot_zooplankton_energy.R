@@ -4,7 +4,7 @@
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
-#' @param plottype Character string. Which plot ("monthly", "year", "spaghetti")
+#' @param plottype Character string. Which plot ("monthly", "year", "spaghetti", "seasonal")
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
 #'
 #' @return ggplot object
@@ -73,6 +73,62 @@ plot_zooplankton_energy <- function(
       ecodata::geom_gls() +
       ecodata::geom_lm(n = n) +
       ggplot2::facet_wrap(~month_name, nrow = 1) +
+      ggplot2::scale_x_continuous(n.breaks = 3) +
+      ggplot2::scale_y_continuous(transform = "log10") +
+      ggplot2::labs(x = "Year", y = expression(Energy ~ (kJ / 100 ~ m^3))) +
+      ecodata::theme_ts() +
+      ggplot2::theme(
+        panel.grid = ggplot2::element_blank(),
+        strip.background = ggplot2::element_blank(),
+        axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
+      ) +
+      ggplot2::ggtitle("GOM Zooplankton Energy Content")
+  }
+
+  if (plottype == "seasonal") {
+    season_dat <- dat |>
+      dplyr::mutate(
+        season = dplyr::case_when(
+          month %in% 1:3 ~ "Winter",
+          month %in% 4:6 ~ "Spring",
+          month %in% 7:9 ~ "Summer",
+          month %in% 10:12 ~ "Fall"
+        )
+      ) |>
+      dplyr::group_by(season, year) |>
+      dplyr::summarise(mean_e = mean(mean_energy)) |>
+      dplyr::ungroup() |>
+      tidyr::complete(
+        season,
+        year = full_seq(year, period = 1),
+        fill = list(mean_e = NA)
+      )
+
+    season_dat$season <- factor(
+      season_dat$season,
+      levels = c("Winter", "Spring", "Summer", "Fall")
+    )
+
+    season_means <- season_dat |>
+      dplyr::group_by(season) |>
+      dplyr::summarise(
+        mean_e = mean(mean_e, na.rm = TRUE),
+        .groups = "drop"
+      )
+
+    plt <- season_dat |>
+      ggplot2::ggplot(ggplot2::aes(x = year, y = mean_e / 1000)) +
+      ggplot2::geom_line(linewidth = 0.4) +
+      ggplot2::geom_hline(
+        data = season_means,
+        ggplot2::aes(yintercept = mean_e / 1000),
+        linewidth = setup$hline.size,
+        alpha = setup$hline.alpha,
+        linetype = setup$hline.lty
+      ) +
+      ecodata::geom_gls() +
+      ecodata::geom_lm(n = n) +
+      ggplot2::facet_wrap(~season, nrow = 1) +
       ggplot2::scale_x_continuous(n.breaks = 3) +
       ggplot2::scale_y_continuous(transform = "log10") +
       ggplot2::labs(x = "Year", y = expression(Energy ~ (kJ / 100 ~ m^3))) +
