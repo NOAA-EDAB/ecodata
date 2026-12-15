@@ -130,7 +130,10 @@ StatLM <- ggplot2::ggproto(
   extra_params = c("n", "pValThreshold", "nBootSamples", "na.rm"),
   compute_group = function(data, scales, warn, n, pValThreshold, nBootSamples) {
     # Helper to preserve NA stats in ggplot_build without plotting on fit/sample errors
-    pass_na_stats <- function(pval_override = NA_real_) {
+    pass_na_stats <- function(
+      pval_override = NA_real_,
+      n_years_val = NA_integer_
+    ) {
       valid_idx <- which(!is.na(data$y))[1]
       data.frame(
         x = if (nrow(data) > 0 && !is.na(valid_idx)) {
@@ -141,6 +144,7 @@ StatLM <- ggplot2::ggproto(
           NA_real_
         },
         y = if (nrow(data) > 0 && !is.na(valid_idx)) data$y[valid_idx] else 0,
+        n_years = n_years_val,
         is_sig = FALSE,
         is_plotted = FALSE,
         pval = pval_override,
@@ -167,9 +171,11 @@ StatLM <- ggplot2::ggproto(
         dplyr::filter(x %in% (max(x) - (n - 1)):max(x)) |>
         dplyr::mutate(x = x - min(x) + 1)
 
+      n_years <- sum(!is.na(dataUse$y))
+
       if (nrow(data) < nlimit) {
         # too many NAs then exit (preserving original pValue = 1 fallback)
-        return(pass_na_stats(pval_override = 1))
+        return(pass_na_stats(pval_override = 1, n_years_val = n_years))
       }
 
       xmax <- max(data$x)
@@ -183,7 +189,7 @@ StatLM <- ggplot2::ggproto(
       )
 
       if (inherits(linear_ar1, "try-error") || is.na(linear_ar1$pValue)) {
-        return(pass_na_stats())
+        return(pass_na_stats(n_years_val = n_years))
       }
 
       is_significant <- linear_ar1$pValue <= pValThreshold
@@ -198,6 +204,7 @@ StatLM <- ggplot2::ggproto(
       fittedData <- data.frame(
         x = newtime,
         y = predy,
+        n_years = n_years,
         is_sig = is_significant,
         is_plotted = is_significant,
         pval = linear_ar1$pValue,

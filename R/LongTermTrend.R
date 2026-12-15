@@ -117,6 +117,8 @@ StatGLS <- ggplot2::ggproto(
       #Fill in time steps if there are missing values
       tidyr::complete(x = tidyr::full_seq(min(data$x):max(data$x), 1))
 
+    n_years <- sum(!is.na(data$y))
+
     if (warn & nrow(data) < 30) {
       message("N < 30")
     }
@@ -127,6 +129,7 @@ StatGLS <- ggplot2::ggproto(
       data.frame(
         x = if (!is.na(valid_idx)) data$x[valid_idx] else data$x[1],
         y = if (!is.na(valid_idx)) data$y[valid_idx] else 0,
+        n_years = n_years,
         is_sig = FALSE,
         is_plotted = FALSE,
         is_autocorrelated = NA,
@@ -211,6 +214,7 @@ StatGLS <- ggplot2::ggproto(
     return(data.frame(
       x = data$x,
       y = lm_pred$fit,
+      n_years = n_years,
       is_sig = is_significant,
       is_plotted = is_significant,
       is_autocorrelated = sys_autocorrelated,
