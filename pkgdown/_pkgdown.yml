@@ -126,6 +126,7 @@ reference:
     - ches_bay_wq
     - chl_pp
     - cold_pool
+    - cold_pool_gridded
     - dissolved_oxygen
     - gsi
     - forage_anomaly
