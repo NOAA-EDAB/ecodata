@@ -41,7 +41,7 @@ plot_benthos_index <- function(
         Var %in%
           c(
             paste("Fall", varName, "Biomass Index Estimate"),
-            paste("Spring", varName, "Megabenthos Biomass Index Estimate")
+            paste("Spring", varName, "Biomass Index Estimate")
           ),
         EPU %in% filterEPUs
       ) |>
