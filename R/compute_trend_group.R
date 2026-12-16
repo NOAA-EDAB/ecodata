@@ -2,13 +2,13 @@
 #'
 #' @param data Data frame containing at least `x` and `y` columns.
 #' @param type Character. Either `"long"` (GLS normal + AR1) or `"short"` (AR1 bootstrap + OLS fallback).
-#' @param warn Logical. Retained for backwards compatibility.
+#' @param warn Logical. If `TRUE`, emits an informative warning when non-NA sample size is below threshold.
 #' @param n Numeric. Number of trailing years for short-term trend (default = 10).
 #' @param pValThreshold Numeric. Significance threshold for short-term trend (default = 0.05).
 #' @param nBootSamples Numeric. Number of bootstrap simulations for `arfit` (default = 499).
 #'
 #' @return A `data.frame` of fitted coordinates (`x`, `y`, plus `pval`/`linetype` for short-term),
-#'   or `NULL` if no significant trend is plotted.
+#'   or `NULL` if insufficient data or no significant trend is plotted.
 #' @keywords internal
 compute_trend_group <- function(
   data,
@@ -20,11 +20,35 @@ compute_trend_group <- function(
 ) {
   type <- match.arg(type)
 
+  if (is.null(data) || nrow(data) == 0 || all(is.na(data$x))) {
+    return(NULL)
+  }
+
+  # Long-term trend ("long") ------------------------------------------------
   if (type == "long") {
     `%>%` <- magrittr::`%>%`
     data <- data %>%
       dplyr::arrange(x) %>%
-      tidyr::complete(x = tidyr::full_seq(min(data$x):max(data$x), 1))
+      tidyr::complete(
+        x = tidyr::full_seq(
+          min(data$x, na.rm = TRUE):max(data$x, na.rm = TRUE),
+          1
+        )
+      )
+
+    n_valid <- sum(!is.na(data$y))
+    if (n_valid < 30) {
+      if (isTRUE(warn)) {
+        warning(
+          sprintf(
+            "Long-term trend (`geom_gls()`): skipping trend fit because only %d non-NA data point(s) are available (minimum 30 required).",
+            n_valid
+          ),
+          call. = FALSE
+        )
+      }
+      return(NULL)
+    }
 
     # Model fitting ---------------------------------------------------------
     constant_norm <- nlme::gls(y ~ 1, data = data, na.action = na.omit)
@@ -84,7 +108,7 @@ compute_trend_group <- function(
 
     model <- if (best_lm$model == "linear_norm") linear_norm else linear_ar1
 
-    if (nrow(data) >= 30 && best_lm$pval < 0.05) {
+    if (!is.na(best_lm$pval) && best_lm$pval < 0.05) {
       newtime <- seq(min(data$x), max(data$x), length.out = length(data$x))
       newdata <- data.frame(x = newtime, x2 = newtime^2)
       lm_pred <- AICcmodavg::predictSE(model, newdata = newdata, se.fit = TRUE)
@@ -96,7 +120,19 @@ compute_trend_group <- function(
 
   # Short-term trend ("short") ----------------------------------------------
   nlimit <- 7
+  n_req <- n
+
   if (n <= nlimit) {
+    if (isTRUE(warn)) {
+      warning(
+        sprintf(
+          "Short-term trend (`geom_lm(n = %s)`): skipping trend fit because requested window `n` must be > %d.",
+          as.character(n_req),
+          nlimit
+        ),
+        call. = FALSE
+      )
+    }
     return(NULL)
   }
 
@@ -104,17 +140,31 @@ compute_trend_group <- function(
     n <- nrow(data)
   }
 
+  xmax <- max(data$x, na.rm = TRUE)
+  xmin <- xmax - n + 1
+
   dataUse <- data |>
     dplyr::arrange(x) |>
-    dplyr::filter(x %in% (max(x) - (n - 1)):max(x)) |>
+    dplyr::filter(x %in% xmin:xmax) |>
     dplyr::mutate(x = x - min(x) + 1)
 
-  if (nrow(data) < nlimit) {
+  n_valid_short <- sum(!is.na(dataUse$y))
+  if (n_valid_short < nlimit) {
+    if (isTRUE(warn)) {
+      warning(
+        sprintf(
+          "Short-term trend (`geom_lm(n = %s)`): skipping trend fit because only %d non-NA data point(s) are available in window [%s, %s] (minimum %d required).",
+          as.character(n_req),
+          n_valid_short,
+          as.character(xmin),
+          as.character(xmax),
+          nlimit
+        ),
+        call. = FALSE
+      )
+    }
     return(NULL)
   }
-
-  xmax <- max(data$x)
-  xmin <- xmax - n + 1
 
   set.seed(1234)
   linear_ar1 <- try(
@@ -141,7 +191,7 @@ compute_trend_group <- function(
   }
 
   # Case 2: Otherwise fit OLS -> dashed line (linetype = 2) if p < pValThreshold
-  if (nrow(dataUse) >= 3 && sum(!is.na(dataUse$y)) >= 3) {
+  if (nrow(dataUse) >= 3 && n_valid_short >= 3) {
     ols_fit <- stats::lm(y ~ x, data = dataUse)
     ols_pval <- summary(ols_fit)$coefficients["x", "Pr(>|t|)"]
 

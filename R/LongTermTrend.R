@@ -105,7 +105,8 @@ StatGLS <- ggplot2::ggproto(
   "StatGLS",
   ggplot2::Stat,
   required_aes = c("x", "y"),
-  compute_group = function(data, scales, warn) {
+  extra_params = c("na.rm", "warn"),
+  compute_group = function(data, scales, warn = TRUE) {
     compute_trend_group(data = data, type = "long", warn = warn)
   }
 )

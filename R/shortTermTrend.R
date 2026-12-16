@@ -64,6 +64,7 @@ geom_lm <- function(
     params = list(
       n = n,
       na.rm = FALSE,
+      warn = warn,
       nBootSamples = nBootSamples,
       pValThreshold = pValThreshold,
       ...
@@ -75,8 +76,8 @@ geom_lm <- function(
 GeomLM <- ggplot2::ggproto(
   "GeomLM",
   ggplot2::Geom,
-  requird_aes = c("x", "y"),
-  extra_params = c("n", "na.rm", "pValThreshold", "nBootSamples"),
+  required_aes = c("x", "y"),
+  extra_params = c("n", "na.rm", "warn", "pValThreshold", "nBootSamples"),
 
   default_aes = ggplot2::aes(
     size = 2,
@@ -122,8 +123,15 @@ StatLM <- ggplot2::ggproto(
   "StatLM",
   ggplot2::Stat,
   required_aes = c("x", "y"),
-  extra_params = c("n", "pValThreshold", "nBootSamples", "na.rm"),
-  compute_group = function(data, scales, warn, n, pValThreshold, nBootSamples) {
+  extra_params = c("n", "pValThreshold", "nBootSamples", "na.rm", "warn"),
+  compute_group = function(
+    data,
+    scales,
+    warn = TRUE,
+    n = 10,
+    pValThreshold = 0.05,
+    nBootSamples = 499
+  ) {
     compute_trend_group(
       data = data,
       type = "short",
