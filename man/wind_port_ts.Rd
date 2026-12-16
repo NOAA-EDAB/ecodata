@@ -10,11 +10,11 @@ Data set contains 1973 rows and 8 columns
 \itemize{
 \item Time: Year
 \item EPU: Ecological Production Unit (EPU) where fishing community is located.
-\item City_State: City and state where the fishing community is located.
-\item Var_opp: Whether the fishing community derives more than 50\% of its revenue and landings within the Var_lease area from species managed by the opposite region's council
-\item Var_demo: Demographics status, based on census data
-\item Var_gent: Gentrification status, based on census data
-\item Var_lease: The group of leases
+\item Var: City and state where the fishing community is located.
+\item Var_Opp: Whether the fishing community derives more than 50\% of its revenue and landings within the Var_lease area from species managed by the opposite region's council
+\item Var_Demo: Demographics status, based on census data
+\item Var_Gent: Gentrification status, based on census data
+\item Var_Lease: The group of leases
 \item Value: Proportion of fishing community revenue from lease area
 }
 }

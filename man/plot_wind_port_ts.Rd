@@ -39,7 +39,7 @@ Depending on \code{plottype}, the function subsets and formats the input data as
 selects the top 10 ports ranked by highest single-year revenue percentage,
 and generates a region-specific title.
 \item \strong{\code{"opposite_region"}}: Filters for landings flagged as originating from
-species managed by the opposite region (\code{Var_opp == TRUE}) within the
+species managed by the opposite region (\code{Var_Opp == TRUE}) within the
 selected lease category, displaying all matching ports.
 }
 Port labels formatted as \code{"CITY, ST"} are automatically converted to title case

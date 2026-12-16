@@ -13,7 +13,7 @@
 #'         selects the top 10 ports ranked by highest single-year revenue percentage,
 #'         and generates a region-specific title.
 #'   \item **`"opposite_region"`**: Filters for landings flagged as originating from
-#'         species managed by the opposite region (`Var_opp == TRUE`) within the
+#'         species managed by the opposite region (`Var_Opp == TRUE`) within the
 #'         selected lease category, displaying all matching ports.
 #' }
 #' Port labels formatted as `"CITY, ST"` are automatically converted to title case
@@ -81,13 +81,13 @@ plot_wind_port_ts <- function(
     plt_dat <- data |>
       dplyr::filter(
         EPU == region_name,
-        Var_lease == lease_cat
+        Var_Lease == lease_cat
       )
   } else if (plottype == "opposite_region") {
     plt_dat <- data |>
       dplyr::filter(
-        Var_opp == TRUE,
-        Var_lease == lease_cat
+        Var_Opp == TRUE,
+        Var_Lease == lease_cat
       )
   }
 
@@ -95,44 +95,44 @@ plot_wind_port_ts <- function(
   ## this has to be done before 0 padding
   plt_dat <- plt_dat |>
     dplyr::mutate(
-      City_State = ifelse(
-        !is.na(Var_gent),
-        paste(City_State, "\u25B2"),
-        City_State
+      Var = ifelse(
+        !is.na(Var_Gent),
+        paste(Var, "\u25B2"),
+        Var
       )
     ) |>
     dplyr::mutate(
-      City_State = ifelse(
-        !is.na(Var_demo),
-        paste(City_State, "\u25CF"),
-        City_State
+      Var = ifelse(
+        !is.na(Var_Demo),
+        paste(Var, "\u25CF"),
+        Var
       )
     ) |>
-    # Pad missing Time x City_State combinations with NAs for plotting
+    # Pad missing Time x Var combinations with NAs for plotting
     tidyr::complete(
       Time = tidyr::full_seq(Time, period = 1),
-      City_State,
+      Var,
       fill = list(Value = NA)
     )
 
   # pad0 <- expand.grid(
   #   Time = unique(plt_dat$Time),
-  #   City_State = unique(plt_dat$City_State)
+  #   Var = unique(plt_dat$Var)
   # )
   #
   # plt_dat <- plt_dat |>
-  #   dplyr::full_join(pad0, by = c("Time", "City_State")) |>
+  #   dplyr::full_join(pad0, by = c("Time", "Var")) |>
   #   dplyr::arrange(Time)
 
   ordered_ports <- plt_dat |>
     dplyr::arrange(-Value) |>
-    dplyr::pull(City_State) |>
+    dplyr::pull(Var) |>
     unique()
 
   # For standard plot, restrict to top 10 ports
   if (plottype == "standard") {
     plt_dat <- plt_dat |>
-      dplyr::filter(City_State %in% ordered_ports[1:10])
+      dplyr::filter(Var %in% ordered_ports[1:10])
 
     new_reg <- ifelse(report == "MidAtlantic", "Mid-Atlantic", "New England")
 
@@ -148,8 +148,8 @@ plot_wind_port_ts <- function(
     )
   }
 
-  gent <- nrow(plt_dat |> dplyr::filter(Var_gent == 1)) > 0
-  demo <- nrow(plt_dat |> dplyr::filter(Var_demo == 1)) > 0
+  gent <- nrow(plt_dat |> dplyr::filter(Var_Gent == 1)) > 0
+  demo <- nrow(plt_dat |> dplyr::filter(Var_Demo == 1)) > 0
 
   cap <- dplyr::case_when(
     gent & !demo ~ "\u25B2 Med-High to High Gentrification",
@@ -161,14 +161,14 @@ plot_wind_port_ts <- function(
 
   plt <- plt_dat |>
     dplyr::mutate(
-      Var_lease = Var_lease |>
+      Var_Lease = Var_Lease |>
         stringr::str_replace(", ", " with ")
     ) |>
     ## plot
     ggplot2::ggplot(ggplot2::aes(
       x = Time,
       y = Value,
-      color = City_State
+      color = Var
     )) +
     ggplot2::geom_line() +
     ggplot2::geom_point(size = 3) +

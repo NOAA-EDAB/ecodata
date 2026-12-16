@@ -9,28 +9,29 @@ get_wind_port_ts <- function(save_clean = F) {
   # import data
   wind_port_ts <- read.csv(file.path(raw.dir, wind_port_csv)) |>
     tibble::as_tibble() |>
-    dplyr::rename(Time = YEAR, City_State = PORT_STATE) |>
+    dplyr::rename(Time = YEAR, Var = PORT_STATE) |>
     dplyr::mutate(
       EPU = dplyr::case_when(
         region == "MidAtlantic" ~ "MAB",
         region == "NewEngland" ~ "NE"
-      )
+      ),
+      Units = "proportion of fishing revenue from lease areas"
     ) |>
     dplyr::rename(
-      Var_opp = opp_region,
-      Var_demo = Demographics,
-      Var_gent = Gent,
-      Var_lease = lease_status,
+      Var_Opp = opp_region,
+      Var_Demo = Demographics,
+      Var_Gent = Gent,
+      Var_Lease = lease_status,
       Value = percent
     ) |>
     dplyr::select(
       Time,
       EPU,
-      City_State,
-      Var_opp,
-      Var_demo,
-      Var_gent,
-      Var_lease,
+      Var,
+      Var_Opp,
+      Var_Demo,
+      Var_Gent,
+      Var_Lease,
       Value
     )
 
