@@ -3,7 +3,7 @@
 \docType{data}
 \name{cetacean_acoustic}
 \alias{cetacean_acoustic}
-\title{Cold pool index}
+\title{Cetacean acoustic detections}
 \format{
 A data set containing 28888 rows and 4 columns.
 
@@ -19,7 +19,7 @@ A data set containing 28888 rows and 4 columns.
 cetacean_acoustic
 }
 \description{
-The cold pool is an area of relatively cold bottom water that forms on the US northeast shelf in the Mid-Atlantic Bight.
+Cetacean acoustic detections at sites in the Northwest Atlantic
 }
 \details{
 More information available at \url{https://noaa-edab.github.io/tech-doc/cetacean_acoustic.html}

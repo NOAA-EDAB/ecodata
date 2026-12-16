@@ -1,6 +1,6 @@
-#' Cold pool index
+#' Cetacean acoustic detections
 #'
-#'The cold pool is an area of relatively cold bottom water that forms on the US northeast shelf in the Mid-Atlantic Bight.
+#' Cetacean acoustic detections at sites in the Northwest Atlantic
 #'
 #' @format A data set containing 28888 rows and 4 columns.
 #'
