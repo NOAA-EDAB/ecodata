@@ -12,6 +12,13 @@ ECODATA_GROUP_COLS <- c(
   "Stock"
 )
 
+#' Match column names against ECODATA_GROUP_COLS case-insensitively
+#' @noRd
+match_group_cols <- function(col_names, known = ECODATA_GROUP_COLS) {
+  matched <- col_names[tolower(col_names) %in% tolower(known)]
+  matched[order(match(tolower(matched), tolower(known)))]
+}
+
 #' Safely extract variable symbols from quosures, formulas, strings, or expressions
 #' @noRd
 safe_extract_vars <- function(x) {
@@ -197,10 +204,14 @@ warn_plotting_standards <- function(p_obj, label = "plot") {
 
   if (is.data.frame(p_obj$data)) {
     mapped_in_df <- intersect(unique(mapped_syms), names(p_obj$data))
-    unlisted_grps <- setdiff(
-      mapped_in_df,
-      c(ECODATA_GROUP_COLS, "Time", "Value", "Mean", "Units")
-    )
+    allowed_lower <- tolower(c(
+      ECODATA_GROUP_COLS,
+      "Time",
+      "Value",
+      "Mean",
+      "Units"
+    ))
+    unlisted_grps <- mapped_in_df[!tolower(mapped_in_df) %in% allowed_lower]
     if (length(unlisted_grps) > 0) {
       warning(
         sprintf(
@@ -243,7 +254,7 @@ validate_plot_df <- function(df, drop_cols = c("hline"), label = "plot") {
   }
   df$Value <- suppressWarnings(as.numeric(df$Value))
 
-  active_groups <- intersect(ECODATA_GROUP_COLS, names(df))
+  active_groups <- match_group_cols(names(df))
 
   df |>
     dplyr::mutate(dplyr::across(dplyr::where(is.factor), as.character)) |>
@@ -531,13 +542,13 @@ get_plot_stats <- function(p, drop_cols = c("hline")) {
     }
 
     plot_df <- validate_plot_df(p_obj$data, drop_cols = drop_cols, label = lbl)
-    group_cols <- intersect(ECODATA_GROUP_COLS, names(plot_df))
+    group_cols <- match_group_cols(names(plot_df))
     stats_df <- extract_trend_stats(p_obj, plot_df, group_cols)
     list(data = plot_df, stats = stats_df)
   }
 
   core <- extract_one(p, lbl = "plot")
-  group_cols <- intersect(ECODATA_GROUP_COLS, names(core$data))
+  group_cols <- match_group_cols(names(core$data))
 
   list(
     data = core$data,
