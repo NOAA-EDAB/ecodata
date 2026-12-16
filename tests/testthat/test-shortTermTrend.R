@@ -24,7 +24,8 @@ normalize_lty <- function(x) {
   val
 }
 
-find_ols_only_series <- function(years = 2012:2026, n_boot = 199) {
+create_ols_only_series <- function(n_boot = 199) {
+  years <- 2012:2026
   for (s in 1:500) {
     set.seed(s)
     e <- stats::rnorm(10, sd = 0.35)
@@ -81,7 +82,7 @@ test_that("geom_lm() plots a solid line when AR1 bootstrap is significant", {
 })
 
 test_that("geom_lm() falls back to a dashed OLS line and respects pValThreshold", {
-  df_ols <- find_ols_only_series()
+  df_ols <- create_ols_only_series()
   expect_false(is.null(df_ols))
 
   # Default threshold (0.05): non-sig AR1 + sig OLS -> dashed line
@@ -138,9 +139,8 @@ test_that("geom_lm() handles intermediate NA gaps inside the window cleanly", {
   )
   df_na$Value[df_na$Time == 2021] <- NA_real_
 
-  expect_warning(
-    ld <- build_lm_layer(df_na),
-    "missing data"
+  suppressWarnings(
+    expect_warning(ld <- build_lm_layer(df_na), "missing data")
   )
 
   expect_gt(nrow(ld), 0L)

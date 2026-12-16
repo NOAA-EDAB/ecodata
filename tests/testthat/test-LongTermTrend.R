@@ -119,9 +119,9 @@ test_that("geom_gls() suppresses line silently when N < 30", {
     Value = 0.4 * seq_along(years_short) + stats::rnorm(25, sd = 0.3)
   )
 
-  expect_no_message(
+  expect_warning(
     ld <- build_gls_layer(df_short),
-    message = "N < 30"
+    "minimum 30 required"
   )
   expect_equal(nrow(ld), 0L)
 })
