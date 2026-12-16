@@ -358,6 +358,7 @@ extract_trend_stats <- function(p_obj, plot_df, group_cols) {
           group,
           type = "long",
           model = "linear_norm",
+          n_years = if ("n_years" %in% names(d)) d$n_years else NA_integer_,
           aicc = norm_aicc,
           pval = norm_pval,
           pval_chi2 = NA_real_,
@@ -371,6 +372,7 @@ extract_trend_stats <- function(p_obj, plot_df, group_cols) {
           group,
           type = "long",
           model = "linear_ar1",
+          n_years = if ("n_years" %in% names(d)) d$n_years else NA_integer_,
           aicc = ar1_aicc,
           pval = ar1_pval,
           pval_chi2 = NA_real_,
@@ -430,6 +432,7 @@ extract_trend_stats <- function(p_obj, plot_df, group_cols) {
       dplyr::all_of(present_groups),
       "type",
       "model",
+      "n_years",
       "aicc",
       "pval",
       "pval_chi2",
@@ -462,7 +465,7 @@ summarize_plot_data <- function(df, group_cols) {
 
   grouped_df |>
     dplyr::summarise(
-      n = dplyr::n(),
+      n_years = dplyr::n(),
       min = min(.data$Value, na.rm = TRUE),
       q25 = stats::quantile(.data$Value, 0.25, na.rm = TRUE, names = FALSE),
       median = stats::median(.data$Value, na.rm = TRUE),
