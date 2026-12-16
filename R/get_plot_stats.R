@@ -1,5 +1,5 @@
 #' Known categorical grouping columns across plotted ecodata datasets
-#' @keywords internal
+#' @noRd
 ECODATA_GROUP_COLS <- c(
   "Var",
   "EPU",
@@ -13,7 +13,7 @@ ECODATA_GROUP_COLS <- c(
 )
 
 #' Safely extract variable symbols from quosures, formulas, strings, or expressions
-#' @keywords internal
+#' @noRd
 safe_extract_vars <- function(x) {
   if (is.null(x)) {
     return(character(0))
@@ -34,7 +34,7 @@ safe_extract_vars <- function(x) {
 }
 
 #' Emit warnings (never errors) for plotting standard issues on a ggplot object
-#' @keywords internal
+#' @noRd
 warn_plotting_standards <- function(p_obj, label = "plot") {
   if (!inherits(p_obj, "ggplot")) {
     warning(
@@ -217,7 +217,7 @@ warn_plotting_standards <- function(p_obj, label = "plot") {
 }
 
 #' Validate/standardize plot data while warning (not erroring) on standard gaps
-#' @keywords internal
+#' @noRd
 validate_plot_df <- function(df, drop_cols = c("hline"), label = "plot") {
   if (!is.data.frame(df) || nrow(df) == 0) {
     warning(
@@ -252,7 +252,7 @@ validate_plot_df <- function(df, drop_cols = c("hline"), label = "plot") {
 }
 
 #' Extract trend stats using ggplot2's own (PANEL, group) engine
-#' @keywords internal
+#' @noRd
 extract_trend_stats <- function(p_obj, plot_df, group_cols) {
   if (
     !is.data.frame(p_obj$data) ||
@@ -430,7 +430,7 @@ extract_trend_stats <- function(p_obj, plot_df, group_cols) {
 }
 
 #' Compute 5-point summary across active ECODATA_GROUP_COLS
-#' @keywords internal
+#' @noRd
 summarize_plot_data <- function(df, group_cols) {
   if (!is.data.frame(df) || nrow(df) == 0 || !"Value" %in% names(df)) {
     return(data.frame())
@@ -464,7 +464,7 @@ summarize_plot_data <- function(df, group_cols) {
         NA_real_
       },
       recent_year = if (has_time) {
-        max(.data$Time, na.rm = T)
+        max(.data$Time, na.rm = TRUE)
       },
       recent_value = if (has_time && any(!is.na(.data$Time))) {
         .data$Value[which.max(.data$Time)]
@@ -476,7 +476,34 @@ summarize_plot_data <- function(df, group_cols) {
     as.data.frame()
 }
 
+#' Extract standardized data, trend statistics, and summary metrics from an ecodata plot
+#'
+#' Inspects a `ggplot` object—or attached `attr(p, "subplots")` on multi-panel
+#' `ggpubr::ggarrange` composites—and extracts the standardized time-series
+#' dataset, any evaluated long-term (`geom_gls()`) or short-term (`geom_lm()`)
+#' trend statistics, and grouped summary metrics. Issues non-blocking warnings
+#' if the input plot does not conform to `ecodata` plotting standards.
+#'
+#' @param p A `ggplot` (or `ggarrange`) object returned by an `ecodata` plotting function.
+#' @param drop_cols Character vector of internal plotting helper columns to remove
+#'   from the extracted `$data` table. Defaults to `c("hline")`.
+#'
+#' @return A named `list` with three elements:
+#' \describe{
+#'   \item{data}{A standardized `data.frame` with `Time`, active grouping columns, `Value`, and optional `Units` ordered first.}
+#'   \item{stats}{A `data.frame` of long-term and short-term trend statistics matched to active grouping columns (empty `data.frame()` if no trend layers are present).}
+#'   \item{summary}{A `data.frame` containing per-group summary metrics (`n`, `min`, `q25`, `median`, `q75`, `max`, `mean`, `sd`, `recent_year`, and `recent_value`).}
+#' }
+#'
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' p <- ecodata::plot_gsi()
+#' out <- get_plot_stats(p)
+#' out$stats
+#' out$summary
+#' }
 get_plot_stats <- function(p, drop_cols = c("hline")) {
   warn_plotting_standards(p, label = "plot")
 
