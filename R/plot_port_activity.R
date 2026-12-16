@@ -4,9 +4,9 @@
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
-#' @param varName Character string. Which variable to plot ("all","overall","permit","transaction").
+#' @param varName Character string. Which variable to plot ("all","overall","permit","transaction", "volume").
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
-#' @param plottype Character string. Shows the top 9 ports ranked by input ('overall','permit','transaction')
+#' @param plottype Character string. Shows the top 9 ports ranked by input ('overall','permit','transaction','volume')
 #'
 #' @return ggplot object
 #'
@@ -45,15 +45,22 @@ plot_port_activity <- function(
     filtervars <- 'port_transaction_score'
     plot.cols <- 'black'
     plot.title <- paste0(plot.title, ': Transaction Score')
+  } else if (varName == 'volume') {
+    filtervars <- 'port_volume_score'
+    plot.cols <- 'black'
+    plot.title <- paste0(plot.title, ': Volume Score')
   } else if (varName == 'all') {
     filtervars <- c(
       'port_overall_score',
       'port_permit_score',
-      'port_transaction_score'
+      'port_transaction_score',
+      'port_volume_score'
     )
-    plot.cols <- RColorBrewer::brewer.pal(3, 'Set1')
+    plot.cols <- RColorBrewer::brewer.pal(4, 'Set1')
   } else {
-    stop("plottype must be one of 'all',overall', 'permit', or 'transaction'")
+    stop(
+      "plottype must be one of 'all',overall', 'permit', 'transaction', or 'volume'"
+    )
   }
 
   if (plottype == 'overall') {
@@ -62,6 +69,8 @@ plot_port_activity <- function(
     rankvar <- 'port_permit_score'
   } else if (plottype == 'transaction') {
     rankvar <- 'port_transaction_score'
+  } else if (plottype == 'volume') {
+    rankvar <- 'port_volume_score'
   } else {
     stop("plottype must be one of 'overall', 'permit', or 'transaction'")
   }
@@ -135,5 +144,6 @@ attr(plot_port_activity, "varName") <- c(
   'all',
   'overall',
   'permit',
-  'transaction'
+  'transaction',
+  'volume'
 )
