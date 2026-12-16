@@ -132,6 +132,10 @@ plot_wea_sound <- function(
       ) +
       ggplot2::geom_line() +
       ggplot2::facet_wrap(~location, ncol = 2) +
+      ggplot2::scale_x_date(
+        date_breaks = "1 year",
+        date_labels = "%Y"
+      ) +
       ggplot2::theme_bw() +
       ggplot2::theme(
         legend.position = "bottom",
@@ -163,8 +167,7 @@ plot_wea_sound <- function(
       ) +
       ggplot2::coord_cartesian(expand = FALSE) +
       ggplot2::scale_x_continuous(
-        breaks = seq(min(plt_data$year), max(plt_data$year), by = 1) |>
-          lubridate::make_date()
+        breaks = seq(min(plt_data$year), max(plt_data$year), by = 1)
       ) +
       ggplot2::facet_wrap(~location, ncol = 2) +
       ggplot2::xlab("Year") +
