@@ -6,28 +6,10 @@
 #' regions, wrapping \code{\link[PAMscapes]{plotAcousticScene}} with custom `ecodata`
 #' styling and color palettes.
 #'
-#' @details
-#' The function reads the `cetacean_acoustic` dataset directly from the package or
-#' global environment and prepares it for \code{\link[PAMscapes]{plotAcousticScene}} by:
-#' \itemize{
-#'   \item Mapping six species codes (`"SPWH"`, `"HUWH"`, `"RIWH"`, `"SEWH"`,
-#'         `"FIWH"`, `"BLWH"`) to a 6-color `RColorBrewer` `"Set1"` palette.
-#'   \item Extracting distinct `sound_source_code` and `sound_source_name` pairs
-#'         to populate human-readable legend labels (wrapped to 15 characters).
-#'   \item Renaming `date` to `UTC` and `sound_source_code` to `species` as
-#'         required by `PAMscapes::plotAcousticScene()`, faceting by `region`, and
-#'         aggregating detections across years (`combineYears = TRUE`).
-#' }
 #'
 #' @return A `ggplot` object displaying monthly acoustic presence faceted by `region`,
 #'   with month abbreviations along the x-axis and a bottom species legend.
 #'
-#' @note
-#' \strong{Data & Color Alignment Notes:}
-#' \itemize{
-#'   \item Relies on an external/package dataset named `cetacean_acoustic` containing
-#'         at least `date`, `region`, `sound_source_code`, and `sound_source_name`.
-#' }
 #'
 #' @importFrom dplyr select distinct rename
 #' @importFrom ggplot2 scale_x_date theme_bw theme element_text element_blank
@@ -45,7 +27,7 @@
 #' print(p)
 #' }
 
-plot_cetacean_acoustic <- function() {
+plot_cetacean_acoustic <- function(report = "MidAtlantic") {
   # plot data
   plt_data <- cetacean_acoustic |>
     dplyr::rename(
@@ -61,7 +43,9 @@ plot_cetacean_acoustic <- function() {
         species == "SEWH" ~ "Sei Whale",
         species == "SPWH" ~ "Sperm Whale",
         species == "BLWH" ~ "Blue Whale"
-      )
+      ),
+      # prevent PAMscapes column lookup warning
+      detectionType = "detection"
     )
 
   # color palette
@@ -98,20 +82,20 @@ plot_cetacean_acoustic <- function() {
       panel.border = ggplot2::element_rect(
         colour = "black",
         fill = NA,
-        size = 0.75
+        linewidth = 0.75
       ),
       legend.title = ggplot2::element_blank(),
       legend.position = "bottom"
     ) +
-    ggplot2::ylab(ggplot2::element_blank()) +
-    ggplot2::xlab(ggplot2::element_blank()) +
-    # ggplot2::guides(fill = ggplot2::guide_legend(title = "Species")) +
+    ggplot2::ylab(NULL) +
+    ggplot2::xlab(NULL) +
     ggplot2::scale_fill_manual(
       labels = speciesColors$name |> stringr::str_wrap(15),
       values = speciesColors$color
     ) +
     ggplot2::labs(title = "Monthly Cetacean Presence")
-  # plt
 
   return(plt)
 }
+
+attr(plot_cetacean_acoustic, "report") <- c("MidAtlantic")

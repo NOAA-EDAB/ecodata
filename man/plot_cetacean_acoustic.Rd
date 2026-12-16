@@ -4,7 +4,7 @@
 \alias{plot_cetacean_acoustic}
 \title{Plot Monthly Cetacean Acoustic Presence by Region}
 \usage{
-plot_cetacean_acoustic()
+plot_cetacean_acoustic(report = "MidAtlantic")
 }
 \value{
 A \code{ggplot} object displaying monthly acoustic presence faceted by \code{region},
@@ -15,26 +15,6 @@ with month abbreviations along the x-axis and a bottom species legend.
 the seasonal (monthly) presence of six baleen and toothed whale species across
 regions, wrapping \code{\link[PAMscapes]{plotAcousticScene}} with custom \code{ecodata}
 styling and color palettes.
-}
-\details{
-The function reads the \code{cetacean_acoustic} dataset directly from the package or
-global environment and prepares it for \code{\link[PAMscapes]{plotAcousticScene}} by:
-\itemize{
-\item Mapping six species codes (\code{"SPWH"}, \code{"HUWH"}, \code{"RIWH"}, \code{"SEWH"},
-\code{"FIWH"}, \code{"BLWH"}) to a 6-color \code{RColorBrewer} \code{"Set1"} palette.
-\item Extracting distinct \code{sound_source_code} and \code{sound_source_name} pairs
-to populate human-readable legend labels (wrapped to 15 characters).
-\item Renaming \code{date} to \code{UTC} and \code{sound_source_code} to \code{species} as
-required by \code{PAMscapes::plotAcousticScene()}, faceting by \code{region}, and
-aggregating detections across years (\code{combineYears = TRUE}).
-}
-}
-\note{
-\strong{Data & Color Alignment Notes:}
-\itemize{
-\item Relies on an external/package dataset named \code{cetacean_acoustic} containing
-at least \code{date}, \code{region}, \code{sound_source_code}, and \code{sound_source_name}.
-}
 }
 \examples{
 \dontrun{
