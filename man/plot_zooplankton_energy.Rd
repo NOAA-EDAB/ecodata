@@ -14,7 +14,7 @@ plot_zooplankton_energy(
 \arguments{
 \item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
 
-\item{plottype}{Character string. Which plot ("monthly", "year")}
+\item{plottype}{Character string. Which plot ("monthly", "year", "spaghetti", "seasonal")}
 
 \item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
 
