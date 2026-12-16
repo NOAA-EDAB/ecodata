@@ -24,9 +24,9 @@ normalize_lty <- function(x) {
   val
 }
 
-create_ols_only_series <- function(n_boot = 199) {
+create_ols_only_series <- function(n_boot = 199, max_iter = 500) {
   years <- 2012:2026
-  for (s in 1:500) {
+  for (s in seq_len(max_iter)) {
     set.seed(s)
     e <- stats::rnorm(10, sd = 0.35)
     y <- numeric(10)
@@ -62,7 +62,7 @@ create_ols_only_series <- function(n_boot = 199) {
       ))
     }
   }
-  NULL
+  stop(sprintf("No matching series found after %d iterations.", max_iter))
 }
 
 test_that("geom_lm() plots a solid line when AR1 bootstrap is significant", {
