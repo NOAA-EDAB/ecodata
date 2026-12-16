@@ -9,7 +9,7 @@
 #'     \item Units: Units of variable \code{Var}.
 #'     \item Time: Year.
 #'     \item EPU: Ecological Production Unit (EPU) where sampling occurred.
-#'     \item Var: Vessel and Survey season.
+#'     \item Var: Variable name
 #'     \item Latitude: Latitude of grid cell
 #'     \item Longitude: Longitude of grid cell
 #' }
