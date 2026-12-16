@@ -17,8 +17,9 @@
 #'
 #'@export
 #'
-#'@return If slope is significantly different from 0 (p < 0.05), then a line of best fit is returned. Otherwise output
-#'is \code{NULL}.
+#'@return If bootstrapped AR1 slope is significant (\code{p < pValThreshold}), a solid line of best fit is returned.
+#'Otherwise, if an OLS linear fit is significant (\code{p < pValThreshold}), a dashed line of best fit is returned.
+#'Otherwise output is \code{NULL}.
 #'
 #'
 #'@examples
@@ -63,6 +64,7 @@ geom_lm <- function(
     params = list(
       n = n,
       na.rm = FALSE,
+      warn = warn,
       nBootSamples = nBootSamples,
       pValThreshold = pValThreshold,
       ...
@@ -74,8 +76,8 @@ geom_lm <- function(
 GeomLM <- ggplot2::ggproto(
   "GeomLM",
   ggplot2::Geom,
-  requird_aes = c("x", "y"),
-  extra_params = c("n", "na.rm", "pValThreshold", "nBootSamples"),
+  required_aes = c("x", "y"),
+  extra_params = c("n", "na.rm", "warn", "pValThreshold", "nBootSamples"),
 
   default_aes = ggplot2::aes(
     size = 2,
@@ -121,90 +123,22 @@ StatLM <- ggplot2::ggproto(
   "StatLM",
   ggplot2::Stat,
   required_aes = c("x", "y"),
-
-  extra_params = c("n", "pValThreshold", "nBootSamples", "na.rm"),
-  compute_group = function(data, scales, warn, n, pValThreshold, nBootSamples) {
-    ## Geom removes NAs from data. arfit needs full timeseries with NAs
-    # arfit pads the time series and returns this padded data set.
-    # the returned data set is used in plotting the fitted model
-    nlimit <- 7
-    if (n > nlimit) {
-      # find dimensions of the data and adjust n accordingly.
-      # Otherwise if n > nrow(data) fitted values get overwritten
-
-      if (n > nrow(data)) {
-        # Allows user to overshoot n and fit will be to whole time series
-        n <- nrow(data)
-      }
-
-      dataUse <- data |>
-        dplyr::arrange(x) |>
-        # Select last n years
-        dplyr::filter(x %in% (max(x) - (n - 1)):max(x)) |>
-        dplyr::mutate(x = x - min(x) + 1)
-
-      # print("########RAW##########")
-      # print(data)
-      # print((max(data$x)-(n-1)))
-      # print(max(data$x))
-      # print(data$x-min(data$x)+1)
-      #
-      # print("#######USE##########")
-      # print(dataUse)
-      # print("#######################")
-
-      if (nrow(data) < nlimit) {
-        # too many NAs then exit
-        linear_ar1 <- data.frame(x = NA, y = NA, pValue = 1)
-      } else {
-        xmax <- max(data$x)
-        xmin <- xmax - n + 1
-
-        # Linear model with AR1 error
-        set.seed(1234)
-        linear_ar1 <-
-          try(arfit::fit_real_data(dataUse, nBootSims = nBootSamples))
-        #print(linear_ar1$pValue)
-        if (is.na(linear_ar1$pValue)) {
-          return(
-            best_lm <- data.frame(
-              model = NA,
-              coefs.Intercept = NA,
-              coefs.time = NA,
-              coefs.time2 = NA,
-              pval = NA
-            )
-          )
-        }
-      }
-
-      # pick out model. Either null (no trend) or alternative (trend)
-      if (linear_ar1$pValue <= pValThreshold) {
-        # Trend detected
-        dataNAs <- linear_ar1$data # arfit package returns data after padding for NAs
-        coefs <- linear_ar1$alt$betaEst
-        xMat <- as.matrix(cbind(rep(1, n), dataNAs$x)) # design matrix
-
-        # } else { # no trend
-        #   coefs <- linear_ar1$null$betaEst
-        #   xMat <- as.matrix(cbind(rep(1,n))) # design matrix
-        # }
-
-        # predict
-
-        predy <- xMat %*% coefs
-
-        newtime <- seq(xmin, xmax, length.out = n)
-        fittedData <- data.frame(
-          x = newtime,
-          y = predy,
-          pval = linear_ar1$pValue
-        )
-
-        #print(fittedData)
-
-        return(fittedData)
-      }
-    }
+  extra_params = c("n", "pValThreshold", "nBootSamples", "na.rm", "warn"),
+  compute_group = function(
+    data,
+    scales,
+    warn = TRUE,
+    n = 10,
+    pValThreshold = 0.05,
+    nBootSamples = 499
+  ) {
+    compute_trend_group(
+      data = data,
+      type = "short",
+      warn = warn,
+      n = n,
+      pValThreshold = pValThreshold,
+      nBootSamples = nBootSamples
+    )
   }
 )

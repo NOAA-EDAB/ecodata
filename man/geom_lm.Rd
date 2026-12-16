@@ -46,8 +46,9 @@ assigns the top-level plotting \code{aes()} to the GLS geom.}
 \item{...}{Other arguments may be passed to the stat, including fixed aesthetics.}
 }
 \value{
-If slope is significantly different from 0 (p < 0.05), then a line of best fit is returned. Otherwise output
-is \code{NULL}.
+If bootstrapped AR1 slope is significant (\code{p < pValThreshold}), a solid line of best fit is returned.
+Otherwise, if an OLS linear fit is significant (\code{p < pValThreshold}), a dashed line of best fit is returned.
+Otherwise output is \code{NULL}.
 }
 \description{
 A geom to fit a LM model to a short time series
