@@ -127,7 +127,10 @@ test_that("geom_lm() suppresses line for stationary noise and n <= nlimit", {
     Time = years,
     Value = 0.8 * seq_along(years) + stats::rnorm(15, sd = 0.25)
   )
-  expect_equal(nrow(build_lm_layer(df_trend, n = 6)), 0L)
+
+  suppressWarnings(
+    expect_equal(nrow(build_lm_layer(df_trend, n = 6)), 0L)
+  )
 })
 
 test_that("geom_lm() handles intermediate NA gaps inside the window cleanly", {
