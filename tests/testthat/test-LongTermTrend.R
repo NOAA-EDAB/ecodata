@@ -134,7 +134,7 @@ test_that("geom_gls() pads intermediate missing years across a >= 30-year span",
     Value = 0.15 * seq_along(years) + stats::rnorm(35, sd = 0.6)
   )
   df_gaps <- df_gaps[
-    !df_gaps$Time %in% c(1998, 1999, 2005, 2010, 2015, 2020, 2021),
+    !df_gaps$Time %in% c(1998, 1999, 2005, 2010),
   ]
 
   ld <- build_gls_layer(df_gaps)

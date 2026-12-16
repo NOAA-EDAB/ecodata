@@ -18,7 +18,7 @@ compute_trend_group(
 
 \item{type}{Character. Either \code{"long"} (GLS normal + AR1) or \code{"short"} (AR1 bootstrap + OLS fallback).}
 
-\item{warn}{Logical. Retained for backwards compatibility.}
+\item{warn}{Logical. If \code{TRUE}, emits an informative warning when non-NA sample size is below threshold.}
 
 \item{n}{Numeric. Number of trailing years for short-term trend (default = 10).}
 
@@ -28,7 +28,7 @@ compute_trend_group(
 }
 \value{
 A \code{data.frame} of fitted coordinates (\code{x}, \code{y}, plus \code{pval}/\code{linetype} for short-term),
-or \code{NULL} if no significant trend is plotted.
+or \code{NULL} if insufficient data or no significant trend is plotted.
 }
 \description{
 Internal trend fitting engine shared by StatGLS and StatLM
