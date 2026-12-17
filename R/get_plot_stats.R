@@ -477,6 +477,9 @@ summarize_plot_data <- function(df, group_cols) {
       } else {
         NA_real_
       },
+      first_year = if (has_time) {
+        min(.data$Time, na.rm = T)
+      },
       recent_year = if (has_time) {
         max(.data$Time, na.rm = TRUE)
       },
