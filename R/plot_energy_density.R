@@ -3,7 +3,8 @@
 #' Creates multiplanel plot of energy density time series by species.
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
-#' @param report Character string. Which SOE report ("MidAtlantic" only, default)
+#' @param report Character String. Which report ("MidAtlantic" or "NewEngland")
+#' @param EPU Character string. Which EPU to show ('MAB','GB', or 'GOM')
 #'
 #' @return ggplot object
 #'
@@ -11,133 +12,98 @@
 #' @export
 #'
 
-plot_energy_density <- function(shadedRegion = NULL, report = "MidAtlantic") {
+plot_energy_density <- function(
+  shadedRegion = NULL,
+  report = 'MidAtlantic',
+  EPU = 'MAB'
+) {
   # generate plot setup list (same for all plot functions)
-  setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
 
-  # which report? this may be bypassed for some figures
-  if (report == "MidAtlantic") {
-    filterEPUs <- c("MAB")
-  } else {
-    message("This is a shelfwide indicator only used in the MidAtlantic report")
-    filterEPUs <- c("GB", "GOM")
+  if (report == 'MidAtlantic' & EPU %in% c("GB", "GOM")) {
+    return('Only "MAB" EPU available in Mid-Atlantic Report')
+  }
+  if (report == 'NewEngland' & EPU == 'MAB') {
+    return('Only "GB" and "GOM" EPU available in New England Report')
   }
 
+  setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
+
+  filterVars <- c('mean_ED', 'sd_ED', 'Mean_catch_per_tow')
+  filterEPU <- EPU
   # optional code to wrangle ecodata object prior to plotting
   # e.g., calculate mean, max or other needed values to join below
-  d <- ecodata::energy_density |>
-    tidyr::separate(Var, into = c("Species", "Season", "Var"), sep = "/") |>
+  fix <- ecodata::energy_density |>
+    dplyr::filter(EPU == filterEPU & Var %in% filterVars) |>
+    dplyr::select(-Units) |>
     tidyr::pivot_wider(names_from = Var, values_from = Value) |>
-    dplyr::mutate(
-      Energy.Density_Mean = as.numeric(Energy.Density_Mean),
-      Energy.Density_SD = as.numeric(Energy.Density_SD),
-      upper = Energy.Density_Mean + Energy.Density_SD,
-      lower = Energy.Density_Mean - Energy.Density_SD
-    ) |>
-    dplyr::group_by(Season, Species)
+    dplyr::mutate(var_Species = stringr::str_to_title(Var_Species))
 
-  old.ed <- data.frame(
-    "Species" = c(
-      "Alewife",
-      "Atl. Herring",
-      "Atl. Mackerel",
-      "Butterfish",
-      "Illex squid",
-      "Loligo squid",
-      "Sand lance",
-      "Silver hake",
-      "Atl. Herring",
-      "Illex squid",
-      "Sand lance"
-    ),
-    "Year" = c(
-      "1980s",
-      "1980s",
-      "1980s",
-      "1980s",
-      "1980s",
-      "1980s",
-      "1980s",
-      "1980s",
-      "1990s",
-      "1990s",
-      "1990s"
-    ),
-    "Season" = c(
-      "All",
-      "All",
-      "All",
-      "All",
-      "All",
-      "All",
-      "All",
-      "All",
-      "All",
-      "All",
-      "All"
-    ),
-    "N" = c(rep("NA", 11)),
-    "Energy.Density_Mean" = c(
-      6.4,
-      10.6,
-      6.0,
-      6.2,
-      7.1,
-      5.6,
-      6.8,
-      4.6,
-      9.4,
-      5.9,
-      4.4
-    )
-  )
-
+  plot_years <- min(fix$Time):max(fix$Time)
+  even_years <- plot_years[plot_years %% 2 == 0]
   # code for generating plot object p
   # ensure that setup list objects are called as setup$...
   # e.g. fill = setup$shade.fill, alpha = setup$shade.alpha,
   # xmin = setup$x.shade.min , xmax = setup$x.shade.max
   #
-  p <- d |>
-    ggplot2::ggplot(ggplot2::aes(
-      x = Time,
-      y = Energy.Density_Mean,
-      color = Season
-    )) +
-    ggplot2::geom_point() +
-    ggplot2::geom_line() +
+  p <- fix |>
+    ggplot2::ggplot(
+      ggplot2::aes(
+        x = Time,
+        y = mean_ED,
+        color = Var_Season,
+        group = Var_Season
+      )
+    ) +
     ggplot2::geom_errorbar(
-      ggplot2::aes(ymin = lower, ymax = upper),
-      width = .2
+      ggplot2::aes(ymin = mean_ED - sd_ED, ymax = mean_ED + sd_ED),
+      width = .3,
+      alpha = 0.5,
+      lwd = 0.6
     ) +
-    ggplot2::geom_hline(
-      data = old.ed,
-      ggplot2::aes(yintercept = Energy.Density_Mean, linetype = Year)
+    ggplot2::geom_line() +
+    ggplot2::geom_point(
+      data = fix,
+      ggplot2::aes(size = Mean_catch_per_tow),
+      pch = 19,
+      alpha = 0.67
     ) +
-    ggplot2::facet_wrap(~Species, nrow = 2) +
-    ggplot2::ylab("Mean Energy Density (kJ/g)") +
-    ggplot2::theme(
-      axis.title.x = ggplot2::element_blank(),
-      axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
-      legend.title = ggplot2::element_blank()
+    ggplot2::facet_wrap(~Var_Species, scales = 'fixed', nrow = 2) +
+    ggplot2::scale_y_continuous(breaks = c(5, 7, 9, 11)) +
+    ggplot2::scale_x_continuous(
+      limits = range(plot_years),
+      breaks = even_years
     ) +
-    #ggplot2::scale_x_continuous(breaks=c(2017,2018, 2019, 2020, 2021, 2022))+
-    ggplot2::ggtitle("Forage Fish Energy Density") +
+    ggplot2::coord_cartesian(
+      ylim = c(min(fix$mean_ED) * 0.95, max(fix$mean_ED) * 1.05)
+    ) +
+    ggplot2::xlab('') +
+    ggplot2::ylab('Mean Engery Density (kJ/g)') +
+    ggplot2::guides(
+      color = ggplot2::guide_legend(
+        title = 'Season',
+        order = 1,
+        title.position = "top",
+        title.hjust = 0,
+        override.aes = list(pt.vjust = 0)
+      ),
+      size = ggplot2::guide_legend(
+        title = 'Mean catch per tow (kg/tow)',
+        order = 2,
+        title.position = "top",
+        title.hjust = 0,
+        nrow = 1,
+        override.aes = list(shape = 21, fill = "white", color = "black")
+      )
+    ) +
+    ggplot2::ggtitle(paste0(EPU, ": Forage Fish Energy Density")) +
     ecodata::theme_facet() +
-    ecodata::theme_title()
-
-  # # optional code for New England specific (2 panel) formatting
-  #  if (report == "NewEngland") {
-  #    p <- p +
-  #      ggplot2::theme(legend.position = "bottom",
-  #                     legend.title = ggplot2::element_blank())
-  #
-  #  }
-
-  if (report == "NewEngland") {
-    p <- NULL
-  }
+    ecodata::theme_title() +
+    ggplot2::theme(
+      legend.position = 'bottom'
+    )
 
   return(p)
 }
 
-attr(plot_energy_density, "report") <- c("MidAtlantic")
+attr(plot_energy_density, 'report') <- c('MidAtlantic', 'NewEngland')
+attr(plot_energy_density, "EPU") <- c("MAB", "GB", "GOM")
