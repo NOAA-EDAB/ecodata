@@ -66,8 +66,8 @@ plot_wind_port <- function(
   data <- ecodata::wind_port
 
   lease_cat <- dplyr::case_when(
-    varName == "active" ~ "Leases with construction in progress or complete",
-    varName == "no_turbines" ~ "Leases with construction not in progress",
+    varName == "active" ~ "Leases, construction in progress or complete",
+    varName == "no_turbines" ~ "Leases, construction not in progress",
     varName == "all" ~ "All leases"
   )
 
@@ -139,12 +139,14 @@ plot_wind_port <- function(
     title <- paste(
       new_reg,
       "top 10 ports with revenue from",
-      stringr::str_to_lower(lease_cat)
+      stringr::str_to_lower(lease_cat) |>
+        stringr::str_replace(", ", " with ")
     )
   } else if (plottype == "opposite_region") {
     title <- paste(
       "Ports landing species managed by the opposite region in",
-      stringr::str_to_lower(lease_cat)
+      stringr::str_to_lower(lease_cat) |>
+        stringr::str_replace(", ", " with ")
     )
   }
 
