@@ -36,7 +36,7 @@ plot_energy_density <- function(
     dplyr::filter(EPU == filterEPU & Var %in% filterVars) |>
     dplyr::select(-Units) |>
     tidyr::pivot_wider(names_from = Var, values_from = Value) |>
-    dplyr::mutate(var_Species = stringr::str_to_title(Var_Species))
+    dplyr::mutate(Var_Species = stringr::str_to_title(Var_Species))
 
   plot_years <- min(fix$Time):max(fix$Time)
   even_years <- plot_years[plot_years %% 2 == 0]
