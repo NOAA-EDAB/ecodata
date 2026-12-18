@@ -8,7 +8,7 @@ library(tidyr)
 raw.dir <- here::here("data-raw")
 
 # Define input files
-comm_clim_vuln_xlsx <- "CEVRI_NE_Subregions_Clean.xlsx"
+comm_clim_vuln_xlsx <- "CEVRI_NE_SOE2027 - Tarsila Seara - NOAA Federal.xlsx"
 comm_clim_vuln_xlsx_lbs <- "CEVRI_NE_Subregions_LBS_Clean.xlsx"
 # comm_clim_subregion_xlsx <- "SOE SubRegions_CCCRI_Clean.xlsx"
 
@@ -34,7 +34,7 @@ get_community_risks <- function(save_clean = F) {
   # Transform vulnerability input file into SOE format ----
   community_risks <- readxl::read_excel(
     file.path(raw.dir, comm_clim_vuln_xlsx),
-    sheet = "CEVRI_NE_Subregions"
+    sheet = "CEVRI_NE_Final"
   ) |>
     dplyr::mutate(Units = NA_character_) |>
     tidyr::pivot_longer(
@@ -57,7 +57,8 @@ get_community_risks <- function(save_clean = F) {
         "vulnSum_region"
       ),
       names_to = "Var",
-      values_to = "Value"
+      values_to = "Value",
+      values_transform = list(Value = as.numeric)
     ) |>
     dplyr::rename(
       "State" = "STATE_ABB",

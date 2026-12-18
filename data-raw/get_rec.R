@@ -9,7 +9,7 @@ raw.dir <- here::here("data-raw")
 get_rec <- function(save_clean = F) {
   files <- list.files(
     raw.dir,
-    pattern = "REC_HARVEST_2026|Rec_angler_effort_2026|Rec_Species_Diversity_2026"
+    pattern = "REC_HARVEST_2027|Rec_angler_effort_eShannon_2027|Rec_Species_Diversity_2027|Rec_angler_days_fished_2027"
   )
   for (i in 1:length(files)) {
     assign(files[i], read.csv(file.path(raw.dir, files[i])))

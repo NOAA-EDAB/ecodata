@@ -6,7 +6,7 @@ library(tidyr)
 
 raw.dir <- here::here("data-raw")
 
-ches_bay_wq_csv <- "Attainment_indicator - Qian Zhang.csv"
+ches_bay_wq_csv <- "SOE_CB indicator_2024_Zhang - Qian Zhang.csv"
 
 get_ches_bay_wq <- function(save_clean = F) {
   ches_bay_wq <- read.csv(file.path(raw.dir, ches_bay_wq_csv)) %>%

@@ -17,7 +17,7 @@ plot_zooplankton_index(
 
 \item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
 
-\item{varName}{Character string. Zooplankton group ("Calfin", "Euph", "Smallcopesoe","Lgcopeall","Zoopvol","Smallcopeall")}
+\item{varName}{Character string. Zooplankton group ("Calfin", "Euph", "Smallcopesoe","Lgcalanoida", "Smcalanoida", "Total")}
 
 \item{plottype}{Character string. Zooplankton biomass index by region, or coastwide center of gravity ("index", "cog")}
 
