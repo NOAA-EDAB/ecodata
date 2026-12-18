@@ -80,6 +80,7 @@ reference:
     - aggregate_biomass
     - benthos_index
     - blue_runner
+    - cetacean_acoustic
     - condition
     - energy_density
     - exp_n
