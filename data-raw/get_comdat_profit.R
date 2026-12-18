@@ -1,7 +1,7 @@
 # Geret DePiper profitability indices
 raw.dir <- here::here("data-raw")
 # comdat_profit_input <- "comdat_profit.rds"
-comdat_profit_input <- "profitability_indices_by_area.rds"
+comdat_profit_input <- "profitability_indices_by_area_2026-10-28 - Abigail Tyrell - NOAA Federal.rds"
 
 get_comdat_profit <- function(save_clean) {
   comdat_profit <- readRDS(file.path(raw.dir, comdat_profit_input)) |>
