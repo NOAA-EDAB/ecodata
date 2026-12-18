@@ -14,6 +14,7 @@
 #'     \item Var_Gent: Gentrification status, based on census data
 #'     \item Var_Lease: The group of leases
 #'     \item Value: Proportion of fishing community revenue from lease area
+#'     \item Units: Units
 #' }
 #'
 #' @details

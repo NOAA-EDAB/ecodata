@@ -66,8 +66,8 @@ plot_wind_port <- function(
   data <- ecodata::wind_port
 
   lease_cat <- dplyr::case_when(
-    varName == "active" ~ "Leases, construction in progress or complete",
-    varName == "no_turbines" ~ "Leases, construction not in progress",
+    varName == "active" ~ "Leases with construction in progress or complete",
+    varName == "no_turbines" ~ "Leases with construction not in progress",
     varName == "all" ~ "All leases"
   )
 
@@ -96,15 +96,15 @@ plot_wind_port <- function(
   plt_dat <- plt_dat |>
     dplyr::mutate(
       Var = ifelse(
-        !is.na(Var_Gent),
-        paste(Var, "\u25B2"),
+        Var_Gent,
+        paste(Var, "*"),
         Var
       )
     ) |>
     dplyr::mutate(
       Var = ifelse(
-        !is.na(Var_Demo),
-        paste(Var, "\u25CF"),
+        Var_Demo,
+        paste(Var, "+"),
         Var
       )
     ) |>
@@ -148,22 +148,26 @@ plot_wind_port <- function(
     )
   }
 
-  gent <- nrow(plt_dat |> dplyr::filter(Var_Gent == 1)) > 0
-  demo <- nrow(plt_dat |> dplyr::filter(Var_Demo == 1)) > 0
+  gent <- nrow(plt_dat |> dplyr::filter(Var_Gent)) > 0
+  demo <- nrow(plt_dat |> dplyr::filter(Var_Demo)) > 0
 
   cap <- dplyr::case_when(
-    gent & !demo ~ "\u25B2 Med-High to High Gentrification",
-    demo & !gent ~ "\u25CF Med-High to High Demographics",
+    gent & !demo ~ "* Med-High to High Gentrification",
+    demo & !gent ~ "+ Med-High to High Demographics",
     gent & demo ~
-      "\u25B2 Med-High to High Gentrification \u25CF Med-High to High Demographics",
+      "* Med-High to High Gentrification + Med-High to High Demographics",
     TRUE ~ NA
   )
 
+  ## get colors (too many for using palette directly)
+  n_colors <- length(unique(plt_dat$Var))
+  expanded_pal <- grDevices::colorRampPalette(RColorBrewer::brewer.pal(
+    12,
+    "Paired"
+  ))(n_colors)
+
   plt <- plt_dat |>
-    dplyr::mutate(
-      Var_Lease = Var_Lease |>
-        stringr::str_replace(", ", " with ")
-    ) |>
+
     ## plot
     ggplot2::ggplot(ggplot2::aes(
       x = Time,
@@ -178,14 +182,14 @@ plot_wind_port <- function(
     # ecodata::geom_lm(n = n) +
     ggplot2::ylab("Proportion of port revenue") +
     ggplot2::xlab("Year") +
-    ggplot2::scale_color_discrete(
+    ggplot2::scale_color_manual(
       labels = ~ gsub(
         "\\b([A-Z])([A-Z]+)(?=.*,)",
         "\\U\\1\\L\\2",
         .x,
         perl = TRUE
       ),
-      palette = "Paired"
+      values = expanded_pal
     ) +
     ggplot2::ggtitle(title) +
     ggplot2::theme(

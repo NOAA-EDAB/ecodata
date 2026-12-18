@@ -15,7 +15,9 @@ get_wind_port <- function(save_clean = F) {
         region == "MidAtlantic" ~ "MAB",
         region == "NewEngland" ~ "NE"
       ),
-      Units = "proportion of fishing revenue from lease areas"
+      Units = "proportion of fishing revenue from lease areas",
+      Demographics = dplyr::case_when(Demographics == 1 ~ TRUE, TRUE ~ FALSE),
+      Gent = dplyr::case_when(Gent == 1 ~ TRUE, TRUE ~ FALSE),
     ) |>
     dplyr::rename(
       Var_Opp = opp_region,
@@ -32,7 +34,8 @@ get_wind_port <- function(save_clean = F) {
       Var_Demo,
       Var_Gent,
       Var_Lease,
-      Value
+      Value,
+      Units
     )
 
   if (save_clean) {
