@@ -242,49 +242,49 @@ attr(plot_stock_status_timeseries, "varName") <- c(
   'f_fmsy'
 )
 
-ggpubr::ggarrange(
-  plot_stock_status_timeseries(
-    report = 'NewEngland',
-    plottype = 'timeseries',
-    varName = 'b_bmsy'
-  ),
-  plot_stock_status_timeseries(
-    report = 'NewEngland',
-    plottype = 'percent',
-    varName = 'b_bmsy'
-  ),
-  plot_stock_status_timeseries(
-    report = 'NewEngland',
-    plottype = 'timeseries',
-    varName = 'f_fmsy'
-  ),
-  plot_stock_status_timeseries(
-    report = 'NewEngland',
-    plottype = 'percent',
-    varName = 'f_fmsy'
-  )
-)
-
-
-ggpubr::ggarrange(
-  plot_stock_status_timeseries(
-    report = 'MidAtlantic',
-    plottype = 'timeseries',
-    varName = 'b_bmsy'
-  ),
-  plot_stock_status_timeseries(
-    report = 'MidAtlantic',
-    plottype = 'percent',
-    varName = 'b_bmsy'
-  ),
-  plot_stock_status_timeseries(
-    report = 'MidAtlantic',
-    plottype = 'timeseries',
-    varName = 'f_fmsy'
-  ),
-  plot_stock_status_timeseries(
-    report = 'MidAtlantic',
-    plottype = 'percent',
-    varName = 'f_fmsy'
-  )
-)
+# ggpubr::ggarrange(
+#   plot_stock_status_timeseries(
+#     report = 'NewEngland',
+#     plottype = 'timeseries',
+#     varName = 'b_bmsy'
+#   ),
+#   plot_stock_status_timeseries(
+#     report = 'NewEngland',
+#     plottype = 'percent',
+#     varName = 'b_bmsy'
+#   ),
+#   plot_stock_status_timeseries(
+#     report = 'NewEngland',
+#     plottype = 'timeseries',
+#     varName = 'f_fmsy'
+#   ),
+#   plot_stock_status_timeseries(
+#     report = 'NewEngland',
+#     plottype = 'percent',
+#     varName = 'f_fmsy'
+#   )
+# )
+#
+#
+# ggpubr::ggarrange(
+#   plot_stock_status_timeseries(
+#     report = 'MidAtlantic',
+#     plottype = 'timeseries',
+#     varName = 'b_bmsy'
+#   ),
+#   plot_stock_status_timeseries(
+#     report = 'MidAtlantic',
+#     plottype = 'percent',
+#     varName = 'b_bmsy'
+#   ),
+#   plot_stock_status_timeseries(
+#     report = 'MidAtlantic',
+#     plottype = 'timeseries',
+#     varName = 'f_fmsy'
+#   ),
+#   plot_stock_status_timeseries(
+#     report = 'MidAtlantic',
+#     plottype = 'percent',
+#     varName = 'f_fmsy'
+#   )
+# )
