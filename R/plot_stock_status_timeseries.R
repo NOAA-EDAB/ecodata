@@ -14,28 +14,21 @@ plot_stock_status_timeseries <- function(
   data,
   ## TODO: add n variable to calculate short term trend (default = 0, no trend calculated)
   varName = c(
-    "b_present",
-    # "b_historic",
-    "f_present",
-    # "f_historic",
-    "b_kobe",
-    "f_kobe"
+    "b_bmsy",
+    "f_fmsy"
   ),
   plottype = c("timeseries", "percent"),
   report = c("MidAtlantic", "NewEngland"),
   shadedRegion = NULL
 ) {
+  varName <- match.arg(varName)
+  plottype <- match.arg(plottype)
+  report <- match.arg(report)
+
   setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
 
   ### set variables
-  filter_vars <- dplyr::case_when(
-    varName == "b_present" ~ c("b_bmsy", "present_perception"),
-    # varName == "b_historic" ~ c("b_bmsy", "historic_perception"),
-    varName == "f_present" ~ c("f_fmsy", "present_perception"),
-    # varName == "f_historic" ~ c("f_fmsy", "historic_perception"),
-    varName == "b_kobe" ~ c("b_bmsy", "kobe_plot_timeseries"),
-    varName == "f_kobe" ~ c("f_fmsy", "kobe_plot_timeseries")
-  )
+  filter_vars <- varName
   juris <- dplyr::case_when(
     report == "MidAtlantic" ~ "MAFMC",
     report == "NewEngland" ~ "NEFMC"
@@ -60,38 +53,34 @@ plot_stock_status_timeseries <- function(
   )
   plt_dat <- stock_status_timeseries |>
     dplyr::filter(
-      Var == filter_vars[1],
-      Var_Group == filter_vars[2],
+      Var == varName,
+      Var_Group != "historic_perception",
       stringr::str_detect(Jurisdiction, juris),
       !is.na(Value)
     )
+
   # min x for plotting
   min_x <- min(plt_dat$Time, na.rm = TRUE) < 1970
-
-  # if (plottype == "log") {
-  #   plt_dat <- plt_dat |>
-  #     dplyr::mutate(Value = log10(Value))
-  # }
 
   ### plot based on plottype
   if (plottype == "timeseries") {
     msy <- ifelse(filter_vars[1] == "b_bmsy", "B/BMSY", "F/FMSY")
     title <- paste(
       title_region,
-      unique(plt_dat$Var_Group) |>
-        stringr::str_replace_all("_", " ") |>
-        stringr::str_to_lower(),
-      "of",
+      "recent assessment timeseries of",
       msy
     )
 
-    plt <- plt_dat |>
-      dplyr::group_by(Time) |>
+    ts_dat <- plt_dat |>
+      dplyr::filter(stringr::str_detect(Var_Group, "present")) |>
+      dplyr::group_by(Time, Var_Group) |>
       dplyr::mutate(n_stocks = dplyr::n()) |>
+      dplyr::ungroup()
+
+    plt <- ts_dat |>
       ggplot2::ggplot(ggplot2::aes(
         x = Time,
-        y = Value,
-        color = n_stocks
+        y = Value
       )) +
       ggplot2::geom_point() +
       ggplot2::geom_line(ggplot2::aes(group = Var_Stock)) +
@@ -109,18 +98,31 @@ plot_stock_status_timeseries <- function(
       plt <- plt +
         ggplot2::geom_hline(yintercept = 0.5, lty = 2)
     }
+
+    # Lower bar plot of stock counts per year/group
+    n_dat <- ts_dat |>
+      dplyr::distinct(Time, Var_Group, n_stocks)
+
+    plt_n <- n_dat |>
+      ggplot2::ggplot(ggplot2::aes(
+        x = Time,
+        y = n_stocks,
+        fill = Var_Group
+      )) +
+      ggplot2::geom_col(position = "dodge") +
+      viridis::scale_fill_viridis(discrete = TRUE) +
+      ggplot2::ylab("N stocks") +
+      ggplot2::xlab("Time") +
+      ggplot2::guides(fill = "none") +
+      ecodata::theme_facet()
   }
 
   if (plottype == "percent") {
-    msy <- ifelse(filter_vars[1] == "b_bmsy", "B/BMSY", "F/FMSY")
+    msy <- ifelse(varName == "b_bmsy", "B/BMSY", "F/FMSY")
 
     title <- paste(
       title_region,
-      unique(plt_dat$Var_Group) |>
-        stringr::str_replace_all("_", " ") |>
-        stringr::str_to_lower() |>
-        stringr::str_replace("timeseries", "proportion"),
-      "of stocks meeting",
+      "proportion of stocks meeting",
       msy,
       "targets"
     )
@@ -130,40 +132,45 @@ plot_stock_status_timeseries <- function(
         over1 = ifelse(Value > 1, 1, 0),
         over0.5 = ifelse(Value > 0.5, 1, 0)
       ) |>
-      dplyr::group_by(Time, Var) |>
+      dplyr::group_by(Time, Var, Var_Group) |>
       dplyr::summarise(
         number_over_1 = sum(over1),
         number_over_0.5 = sum(over0.5),
-        n_stocks = dplyr::n()
+        n_stocks = dplyr::n(),
+        .groups = "drop"
       ) |>
       dplyr::mutate(
         proportion_over_1 = number_over_1 / n_stocks,
         proportion_over_0.5 = number_over_0.5 / n_stocks
-      )
+      ) |>
+      dplyr::filter(n_stocks > 1)
 
-    if (plt_dat$Var[1] == "b_bmsy") {
+    if (unique(plt_dat$Var) == "b_bmsy") {
       plt <- plt_dat |>
         tidyr::pivot_longer(
           cols = c("proportion_over_1", "proportion_over_0.5")
         ) |>
+        dplyr::mutate(
+          name = name |>
+            stringr::str_replace_all("_", " ") |>
+            stringr::str_to_sentence()
+        ) |>
         ggplot2::ggplot(ggplot2::aes(
           x = Time,
           y = value,
-          color = name |>
-            stringr::str_replace_all("_", " ") |>
-            stringr::str_to_sentence()
+          color = Var_Group
         )) +
         ggplot2::guides(
           color = ggplot2::guide_legend(title = ggplot2::element_blank())
-        )
+        ) +
+        ggplot2::facet_wrap(~name)
     } else {
       plt <- plt_dat |>
         ggplot2::ggplot(ggplot2::aes(
           x = Time,
           y = 1 - proportion_over_1,
-          color = Var
-        )) +
-        ggplot2::theme(legend.position = "none")
+          color = Var_Group
+        ))
     }
 
     plt <- plt +
@@ -174,127 +181,110 @@ plot_stock_status_timeseries <- function(
       ggplot2::ylab("Proportion") +
       ggplot2::ggtitle(title) +
       ecodata::theme_facet()
+
+    # Lower bar plot of stock counts per year and Var_Group
+    plt_n <- plt_dat |>
+      ggplot2::ggplot(ggplot2::aes(
+        x = Time,
+        y = n_stocks,
+        fill = Var_Group
+      )) +
+      ggplot2::geom_col(position = "dodge") +
+      viridis::scale_fill_viridis(discrete = TRUE) +
+      ggplot2::ylab("N stocks") +
+      ggplot2::xlab("Time") +
+      ggplot2::guides(fill = ggplot2::guide_legend(title = NULL)) +
+      ecodata::theme_facet()
   }
 
+  # Sync x-axis limits if needed
   if (min_x) {
-    plt <- plt +
-      ggplot2::xlim(c(1970, NA))
+    plt <- plt + ggplot2::xlim(c(1970, NA))
+    plt_n <- plt_n + ggplot2::xlim(c(1970, NA))
   }
 
-  return(plt)
+  # Remove redundant x-axis text/title on the top plot
+  plt <- plt +
+    ggplot2::theme(
+      axis.title.x = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_blank(),
+      axis.ticks.x = ggplot2::element_blank()
+    )
+
+  # Combine top and bottom plots using ggpubr::ggarrange
+  if (plottype == "percent") {
+    combined_plt <- ggpubr::ggarrange(
+      plt,
+      plt_n,
+      ncol = 1,
+      heights = c(3, 1),
+      align = "v",
+      common.legend = TRUE,
+      legend = "bottom"
+    )
+  } else {
+    combined_plt <- ggpubr::ggarrange(
+      plt,
+      plt_n,
+      ncol = 1,
+      heights = c(3, 1),
+      align = "v"
+    )
+  }
+
+  return(combined_plt)
 }
 
 attr(plot_stock_status_timeseries, "report") <- c("NewEngland", "MidAtlantic")
 attr(plot_stock_status_timeseries, "plottype") <- c("timeseries", "percent")
 attr(plot_stock_status_timeseries, "varName") <- c(
-  "b_present",
-  "f_present",
-  "b_kobe",
-  "f_kobe"
+  "b_bmsy",
+  'f_fmsy'
 )
 
-# p1 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'timeseries',
-#   varName = 'b_present'
-# )
-#
-# p2 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'percent',
-#   varName = 'b_present'
-# )
-#
-# p3 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'timeseries',
-#   varName = 'b_kobe'
-# )
-#
-# p4 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'percent',
-#   varName = 'b_kobe'
-# )
-#
-# ggpubr::ggarrange(p1, p2, p3, p4)
-#
-# p1 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'timeseries',
-#   varName = 'b_present'
-# )
-#
-# p2 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'percent',
-#   varName = 'b_present'
-# )
-#
-# p3 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'timeseries',
-#   varName = 'b_kobe'
-# )
-#
-# p4 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'percent',
-#   varName = 'b_kobe'
-# )
-#
-# ggpubr::ggarrange(p1, p2, p3, p4)
-#
-#
-# p1 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'timeseries',
-#   varName = 'f_present'
-# )
-#
-# p2 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'percent',
-#   varName = 'f_present'
-# )
-#
-# p3 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'timeseries',
-#   varName = 'f_kobe'
-# )
-#
-# p4 <- plot_stock_status_timeseries(
-#   report = 'NewEngland',
-#   plottype = 'percent',
-#   varName = 'f_kobe'
-# )
-#
-# ggpubr::ggarrange(p1, p2, p3, p4)
-#
-#
-# p1 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'timeseries',
-#   varName = 'f_present'
-# )
-#
-# p2 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'percent',
-#   varName = 'f_present'
-# )
-#
-# p3 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'timeseries',
-#   varName = 'f_kobe'
-# )
-#
-# p4 <- plot_stock_status_timeseries(
-#   report = 'MidAtlantic',
-#   plottype = 'percent',
-#   varName = 'f_kobe'
-# )
-#
-# ggpubr::ggarrange(p1, p2, p3, p4)
+ggpubr::ggarrange(
+  plot_stock_status_timeseries(
+    report = 'NewEngland',
+    plottype = 'timeseries',
+    varName = 'b_bmsy'
+  ),
+  plot_stock_status_timeseries(
+    report = 'NewEngland',
+    plottype = 'percent',
+    varName = 'b_bmsy'
+  ),
+  plot_stock_status_timeseries(
+    report = 'NewEngland',
+    plottype = 'timeseries',
+    varName = 'f_fmsy'
+  ),
+  plot_stock_status_timeseries(
+    report = 'NewEngland',
+    plottype = 'percent',
+    varName = 'f_fmsy'
+  )
+)
+
+
+ggpubr::ggarrange(
+  plot_stock_status_timeseries(
+    report = 'MidAtlantic',
+    plottype = 'timeseries',
+    varName = 'b_bmsy'
+  ),
+  plot_stock_status_timeseries(
+    report = 'MidAtlantic',
+    plottype = 'percent',
+    varName = 'b_bmsy'
+  ),
+  plot_stock_status_timeseries(
+    report = 'MidAtlantic',
+    plottype = 'timeseries',
+    varName = 'f_fmsy'
+  ),
+  plot_stock_status_timeseries(
+    report = 'MidAtlantic',
+    plottype = 'percent',
+    varName = 'f_fmsy'
+  )
+)
