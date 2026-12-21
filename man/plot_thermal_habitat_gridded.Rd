@@ -8,7 +8,7 @@ plot_thermal_habitat_gridded(
   shadedRegion = NULL,
   report = "MidAtlantic",
   year = NULL,
-  thresholds = c(15, 24),
+  thresholds = c(10, 15),
   depths = "AllDepths"
 )
 }
