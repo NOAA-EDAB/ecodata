@@ -27,6 +27,5 @@ plot_phyto_bloom(
 ggplot object
 }
 \description{
-Plots time series of phytoplankton bloom metrics
-Plot by season
+Plots time series of phytoplankton bloom metrics by season
 }
