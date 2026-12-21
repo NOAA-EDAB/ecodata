@@ -2,18 +2,63 @@
 % Please edit documentation in R/plot_wind_port.R
 \name{plot_wind_port}
 \alias{plot_wind_port}
-\title{plot revenue by port from wind lease areas}
+\title{Plot Port Revenue Percentages from Offshore Wind Lease Areas}
 \usage{
-plot_wind_port(shadedRegion = NULL, report = "MidAtlantic")
+plot_wind_port(
+  report = c("MidAtlantic", "NewEngland"),
+  varName = c("active", "no_turbines", "all"),
+  plottype = c("standard", "opposite_region"),
+  n = 0
+)
 }
 \arguments{
-\item{shadedRegion}{Numeric vector. Years denoting the shaded region of the plot (most recent 10)}
+\item{report}{Character string specifying the target region when \code{plottype = "standard"}.
+Must be one of \code{"MidAtlantic"} (default) or \code{"NewEngland"}.}
 
-\item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
+\item{varName}{Character string specifying the wind lease status filter. Must be one of ("active", "no_turbines", "all")}
+
+\item{plottype}{Character string specifying the analytical view. Must be one of
+\code{"standard"} (default; top 10 ports within \code{region}) or \code{"opposite_region"}
+(all ports landing species managed by the opposite region).}
+
+\item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
 }
 \value{
-ggplot object
+A \code{ggplot} object depicting annual percentage of port revenue by port.
 }
 \description{
-plot wind_port data
+\code{plot_wind_port()} generates a multi-series \code{ggplot2} line and point chart
+displaying the annual percentage of commercial fishing port revenue derived
+from offshore wind lease areas, stratified by region, lease activity status,
+and regional management view.
+}
+\details{
+Depending on \code{plottype}, the function subsets and formats the input data as follows:
+\itemize{
+\item \strong{\code{"standard"}}: Filters for the specified \code{region} and lease category,
+selects the top 10 ports ranked by highest single-year revenue percentage,
+and generates a region-specific title.
+\item \strong{\code{"opposite_region"}}: Filters for landings flagged as originating from
+species managed by the opposite region (\code{Var_Opp == TRUE}) within the
+selected lease category, displaying all matching ports.
+}
+Port labels formatted as \code{"CITY, ST"} are automatically converted to title case
+(e.g., \code{"New Bedford, MA"}) in the legend. \strong{Note that plot labels may not
+render properly in the RStudio graphical interface. Save plots and view outside of Rstudio.}
+}
+\examples{
+\dontrun{
+# Plot top 10 Mid-Atlantic ports for active wind leases
+plot_wind_port(
+  report = "MidAtlantic",
+  varName = "active",
+  plottype = "standard"
+)
+
+# Plot ports landing opposite-region managed species across all leases
+plot_wind_port(
+  varName = "all",
+  plottype = "opposite_region"
+)
+}
 }
