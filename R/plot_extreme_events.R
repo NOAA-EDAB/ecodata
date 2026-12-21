@@ -1,6 +1,6 @@
-#' plot gulf stream index
+#' plot extreme events (marine heatwaves and cold spells)
 #'
-#' plots gsi dataset. This is a shelfwide indicator
+#' plots extreme_events
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")

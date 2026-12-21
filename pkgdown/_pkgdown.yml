@@ -136,6 +136,7 @@ reference:
     - habs
     - heatwave
     - heatwave_year
+    - extreme_events
     - hudson_river_flow
     - ichthyo_diversity
     - long_term_sst
