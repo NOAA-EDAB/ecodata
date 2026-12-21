@@ -62,7 +62,13 @@ plot_extreme_events <- function(
       "plottype must be one of 'Surface_MHW','Bottom_MHW','Surface_MCS','Bottom_MCS'"
     )
   }
-  plot_title <- paste0(setup$region, ': ', plot_str)
+  plot_title <- paste0(
+    setup$region,
+    ': ',
+    plot_str,
+    ' : ',
+    gsub('_', ' ', filterVar)
+  )
 
   # optional code to wrangle ecodata object prior to plotting
   # e.g., calculate mean, max or other needed values to join below
@@ -108,7 +114,7 @@ plot_extreme_events <- function(
 
   if (report == 'NewEngland') {
     p <- p +
-      ggplot2::facet_wrap(~EPU)
+      ggplot2::facet_wrap(~EPU, ncol = 1)
   }
 
   return(p)

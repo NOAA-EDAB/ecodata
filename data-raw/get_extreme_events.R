@@ -23,7 +23,7 @@ get_extreme_events <- function(save_clean = F) {
     ) |>
     dplyr::mutate(
       Units = dplyr::case_when(
-        grepl('Intensity', Var) ~ 'degree-days (C)',
+        grepl('Intensity', Var) ~ 'degree-days (degrees C x days)',
         grepl('Area_Fraction', Var) ~ 'proportion of area',
         grepl('Duration', Var) ~ 'days'
       )

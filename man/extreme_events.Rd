@@ -13,6 +13,7 @@ A data set containing 2448 rows and 6 columns.
 \item Var: extreme event metrics
 \item Var_Group: Depth (Surface or Bottom) and Type of extreme event (MHW or MCS)
 \item EPU: Ecological Production Unit (EPU) where data originated
+\item Units: units of each Var
 
 }
 }
