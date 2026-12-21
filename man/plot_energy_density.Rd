@@ -4,12 +4,14 @@
 \alias{plot_energy_density}
 \title{plot energy_density}
 \usage{
-plot_energy_density(shadedRegion = NULL, report = "MidAtlantic")
+plot_energy_density(shadedRegion = NULL, report = "MidAtlantic", EPU = "MAB")
 }
 \arguments{
 \item{shadedRegion}{Numeric vector. Years denoting the shaded region of the plot (most recent 10)}
 
-\item{report}{Character string. Which SOE report ("MidAtlantic" only, default)}
+\item{report}{Character String. Which report ("MidAtlantic" or "NewEngland")}
+
+\item{EPU}{Character string. Which EPU to show ('MAB','GB', or 'GOM')}
 }
 \value{
 ggplot object
