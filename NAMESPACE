@@ -121,17 +121,35 @@ importFrom(dplyr,
   select
 )
 importFrom(ggplot2,
+  aes,
   element_blank,
+  element_line,
   element_rect,
   element_text,
+  geom_line,
+  geom_path,
+  geom_point,
+  ggplot,
   ggplot_add,
+  ggtitle,
+  guide_legend,
+  guides,
   labs,
   scale_fill_manual,
   scale_x_date,
+  scale_color_discrete,
   theme,
   theme_bw,
   xlab,
   ylab
 )
 importFrom(stringr,str_wrap)
+importFrom(dplyr,
+  arrange,
+  case_when,
+  filter,
+  full_join,
+  pull
+)
+importFrom(stringr,str_to_lower)
 importFrom(tibble,tibble)
