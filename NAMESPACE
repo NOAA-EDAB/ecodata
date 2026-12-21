@@ -113,27 +113,31 @@ export(theme_facet)
 export(theme_map)
 export(theme_title)
 export(theme_ts)
-importFrom(dplyr,arrange)
-importFrom(dplyr,case_when)
-importFrom(dplyr,filter)
-importFrom(dplyr,full_join)
-importFrom(dplyr,pull)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,element_blank)
-importFrom(ggplot2,element_line)
-importFrom(ggplot2,element_rect)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,geom_line)
-importFrom(ggplot2,geom_path)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,ggplot_add)
-importFrom(ggplot2,ggtitle)
-importFrom(ggplot2,guide_legend)
-importFrom(ggplot2,guides)
-importFrom(ggplot2,scale_color_discrete)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,xlab)
-importFrom(ggplot2,ylab)
+importFrom(dplyr,
+  arrange,
+  case_when,
+  filter,
+  full_join,
+  pull
+)
+importFrom(ggplot2,
+  aes,
+  element_blank,
+  element_line,
+  element_rect,
+  element_text,
+  geom_line,
+  geom_path,
+  geom_point,
+  ggplot,
+  ggplot_add,
+  ggtitle,
+  guide_legend,
+  guides,
+  scale_color_discrete,
+  theme,
+  xlab,
+  ylab
+)
 importFrom(stringr,str_to_lower)
 importFrom(tibble,tibble)
