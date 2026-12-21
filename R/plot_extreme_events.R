@@ -93,7 +93,7 @@ plot_extreme_events <- function(
     ggplot2::geom_point() +
     ggplot2::geom_line() +
     ggplot2::ggtitle(plot_title) +
-    ggplot2::ylab(fix$Units[1]) +
+    ggplot2::ylab(stringr::str_to_title(fix$Units[1])) +
     ggplot2::xlab(ggplot2::element_blank()) +
     ecodata::geom_gls() +
     ecodata::geom_lm(n = n) +
