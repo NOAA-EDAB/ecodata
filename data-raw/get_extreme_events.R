@@ -7,6 +7,7 @@ extreme_events_file <- "ALL_Runs_EPU_Annual_ActiveCarryover_1993_2026.csv"
 
 get_extreme_events <- function(save_clean = F) {
   extreme_events <- read.csv(file.path(raw.dir, extreme_events_file)) |>
+    dplyr::mutate(EPU = ifelse(EPU == 'GoM', 'GOM', EPU)) |>
     dplyr::rename(Time = 'Year') |>
     tidyr::unite('Var_Group', c('Depth', 'Type'), sep = '_') |>
     dplyr::select(

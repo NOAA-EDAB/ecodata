@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_extreme_events.R
 \name{plot_extreme_events}
 \alias{plot_extreme_events}
-\title{plot gulf stream index}
+\title{plot extreme events (marine heatwaves and cold spells)}
 \usage{
 plot_extreme_events(
   shadedRegion = NULL,
@@ -27,5 +27,5 @@ plot_extreme_events(
 ggplot object
 }
 \description{
-plots gsi dataset. This is a shelfwide indicator
+plots extreme_events
 }
