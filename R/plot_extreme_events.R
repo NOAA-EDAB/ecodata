@@ -4,7 +4,7 @@
 #'
 #' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
-#' @param varName Character string. Which variable to plot ("gsi","westgsi")
+#' @param varName Character string. Which variable to plot ("Intensity","Intensity_Active","Intensity_Cumulative","Duration","Duration_Active","Area")
 #' @param plottype Character string. Which type of plot ('Surface_MHW','Bottom_MHW','Surface_MCS')
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
 #'
@@ -14,10 +14,11 @@
 #' @export
 #'
 
-plot_gsi <- function(
+plot_extreme_events <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",
-  varName = "gsi",
+  varName = "Area",
+  plottype = 'Surface_MHW',
   n = 0
 ) {
   # generate plot setup list (same for all plot functions)
@@ -27,25 +28,51 @@ plot_gsi <- function(
   if (report == "MidAtlantic") {
     filterEPUs <- c("MAB")
   } else {
-    message("This indicator is only present in the `MidAtlantic` report")
     filterEPUs <- c("GB", "GOM")
   }
 
-  if (varName == "gsi") {
-    var <- "gulf stream index"
+  if (varName == 'Intensity') {
+    filterVar <- 'Annual_Mean_Intensity'
+  } else if (varName == 'Intensity_Active') {
+    filterVar <- 'Mean_Intensity_Active'
+  } else if (varName == 'Intensity_Cumulative') {
+    filterVar <- 'Cumulative_Intensity_Active'
+  } else if (varName == 'Duration') {
+    filterVar <- 'Annual_Mean_Duration'
+  } else if (varName == 'Duration_Active') {
+    filterVar <- 'Mean_Duration_Active'
+  } else if (varName == 'Area') {
+    filterVar <- 'Annual_Mean_Area_Fraction'
   } else {
-    var <- "western gulf stream index"
+    stop(
+      "varName must be one of 'Intensity','Intensity_Active','Intensity_Cumulative','Duration','Duration_Active','Area'"
+    )
   }
+
+  if (plottype == 'Surface_MHW') {
+    plot_str <- 'Surface Marine Heat Wave'
+  } else if (plottype == 'Bottom_MHW') {
+    plot_str <- 'Bottom Marine Heat Wave'
+  } else if (plottype == 'Surface_MCS') {
+    plot_str <- 'Surface Marine Cold Spell'
+  } else if (plottype == 'Bottom_MCS') {
+    plot_str <- 'Bottom Marine Cold Spell'
+  } else {
+    stop(
+      "plottype must be one of 'Surface_MHW','Bottom_MHW','Surface_MCS','Bottom_MCS'"
+    )
+  }
+  plot_title <- paste0(setup$region, ': ', plot_str)
+
   # optional code to wrangle ecodata object prior to plotting
   # e.g., calculate mean, max or other needed values to join below
 
-  fix <- ecodata::gsi |>
-    dplyr::filter(Var == var) |>
-    dplyr::mutate(Year = floor(Time)) |>
-    dplyr::group_by(Year) |>
-    dplyr::summarise(Value = mean(Value)) |>
-    dplyr::mutate(hline = mean(Value)) |>
-    dplyr::rename(Time = Year)
+  fix <- ecodata::extreme_events |>
+    dplyr::filter(
+      Var == filterVar & Var_Group == plottype,
+      EPU %in% filterEPUs
+    ) |>
+    dplyr::mutate(hline = mean(Value))
 
   # code for generating plot object p
   # ensure that setup list objects are called as setup$...
@@ -65,8 +92,8 @@ plot_gsi <- function(
     ) +
     ggplot2::geom_point() +
     ggplot2::geom_line() +
-    ggplot2::ggtitle(stringr::str_to_title(var)) +
-    ggplot2::ylab("Anomaly") +
+    ggplot2::ggtitle(plot_title) +
+    ggplot2::ylab(fix$Units[1]) +
     ggplot2::xlab(ggplot2::element_blank()) +
     ecodata::geom_gls() +
     ecodata::geom_lm(n = n) +
@@ -79,21 +106,26 @@ plot_gsi <- function(
     ) +
     ecodata::theme_title()
 
-  # optional code for New England specific (2 panel) formatting
-  # if (report == "NewEngland") {
-  #   p <- p +
-  #     ggplot2::theme(legend.position = "bottom",
-  #                    legend.title = ggplot2::element_blank())
-  #
-  # }
-
-  if (report == "NewEngland") {
-    p <- "This indicator is only present in the `MidAtlantic` report"
+  if (report == 'NewEngland') {
+    p <- p +
+      ggplot2::facet_wrap(~EPU)
   }
 
   return(p)
 }
 
 
-attr(plot_gsi, "report") <- c("MidAtlantic", "NewEngland")
-attr(plot_gsi, "varName") <- c("gsi", "westgsi")
+attr(plot_extreme_events, "report") <- c("MidAtlantic", "NewEngland")
+attr(plot_extreme_events, "varName") <- c(
+  "Intensity",
+  "Intensity_Active",
+  "Intensity_Cumulative",
+  "Duration",
+  "Duration_Active",
+  "Area"
+)
+attr(plot_extreme_events, 'plottype') <- c(
+  'Surface_MHW',
+  'Bottom_MHW',
+  'Surface_MCS'
+)

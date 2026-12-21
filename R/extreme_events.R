@@ -8,7 +8,7 @@
 #'     \item Time: Year
 #'     \item Value: Value of variable.
 #'     \item Var: extreme event metrics
-#'     \item Var_Group: Depth (Surface or Bottom) and Type of extreme event (MHW or MCP)
+#'     \item Var_Group: Depth (Surface or Bottom) and Type of extreme event (MHW or MCS)
 #'     \item EPU: Ecological Production Unit (EPU) where data originated
 #'
 #' }
