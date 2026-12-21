@@ -77,7 +77,7 @@ plot_energy_density <- function(
       ylim = c(min(fix$mean_ED) * 0.95, max(fix$mean_ED) * 1.05)
     ) +
     ggplot2::xlab('') +
-    ggplot2::ylab('Mean Enegry Density (kJ/g)') +
+    ggplot2::ylab('Mean Energy Density (kJ/g)') +
     ggplot2::guides(
       color = ggplot2::guide_legend(
         title = 'Season',
