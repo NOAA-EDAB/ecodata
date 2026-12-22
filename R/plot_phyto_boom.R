@@ -56,7 +56,7 @@ plot_phyto_bloom <- function(
     )
   }
 
-  plot_title <- paste0(setup$region, ": ", plottype, ' - ', plot_var)
+  plot_title <- paste0(setup$region, ": ", plottype, ' ', plot_var)
 
   # optional code to wrangle ecodata object prior to plotting
   # e.g., calculate mean, max or other needed values to join below
@@ -70,8 +70,21 @@ plot_phyto_bloom <- function(
 
   if (nrow(fix) == 0) {
     return(
-      'No data available for this combination of report, variable, and season.'
+      paste0(
+        'No data available for this combination: ',
+        report,
+        ', ',
+        plottype,
+        ', ',
+        varName
+      )
     )
+  }
+
+  if (grepl('CHL', varName)) {
+    plot_units <- expression('Chlorophyll (mg m'^-3 * ')')
+  } else {
+    plot_units <- stringr::str_to_title(fix$Units[1])
   }
 
   # code for generating plot object p
@@ -93,7 +106,7 @@ plot_phyto_bloom <- function(
     ggplot2::geom_point() +
     ggplot2::geom_line() +
     ggplot2::ggtitle(plot_title) +
-    ggplot2::ylab(fix$Units[1]) +
+    ggplot2::ylab(plot_units) +
     ggplot2::xlab(ggplot2::element_blank()) +
     # ecodata::geom_gls() +
     # ecodata::geom_lm(n = n) +
