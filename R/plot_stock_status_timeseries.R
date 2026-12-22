@@ -1,23 +1,89 @@
-#' plot stock status time series
+#' Plot stock status time series and stock counts
 #'
-#' Plot time series of stock status
-#' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
-#' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
-#' @param varName Character string. Which variable to plot ("b_present", "b_historic", "f_present", "f_historic", "b_kobe", "f_kobe")
-#' @param plottype Character string. Which plot ("log" = log y-axis, "raw" = untransformed y-axis, "percent" = proportion of stocks meeting target)
-#' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
+#' Creates time series or proportion plots of fishery stock status relative to
+#' management reference points (\eqn{B/B_{MSY}} or \eqn{F/F_{MSY}}) for
+#' Mid-Atlantic (MAFMC) or New England (NEFMC) managed stocks, along with an
+#' optional lower bar plot showing the number of stocks included each year by
+#' group.
 #'
-#' @return ggplot object
+#' @param varName Character string specifying the stock status metric to plot.
+#'   Options are \code{"b_bmsy"} (default; biomass relative to \eqn{B_{MSY}}) or
+#'   \code{"f_fmsy"} (fishing mortality relative to \eqn{F_{MSY}}).
+#' @param plottype Character string specifying the plot layout and content to
+#'   return:
+#'   \describe{
+#'     \item{\code{"timeseries"}}{Combined plot of log10-scaled stock status
+#'       values over time with a lower bar plot of stock counts (default).}
+#'     \item{\code{"timeseries_values"}}{Standalone time series plot of stock
+#'       status values.}
+#'     \item{\code{"timeseries_nstocks"}}{Standalone bar plot of the number of
+#'       stocks per year and group for the time series view.}
+#'     \item{\code{"percent"}}{Combined plot of the proportion of stocks
+#'       meeting target thresholds over time with a lower bar plot of stock
+#'       counts.}
+#'     \item{\code{"percent_values"}}{Standalone plot of the proportion of
+#'       stocks meeting target thresholds.}
+#'     \item{\code{"percent_nstocks"}}{Standalone bar plot of the number of
+#'       stocks per year and group for the proportion view.}
+#'   }
+#' @param report Character string specifying the region/report to filter for.
+#'   Options are \code{"MidAtlantic"} (default; maps to MAFMC) or
+#'   \code{"NewEngland"} (maps to NEFMC).
+#' @param shadedRegion Optional numeric vector of length 2 passed to
+#'   \code{ecodata::plot_setup()} to define a shaded time region on the plot.
+#'   Default is \code{NULL}.
+#'
+#' @return A \code{ggplot} object when \code{plottype} is one of
+#'   \code{"timeseries_values"}, \code{"timeseries_nstocks"},
+#'   \code{"percent_values"}, or \code{"percent_nstocks"}; or a
+#'   \code{ggarrange} object (via \code{ggpubr::ggarrange()}) when
+#'   \code{plottype} is \code{"timeseries"} or \code{"percent"}.
+#'
+#' @importFrom dplyr case_when distinct filter group_by mutate n summarise
+#'   ungroup
+#' @importFrom ecodata plot_setup theme_facet
+#' @importFrom ggplot2 aes element_blank geom_col geom_hline geom_line
+#'   geom_point ggplot ggtitle guide_colorbar guide_legend guides scale_y_continuous
+#'   theme xlab xlim ylab ylim
+#' @importFrom ggpubr ggarrange
+#' @importFrom stringr str_detect str_replace str_replace_all str_starts
+#'   str_to_lower str_to_sentence
+#' @importFrom tidyr pivot_longer
+#' @importFrom viridis scale_color_viridis scale_fill_viridis
+#'
 #' @export
 #'
+#' @examples
+#' \dontrun{
+#' # Combined B/BMSY time series and stock count plot for the Mid-Atlantic
+#' plot_stock_status_timeseries(
+#'   varName = "b_bmsy",
+#'   plottype = "timeseries",
+#'   report = "MidAtlantic"
+#' )
+#'
+#' # Standalone bar plot of stock counts for the New England F/FMSY percent view
+#' plot_stock_status_timeseries(
+#'   varName = "f_fmsy",
+#'   plottype = "percent_nstocks",
+#'   report = "NewEngland"
+#' )
+#' }
+#'
 plot_stock_status_timeseries <- function(
-  data,
   ## TODO: add n variable to calculate short term trend (default = 0, no trend calculated)
   varName = c(
     "b_bmsy",
     "f_fmsy"
   ),
-  plottype = c("timeseries", "percent"),
+  plottype = c(
+    "timeseries",
+    "timeseries_values",
+    "timeseries_nstocks",
+    "percent",
+    "percent_values",
+    "percent_nstocks"
+  ),
   report = c("MidAtlantic", "NewEngland"),
   shadedRegion = NULL
 ) {
@@ -62,12 +128,15 @@ plot_stock_status_timeseries <- function(
   # min x for plotting
   min_x <- min(plt_dat$Time, na.rm = TRUE) < 1970
 
-  ### plot based on plottype
-  if (plottype == "timeseries") {
+  ### plot based on base plottype
+  if (stringr::str_starts(plottype, "timeseries")) {
     msy <- ifelse(filter_vars[1] == "b_bmsy", "B/BMSY", "F/FMSY")
     title <- paste(
       title_region,
-      "recent assessment timeseries of",
+      unique(plt_dat$Var_Group) |>
+        stringr::str_replace_all("_", " ") |>
+        stringr::str_to_lower(),
+      "of",
       msy
     )
 
@@ -89,9 +158,6 @@ plot_stock_status_timeseries <- function(
       ggplot2::scale_y_continuous(transform = "log10") +
       ggplot2::ggtitle(title) +
       ggplot2::ylab(msy) +
-      ggplot2::guides(
-        color = ggplot2::guide_colorbar(title = "Number\nof stocks")
-      ) +
       ecodata::theme_facet()
 
     if (stringr::str_detect(varName, "^b_")) {
@@ -117,12 +183,16 @@ plot_stock_status_timeseries <- function(
       ecodata::theme_facet()
   }
 
-  if (plottype == "percent") {
+  if (stringr::str_starts(plottype, "percent")) {
     msy <- ifelse(varName == "b_bmsy", "B/BMSY", "F/FMSY")
 
     title <- paste(
       title_region,
-      "proportion of stocks meeting",
+      unique(plt_dat$Var_Group) |>
+        stringr::str_replace_all("_", " ") |>
+        stringr::str_to_lower() |>
+        stringr::str_replace("timeseries", "proportion"),
+      "of stocks meeting",
       msy,
       "targets"
     )
@@ -203,7 +273,16 @@ plot_stock_status_timeseries <- function(
     plt_n <- plt_n + ggplot2::xlim(c(1970, NA))
   }
 
-  # Remove redundant x-axis text/title on the top plot
+  ### return requested plot
+  if (plottype %in% c("timeseries_values", "percent_values")) {
+    return(plt)
+  }
+
+  if (plottype %in% c("timeseries_nstocks", "percent_nstocks")) {
+    return(plt_n + ggplot2::ggtitle(paste0(title, ": number of stocks")))
+  }
+
+  # Remove redundant x-axis text/title on the top plot only when combining
   plt <- plt +
     ggplot2::theme(
       axis.title.x = ggplot2::element_blank(),
@@ -211,7 +290,6 @@ plot_stock_status_timeseries <- function(
       axis.ticks.x = ggplot2::element_blank()
     )
 
-  # Combine top and bottom plots using ggpubr::ggarrange
   if (plottype == "percent") {
     combined_plt <- ggpubr::ggarrange(
       plt,
