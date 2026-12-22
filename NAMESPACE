@@ -19,6 +19,7 @@ export(plot_bottom_temp_insitu)
 export(plot_bottom_temp_model_anom)
 export(plot_bottom_temp_model_gridded)
 export(plot_calanus_stage)
+export(plot_cetacean_acoustic)
 export(plot_cetacean_dist)
 export(plot_ch_bay_sal)
 export(plot_ch_bay_temp)
@@ -112,12 +113,17 @@ export(theme_facet)
 export(theme_map)
 export(theme_title)
 export(theme_ts)
+importFrom(PAMscapes,plotAcousticScene)
+importFrom(RColorBrewer,brewer.pal)
 importFrom(dplyr,
   arrange,
   case_when,
+  distinct,
   filter,
   full_join,
-  pull
+  pull,
+  rename,
+  select
 )
 importFrom(ggplot2,
   aes,
@@ -133,10 +139,17 @@ importFrom(ggplot2,
   ggtitle,
   guide_legend,
   guides,
+  labs,
   scale_color_discrete,
+  scale_fill_manual,
+  scale_x_date,
   theme,
+  theme_bw,
   xlab,
   ylab
 )
-importFrom(stringr,str_to_lower)
+importFrom(stringr,
+  str_to_lower,
+  str_wrap
+)
 importFrom(tibble,tibble)

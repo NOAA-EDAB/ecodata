@@ -38,7 +38,9 @@ Imports:
   patchwork,
   ggpubr,
   arfit,
-  Polychrome
+  Polychrome,
+  PAMscapes,
+  RColorBrewer
 Suggests:
     knitr,
     rmarkdown,
