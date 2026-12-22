@@ -6,7 +6,7 @@
 #' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
 #' @param varName Character string. Which Var_Group to plot (port, age, personal_life, employment_position, employment_conditions, pay_shares, expenses, management, satisfaction, perceptions)
 #' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
-#' @param n_cats Numeric scalar. Maximum number of categories to show in bar plot. All others are consolidated into "other"
+#' @param plottype Numeric scalar. Maximum number of categories to show in bar plot. All others are consolidated into "other"
 #'
 #' @return ggplot object
 #'
@@ -17,7 +17,7 @@ plot_crew_survey <- function(
   shadedRegion = NULL,
   report = "MidAtlantic",
   varName = "port",
-  n_cats = 7,
+  plottype = 7,
   n = 0
 ) {
   # generate plot setup list (same for all plot functions)
@@ -29,7 +29,7 @@ plot_crew_survey <- function(
   main_title <- paste0(setup$region, ": Crew Survey: ", formatted_var)
 
   #maximum number of categorical variables shown
-  max_n <- n_cats
+  max_n <- plottype
   plot_cols <- RColorBrewer::brewer.pal(n = max_n + 1, name = 'Set2')
 
   # which report? this may be bypassed for some figures
