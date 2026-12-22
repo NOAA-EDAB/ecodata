@@ -27,7 +27,7 @@ plot_crew_survey <- function(
   main_title <- paste0(setup$region, ": Crew Survey: ", formatted_var)
 
   #maximum number of categorical variables shown
-  max_n <- 6
+  max_n <- 7
   plot_cols <- RColorBrewer::brewer.pal(n = max_n + 1, name = 'Set2')
 
   # which report? this may be bypassed for some figures
