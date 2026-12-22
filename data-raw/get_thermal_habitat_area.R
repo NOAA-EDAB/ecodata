@@ -1,8 +1,8 @@
 ### Thermal Habitat Area - Joe Caracappa
 
 get_thermal_habitat_area <- function(save_clean = F) {
-  thermal_habitat_area <- readRDS(here::here(
-    "data-raw/GLORYS_thermal_habitat_area_1993_2025.rds"
+  thermal_habitat_area <- read.csv(here::here(
+    "data-raw/GLORYS_thermal_habitat_area_1993_2026.csv"
   )) |>
     dplyr::relocate(Time, EPU, Depth, Var, Value, Source)
 

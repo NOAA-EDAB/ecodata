@@ -8,8 +8,8 @@
 
 get_thermal_habitat_gridded <- function(save_clean = F) {
   # load(file.path(raw.dir, th_gridded_rda))
-  thermal_habitat_gridded <- readRDS(here::here(
-    "data-raw/GLORYS_thermal_habitat_gridded_1993_2025.rds"
+  thermal_habitat_gridded <- read.csv(here::here(
+    "data-raw/GLORYS_thermal_habitat_gridded_1993_2026.csv"
   )) |>
     dplyr::relocate(Time, EPU, Depth, Var, Value, Latitude, Longitude, Source)
 
