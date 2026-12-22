@@ -2,29 +2,76 @@
 % Please edit documentation in R/plot_stock_status_timeseries.R
 \name{plot_stock_status_timeseries}
 \alias{plot_stock_status_timeseries}
-\title{plot stock status time series}
+\title{Plot stock status time series and stock counts}
 \usage{
 plot_stock_status_timeseries(
-  data,
-  varName = c("b_present", "b_historic", "f_present", "f_historic"),
-  plottype = c("log", "raw", "percent"),
-  report = c("MidAtlantic", "NewEngland")
+  varName = c("b_bmsy", "f_fmsy"),
+  plottype = c("timeseries", "timeseries_values", "timeseries_nstocks", "percent",
+    "percent_values", "percent_nstocks"),
+  report = c("MidAtlantic", "NewEngland"),
+  shadedRegion = NULL
 )
 }
 \arguments{
-\item{varName}{Character string. Which variable to plot ("b_present", "b_historic", "f_present", "f_historic")}
+\item{varName}{Character string specifying the stock status metric to plot.
+Options are \code{"b_bmsy"} (default; biomass relative to \eqn{B_{MSY}}) or
+\code{"f_fmsy"} (fishing mortality relative to \eqn{F_{MSY}}).}
 
-\item{plottype}{Character string. Which plot ("log" = log y-axis, "raw" = untransformed y-axis, "percent" = proportion of stocks meeting target)}
+\item{plottype}{Character string specifying the plot layout and content to
+return:
+\describe{
+\item{\code{"timeseries"}}{Combined plot of log10-scaled stock status
+values over time with a lower bar plot of stock counts (default).}
+\item{\code{"timeseries_values"}}{Standalone time series plot of stock
+status values.}
+\item{\code{"timeseries_nstocks"}}{Standalone bar plot of the number of
+stocks per year and group for the time series view.}
+\item{\code{"percent"}}{Combined plot of the proportion of stocks
+meeting target thresholds over time with a lower bar plot of stock
+counts.}
+\item{\code{"percent_values"}}{Standalone plot of the proportion of
+stocks meeting target thresholds.}
+\item{\code{"percent_nstocks"}}{Standalone bar plot of the number of
+stocks per year and group for the proportion view.}
+}}
 
-\item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
+\item{report}{Character string specifying the region/report to filter for.
+Options are \code{"MidAtlantic"} (default; maps to MAFMC) or
+\code{"NewEngland"} (maps to NEFMC).}
 
-\item{shadedRegion}{Numeric vector. Years denoting the shaded region of the plot (most recent 10)}
-
-\item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
+\item{shadedRegion}{Optional numeric vector of length 2 passed to
+\code{ecodata::plot_setup()} to define a shaded time region on the plot.
+Default is \code{NULL}.}
 }
 \value{
-ggplot object
+A \code{ggplot} object when \code{plottype} is one of
+\code{"timeseries_values"}, \code{"timeseries_nstocks"},
+\code{"percent_values"}, or \code{"percent_nstocks"}; or a
+\code{ggarrange} object (via \code{ggpubr::ggarrange()}) when
+\code{plottype} is \code{"timeseries"} or \code{"percent"}.
 }
 \description{
-Plot time series of stock status
+Creates time series or proportion plots of fishery stock status relative to
+management reference points (\eqn{B/B_{MSY}} or \eqn{F/F_{MSY}}) for
+Mid-Atlantic (MAFMC) or New England (NEFMC) managed stocks, along with an
+optional lower bar plot showing the number of stocks included each year by
+group.
+}
+\examples{
+\dontrun{
+# Combined B/BMSY time series and stock count plot for the Mid-Atlantic
+plot_stock_status_timeseries(
+  varName = "b_bmsy",
+  plottype = "timeseries",
+  report = "MidAtlantic"
+)
+
+# Standalone bar plot of stock counts for the New England F/FMSY percent view
+plot_stock_status_timeseries(
+  varName = "f_fmsy",
+  plottype = "percent_nstocks",
+  report = "NewEngland"
+)
+}
+
 }

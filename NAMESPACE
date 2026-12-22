@@ -108,5 +108,48 @@ export(theme_facet)
 export(theme_map)
 export(theme_title)
 export(theme_ts)
-importFrom(ggplot2,ggplot_add)
+importFrom(dplyr,
+  case_when,
+  distinct,
+  filter,
+  group_by,
+  mutate,
+  n,
+  summarise,
+  ungroup
+)
+importFrom(ggplot2,
+  aes,
+  element_blank,
+  geom_col,
+  geom_hline,
+  geom_line,
+  geom_point,
+  ggplot,
+  ggplot_add,
+  ggtitle,
+  guide_colorbar,
+  guide_legend,
+  guides,
+  scale_y_continuous,
+  theme,
+  xlab,
+  xlim,
+  ylab,
+  ylim
+)
+importFrom(ggpubr,ggarrange)
+importFrom(stringr,
+  str_detect,
+  str_replace,
+  str_replace_all,
+  str_starts,
+  str_to_lower,
+  str_to_sentence
+)
 importFrom(tibble,tibble)
+importFrom(tidyr,pivot_longer)
+importFrom(viridis,
+  scale_color_viridis,
+  scale_fill_viridis
+)
