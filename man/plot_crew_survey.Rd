@@ -8,6 +8,7 @@ plot_crew_survey(
   shadedRegion = NULL,
   report = "MidAtlantic",
   varName = "port",
+  n_cats = 7,
   n = 0
 )
 }
@@ -17,6 +18,8 @@ plot_crew_survey(
 \item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
 
 \item{varName}{Character string. Which Var_Group to plot (port, age, personal_life, employment_position, employment_conditions, pay_shares, expenses, management, satisfaction, perceptions)}
+
+\item{n_cats}{Numeric scalar. Maximum number of categories to show in bar plot. All others are consolidated into "other"}
 
 \item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
 }
