@@ -1,76 +1,42 @@
 # Wind Port Revenue and Social Indicators
 
-library(tidyverse)
-library(readxl)
-library(stringr)
-library(readr)
-
 raw.dir <- here::here("data-raw")
 
 #### Angela Silva
-wind_port_csv <- "wind_port_revenue_tyrell_2026-01-06 - Abigail Tyrell - NOAA Federal.csv"
+wind_port_csv <- "ecodata_wind_port_2026-11-24 - Abigail Tyrell - NOAA Federal.csv"
 
 get_wind_port <- function(save_clean = F) {
-  # df<- data.frame(State = c(" ME", " MA", " NH", " RI", " CT", " NY", " NJ", " MD", " VA", " NC"),
-  #                 EPU = c("NE", "NE", "NE", "NE", "NE","MAB","MAB","MAB","MAB","MAB"))
-
   # import data
-  wind_port <- read.csv(file.path(raw.dir, wind_port_csv)) %>%
-    # dplyr::filter(lease_status == "All leases") %>%
-    tidyr::separate(PORT_STATE, into = c("City", "State"), sep = ",") %>%
-    # don't think these are necessary anymore
-    dplyr::mutate(
-      City = dplyr::recode(City, "DAVISVILLE" = "NORTH KINGSTOWN"),
-      City = dplyr::recode(City, "HAMPTON BAY" = "HAMPTON BAY/SHINNECOCK"),
-      City = dplyr::recode(City, "SHINNECOCK" = "HAMPTON BAY/SHINNECOCK"),
-      City = dplyr::recode(City, "BARNEGAT" = "BARNEGAT LIGHT"),
-      City = dplyr::recode(City, "LONG BEACH" = "BARNEGAT LIGHT"),
-      City = dplyr::recode(City, "BASS RIVER/YARMOUTH" = "BASS RIVER")
-    ) %>%
-    dplyr::mutate(
-      perc_MAX = perc_MAX * 100,
-      perc_MIN = perc_MIN * 100,
-      perc_AVG = perc_AVG * 100,
-      total_rev = 100 - perc_MIN - perc_MAX
-    ) %>%
-    dplyr::rename(Gentrification = Gent, MaxVal = WEA_MAX) %>%
+  wind_port <- read.csv(file.path(raw.dir, wind_port_csv)) |>
+    tibble::as_tibble() |>
+    dplyr::rename(Time = YEAR, Var = PORT_STATE) |>
     dplyr::mutate(
       EPU = dplyr::case_when(
         region == "MidAtlantic" ~ "MAB",
         region == "NewEngland" ~ "NE"
-      )
-    ) %>%
-    dplyr::select(
-      State,
-      City,
-      EPU,
-      perc_MIN,
-      perc_AVG,
-      perc_MAX,
-      Demographics,
-      Gentrification,
-      MaxVal,
-      lease_status
-    ) %>%
-    tidyr::pivot_wider(
-      names_from = lease_status,
-      values_from = c(
-        perc_MIN,
-        perc_AVG,
-        perc_MAX,
-        Demographics,
-        Gentrification,
-        MaxVal
       ),
-      names_sep = "-"
-    ) %>%
-    tidyr::pivot_longer(
-      cols = -(1:3),
-      names_to = "Var",
-      values_to = "Value"
-    ) %>%
-    #tidyr::separate(City, into = c("City", "State"), sep = ",") %>%
-    dplyr::arrange(State)
+      Units = "proportion of fishing revenue from lease areas",
+      Demographics = dplyr::case_when(Demographics == 1 ~ TRUE, TRUE ~ FALSE),
+      Gent = dplyr::case_when(Gent == 1 ~ TRUE, TRUE ~ FALSE),
+    ) |>
+    dplyr::rename(
+      Var_Opp = opp_region,
+      Var_Demo = Demographics,
+      Var_Gent = Gent,
+      Var_Lease = lease_status,
+      Value = percent
+    ) |>
+    dplyr::select(
+      Time,
+      EPU,
+      Var,
+      Var_Opp,
+      Var_Demo,
+      Var_Gent,
+      Var_Lease,
+      Value,
+      Units
+    )
 
   if (save_clean) {
     usethis::use_data(wind_port, overwrite = T)
