@@ -7,7 +7,7 @@
 plot_phyto_bloom(
   shadedRegion = NULL,
   report = "MidAtlantic",
-  varName = "Start_DOY",
+  varName = "DOY",
   plottype = "Fall",
   n = 0
 )
@@ -17,7 +17,7 @@ plot_phyto_bloom(
 
 \item{report}{Character string. Which SOE report ("MidAtlantic", "NewEngland")}
 
-\item{varName}{Character string. Which variable to plot (Start_DOY, Peak_DOY, End_DOY, Duration_days, Num_peaks, Max_CHL, or Integrated_CHL)}
+\item{varName}{Character string. Which variable to plot (DOY, CHL, count)}
 
 \item{plottype}{Character string. Which season to plot (Winter, Spring, Summer, or Fall)}
 
