@@ -10,24 +10,21 @@ get_phyto_bloom <- function(save_clean = F) {
     file.path(raw.dir, phyto_bloom_file),
     header = T,
     skip = 57
-  )
+  ) |>
+    dplyr::rename(Time = 'Year', EPU = 'subarea', Var_Season = 'Season')
 
-  dplyr::filter(phyto_bloom_raw, Year == 2025)
-
-  phyto_bloom <- phyto_bloom_raw |>
+  phyto_bloom_stats <- phyto_bloom_raw |>
     dplyr::select(
-      Year,
-      subarea,
-      Season,
+      Time,
+      EPU,
+      Var_Season,
       Start_DOY,
       Peak_DOY,
       End_DOY,
       Duration_Days,
-      Num_Peaks,
       Max_CHL,
       Integrated_CHL
     ) |>
-    dplyr::rename(Time = 'Year', EPU = 'subarea', Var_Season = 'Season') |>
     tidyr::pivot_longer(
       Start_DOY:Integrated_CHL,
       names_to = 'Var',
@@ -44,7 +41,6 @@ get_phyto_bloom <- function(save_clean = F) {
           "End_DOY" ~ max(Value, na.rm = T),
           "Max_CHL" ~ max(Value, na.rm = T),
           "Duration_Days" ~ sum(Value, na.rm = T),
-          "Num_Peaks" ~ sum(Value, na.rm = T),
           "Peak_DOY" ~ mean(Value, na.rm = T),
           .default = mean(Value, na.rm = T)
         )
@@ -55,15 +51,28 @@ get_phyto_bloom <- function(save_clean = F) {
       Units = dplyr::case_when(
         grepl("DOY", Var) ~ 'day of year',
         grepl("Duration", Var) ~ 'days',
-        Var == 'Num_Peaks' ~ 'count',
         grepl('CHL', Var) ~ 'mg/m^3'
       )
-    ) |>
+    )
+
+  phyto_bloom_count <- phyto_bloom_raw |>
+    dplyr::group_by(Time, EPU, Var_Season) |>
+    dplyr::summarise(Value = dplyr::n(), .groups = 'drop') |>
+    dplyr::mutate(Var = 'Bloom_Count', Units = 'number of blooms')
+
+  phyto_bloom <- phyto_bloom_stats |>
+    dplyr::bind_rows(phyto_bloom_count) |>
     tidyr::complete(
       Time = tidyr::full_seq(Time, 1),
       EPU,
       Var_Season,
       tidyr::nesting(Var, Units)
+    ) |>
+    dplyr::mutate(
+      Value = dplyr::case_when(
+        is.na(Value) & (Var %in% c('Duration_Days', 'Bloom_Count')) ~ 0,
+        TRUE ~ Value
+      )
     )
 
   if (save_clean) {

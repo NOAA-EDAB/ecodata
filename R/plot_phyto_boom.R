@@ -44,7 +44,7 @@ plot_phyto_bloom <- function(
     filterVars <- c('Max_CHL', 'Integrated_CHL')
     plot_var <- 'Bloom Chlorophyll'
   } else if (varName == 'Count') {
-    filterVars <- 'Num_Peaks'
+    filterVars <- 'Bloom_Count'
     plot_var <- 'Number of Blooms'
   } else {
     stop(
@@ -60,7 +60,7 @@ plot_phyto_bloom <- function(
       EPU %in% filterEPUs & Var %in% filterVars & Var_Season == plottype
     )
 
-  if (nrow(fix) == 0) {
+  if (nrow(na.omit(fix)) == 0) {
     return(
       paste0(
         'No data available for this combination: ',
