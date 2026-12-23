@@ -82,7 +82,7 @@ plot_engagement <- function(
         panel.grid.major = ggplot2::element_blank(),
         panel.grid.minor = ggplot2::element_line(
           color = "#8ccde3",
-          size = 0.2,
+          linewidth = 0.2,
           linetype = 2
         )
       ) +

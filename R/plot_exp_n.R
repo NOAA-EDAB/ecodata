@@ -84,7 +84,7 @@ plot_exp_n <- function(
       ggplot2::aes(ymax = pmax(upper, 0), ymin = lower, x = Time),
       alpha = 0.5
     ) +
-    ggplot2::geom_line(size = setup$lwd - 0.5) +
+    ggplot2::geom_line(linewidth = setup$lwd - 0.5) +
     ggplot2::geom_point(size = setup$pcex - 0.5) +
     #ecodata::geom_lm(aes(x = Time, y = Value, group = Var))+
     #ecodata::geom_lm()+

@@ -54,11 +54,11 @@ plot_hms_landings <- function(
   #
   p <- apex |>
     ggplot2::ggplot(ggplot2::aes(x = Time, y = Value, color = Var)) +
-    ggplot2::geom_line(size = setup$lwd) +
+    ggplot2::geom_line(linewidth = setup$lwd) +
     ggplot2::geom_point(size = setup$pcex) +
     ggplot2::geom_hline(
-      ggplot2::aes(yintercept = hline, color = Var, size = Var),
-      size = setup$hline.size,
+      ggplot2::aes(yintercept = hline, color = Var, linewidth = Var),
+      linewidth = setup$hline.size,
       alpha = setup$hline.alpha,
       linetype = setup$hline.lty
     ) +

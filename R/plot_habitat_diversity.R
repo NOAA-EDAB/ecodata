@@ -142,7 +142,7 @@ plot_habitat_diversity <- function(
       ggplot2::geom_line(
         data = fix,
         ggplot2::aes(x = Time, y = mean, color = EPU),
-        size = setup$line.size
+        linewidth = setup$line.size
       ) +
       ggplot2::ggtitle(paste(
         report,
