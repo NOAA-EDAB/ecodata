@@ -77,7 +77,7 @@ plot_comdat_profit <- function(
       ecodata::geom_lm(n = n) +
       ggplot2::geom_hline(
         ggplot2::aes(yintercept = hline, color = Var),
-        size = setup$hline.size,
+        linewidth = setup$hline.size,
         alpha = setup$hline.alpha,
         linetype = setup$hline.lty
       )
@@ -104,7 +104,7 @@ plot_comdat_profit <- function(
       ecodata::geom_lm(n = n) +
       ggplot2::geom_hline(
         ggplot2::aes(yintercept = hline),
-        size = setup$hline.size,
+        linewidth = setup$hline.size,
         alpha = setup$hline.alpha,
         linetype = setup$hline.lty
       )
