@@ -34,7 +34,7 @@ theme_ts <- function(...) {
       panel.border = ggplot2::element_rect(
         colour = "black",
         fill = NA,
-        size = 0.75
+        linewidth = 0.75
       ),
 
       # facets
