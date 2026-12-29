@@ -29,7 +29,7 @@
 
 plot_cetacean_acoustic <- function(report = "MidAtlantic") {
   # plot data
-  plt_data <- cetacean_acoustic |>
+  plt_data <- ecodata::cetacean_acoustic |>
     dplyr::rename(
       UTC = Time,
       species = Var,
