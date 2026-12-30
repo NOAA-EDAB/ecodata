@@ -1,166 +1,226 @@
-#' plot revenue by port from wind lease areas
+#' Plot Port Revenue Percentages from Offshore Wind Lease Areas
 #'
-#' plot wind_port data
+#' @description
+#' `plot_wind_port()` generates a multi-series `ggplot2` line and point chart
+#' displaying the annual percentage of commercial fishing port revenue derived
+#' from offshore wind lease areas, stratified by region, lease activity status,
+#' and regional management view.
 #'
-#' @param shadedRegion Numeric vector. Years denoting the shaded region of the plot (most recent 10)
-#' @param report Character string. Which SOE report ("MidAtlantic", "NewEngland")
+#' @details
+#' Depending on `plottype`, the function subsets and formats the input data as follows:
+#' \itemize{
+#'   \item **`"standard"`**: Filters for the specified `region` and lease category,
+#'         selects the top 10 ports ranked by highest single-year revenue percentage,
+#'         and generates a region-specific title.
+#'   \item **`"opposite_region"`**: Filters for landings flagged as originating from
+#'         species managed by the opposite region (`Var_Opp == TRUE`) within the
+#'         selected lease category, displaying all matching ports.
+#' }
+#' Port labels formatted as `"CITY, ST"` are automatically converted to title case
+#' (e.g., `"New Bedford, MA"`) in the legend. **Note that plot labels may not
+#' render properly in the RStudio graphical interface. Save plots and view outside of Rstudio.**
+#' @param report Character string specifying the target region when `plottype = "standard"`.
+#'   Must be one of `"MidAtlantic"` (default) or `"NewEngland"`.
+#' @param varName Character string specifying the wind lease status filter. Must be one of ("active", "no_turbines", "all")
+#' @param plottype Character string specifying the analytical view. Must be one of
+#'   `"standard"` (default; top 10 ports within `region`) or `"opposite_region"`
+#'   (all ports landing species managed by the opposite region).
+#' @param n Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)
+
 #'
-#' @return ggplot object
+#' @return A `ggplot` object depicting annual percentage of port revenue by port.
 #'
+#' @importFrom dplyr case_when filter full_join arrange pull
+#' @importFrom ggplot2 ggplot aes geom_line geom_point geom_path ylab xlab
+#'   scale_color_discrete ggtitle theme element_blank element_line element_rect
+#'   element_text guides guide_legend
+#' @importFrom stringr str_to_lower
 #'
 #' @export
 #'
-
+#' @examples
+#' \dontrun{
+#' # Plot top 10 Mid-Atlantic ports for active wind leases
+#' plot_wind_port(
+#'   report = "MidAtlantic",
+#'   varName = "active",
+#'   plottype = "standard"
+#' )
+#'
+#' # Plot ports landing opposite-region managed species across all leases
+#' plot_wind_port(
+#'   varName = "all",
+#'   plottype = "opposite_region"
+#' )
+#' }
 plot_wind_port <- function(
-  shadedRegion = NULL,
-  report = "MidAtlantic"
+  report = c("MidAtlantic", "NewEngland"),
+  varName = c("active", "no_turbines", "all"),
+  plottype = c("standard", "opposite_region"),
+  n = 0
 ) {
-  # generate plot setup list (same for all plot functions)
-  setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
+  report <- match.arg(report)
+  varName <- match.arg(varName)
+  plottype <- match.arg(plottype)
 
-  # which report? this may be bypassed for some figures
-  if (report == "MidAtlantic") {
-    filterEPUs <- c("MAB")
-    region <- "Mid Atlantic"
-    council <- "MAFMC"
-  } else {
-    filterEPUs <- c("NE")
-    region <- "New England"
-    council <- "NEFMC"
-  }
+  data <- ecodata::wind_port
 
-  ## convert back to semi-wide format
-  data <- ecodata::wind_port |>
-    dplyr::filter(.data$EPU == filterEPUs) |>
-    tidyr::separate_wider_delim(
-      cols = Var,
-      delim = "-",
-      names = c("Var", "lease_status")
-    ) |>
-    tidyr::pivot_wider(names_from = Var, values_from = Value) |>
-    dplyr::mutate(
-      PORT_STATE = paste(.data$City, .data$State, sep = ", ") |>
-        stringr::str_squish()
-    ) |>
-    dplyr::select(-c(State, City))
-
-  data$lease_status <- factor(
-    data$lease_status,
-    levels = c(
-      "All leases",
-      "Leases, construction not in progress",
-      "Leases, construction in progress or complete"
-    )
+  lease_cat <- dplyr::case_when(
+    varName == "active" ~ "Leases, construction in progress or complete",
+    varName == "no_turbines" ~ "Leases, construction not in progress",
+    varName == "all" ~ "All leases"
   )
 
-  # order ports
-  port_order <- data |>
-    dplyr::filter(lease_status == "All leases") |>
-    dplyr::arrange(-MaxVal)
+  # Avoid column/variable name collision inside dplyr::filter()
+  region_name <- dplyr::case_when(
+    report == "NewEngland" ~ "NE",
+    report == "MidAtlantic" ~ "MAB"
+  )
 
-  # data$PORT_STATE <- factor(stringr::str_wrap(data$PORT_STATE, 20),
-  #                           levels = stringr::str_wrap(port_order$PORT_STATE, 20))
-  data$PORT_STATE <- factor(data$PORT_STATE, levels = port_order$PORT_STATE)
+  if (plottype == "standard") {
+    plt_dat <- data |>
+      dplyr::filter(
+        EPU == region_name,
+        Var_Lease == lease_cat
+      )
+  } else if (plottype == "opposite_region") {
+    plt_dat <- data |>
+      dplyr::filter(
+        Var_Opp == TRUE,
+        Var_Lease == lease_cat
+      )
+  }
 
-  title <- paste(region, "Port Revenue from Wind Lease Areas")
-
-  # update options here if wanting to add two columns
-  num_cols <- ifelse(length(unique(data$PORT_STATE)) > 5, 1, 1)
-
-  # only keep "all lease" column for ports that can't display by lease status
-  plt_data <- data |>
-    # drop na's created by pivoting
-    tidyr::drop_na(perc_AVG) |>
-    dplyr::group_by(PORT_STATE) |>
-    dplyr::mutate(keep_all_lease = dplyr::n() == 1) |>
-    dplyr::filter(
-      lease_status != "All leases" |
-        keep_all_lease
-    )
-
-  # print(head(plt_data))
-
-  symbol_data <- data |>
-    dplyr::select(PORT_STATE, Demographics, Gentrification) |>
-    tidyr::pivot_longer(
-      cols = c(Demographics, Gentrification),
-      names_to = "Variable"
-    ) |>
-    dplyr::filter(!value == "NA") |>
+  ## add symbols for gent/demographics
+  ## this has to be done before 0 padding
+  plt_dat <- plt_dat |>
     dplyr::mutate(
-      symbol = dplyr::recode(Variable, Demographics = -7, Gentrification = -3),
-      Variable = dplyr::recode(
-        Variable,
-        "Demographics" = "Mid-High to High Demographics Concerns",
-        "Gentrification" = "Mid-High to High Gentrification Concerns"
+      Var = ifelse(
+        Var_Gent,
+        paste(Var, "*"),
+        Var
       )
+    ) |>
+    dplyr::mutate(
+      Var = ifelse(
+        Var_Demo,
+        paste(Var, "+"),
+        Var
+      )
+    ) |>
+    # Pad missing Time x Var combinations with NAs for plotting
+    tidyr::complete(
+      Time = tidyr::full_seq(Time, period = 1),
+      Var,
+      fill = list(Value = NA)
     )
 
-  plt <- plt_data |>
+  # pad0 <- expand.grid(
+  #   Time = unique(plt_dat$Time),
+  #   Var = unique(plt_dat$Var)
+  # )
+  #
+  # plt_dat <- plt_dat |>
+  #   dplyr::full_join(pad0, by = c("Time", "Var")) |>
+  #   dplyr::arrange(Time)
+
+  ordered_ports <- plt_dat |>
+    dplyr::arrange(-Value) |>
+    dplyr::pull(Var) |>
+    unique()
+
+  # For standard plot, restrict to top 10 ports
+  if (plottype == "standard") {
+    plt_dat <- plt_dat |>
+      dplyr::filter(Var %in% ordered_ports[1:10])
+
+    new_reg <- ifelse(report == "MidAtlantic", "Mid-Atlantic", "New England")
+
+    title <- paste(
+      new_reg,
+      "top 10 ports with revenue from",
+      stringr::str_to_lower(lease_cat) |>
+        stringr::str_replace(", ", " with ")
+    )
+  } else if (plottype == "opposite_region") {
+    title <- paste(
+      "Ports landing species managed by the opposite region in",
+      stringr::str_to_lower(lease_cat) |>
+        stringr::str_replace(", ", " with ")
+    )
+  }
+
+  gent <- nrow(plt_dat |> dplyr::filter(Var_Gent)) > 0
+  demo <- nrow(plt_dat |> dplyr::filter(Var_Demo)) > 0
+
+  cap <- dplyr::case_when(
+    gent & !demo ~ "* Med-High to High Gentrification",
+    demo & !gent ~ "+ Med-High to High Demographics",
+    gent & demo ~
+      "* Med-High to High Gentrification + Med-High to High Demographics",
+    TRUE ~ NA
+  )
+
+  ## get colors (too many for using palette directly)
+  n_colors <- length(unique(plt_dat$Var))
+  expanded_pal <- grDevices::colorRampPalette(RColorBrewer::brewer.pal(
+    12,
+    "Paired"
+  ))(n_colors)
+
+  plt <- plt_dat |>
+
+    ## plot
     ggplot2::ggplot(ggplot2::aes(
-      x = PORT_STATE,
-      y = perc_AVG,
-      fill = lease_status
+      x = Time,
+      y = Value,
+      color = Var
     )) +
-    ggplot2::geom_col(
-      position = ggplot2::position_dodge(width = 1, preserve = "single")
-    ) +
-    ggplot2::geom_errorbar(
-      ggplot2::aes(ymin = perc_MIN, ymax = perc_MAX),
-      width = 0.5,
-      position = ggplot2::position_dodge(width = 1, preserve = "single"),
-      color = "gray20"
-    ) +
-    ggplot2::geom_point(
-      data = symbol_data,
-      ggplot2::aes(y = symbol, x = PORT_STATE, shape = Variable),
-      inherit.aes = FALSE
-    ) +
-    ggplot2::scale_shape_manual(values = c(16, 17)) +
-    ggplot2::scale_fill_manual(
-      values = c(
-        "Leases, construction in progress or complete" = "#DB6015",
-        "Leases, construction not in progress" = "#002364",
-        "All leases" = "#4B8320"
-      )
-    ) +
-    ggplot2::ylim(c(NA, 100)) +
-    ggplot2::theme_bw() +
-    ggplot2::coord_flip() +
-    ggplot2::facet_wrap(~PORT_STATE, ncol = num_cols, scales = "free_y") +
-    ggplot2::theme(
-      strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_blank(),
-      axis.title.y = ggplot2::element_blank(),
-      axis.text.y = ggplot2::element_text(size = 8),
-      legend.title = ggplot2::element_blank(),
-      legend.position = "bottom",
-      legend.box = "vertical",
-      panel.spacing = ggplot2::unit(2, "pt"),
-      panel.border = ggplot2::element_rect(color = "gray50"),
-      panel.grid.major.y = ggplot2::element_blank(),
-      panel.grid.minor = ggplot2::element_blank(),
-      plot.title.position = "plot",
-      plot.title = ggplot2::element_text(hjust = 1),
-      # not sure any of this space adjustment is actually working
-      legend.key.spacing.y = ggplot2::unit(1, "pt"),
-      legend.spacing.y = ggplot2::unit(0, "pt"),
-      legend.box.spacing = ggplot2::unit(0, "pt"),
-      legend.margin = ggplot2::unit(0, "pt"),
-      plot.caption = ggplot2::element_text(hjust = 0, size = 8)
-    ) +
-    ggplot2::ylab("Percent revenue") +
-    ggplot2::guides(
-      fill = ggplot2::guide_legend(ncol = 1, order = 1),
-      shape = ggplot2::guide_legend(ncol = 1, order = 2)
+    ggplot2::geom_line() +
+    ggplot2::geom_point(size = 3) +
+    ggplot2::geom_path(linewidth = 0.2) +
+    ## TODO: these are both erroring
+    # ecodata::geom_gls() +
+    # ecodata::geom_lm(n = n) +
+    ggplot2::ylab("Proportion of port revenue") +
+    ggplot2::xlab("Year") +
+    ggplot2::scale_color_manual(
+      labels = ~ gsub(
+        "\\b([A-Z])([A-Z]+)(?=.*,)",
+        "\\U\\1\\L\\2",
+        .x,
+        perl = TRUE
+      ),
+      values = expanded_pal
     ) +
     ggplot2::ggtitle(title) +
-    ggh4x::force_panelsizes(rows = ggplot2::unit(0.35, "cm"))
+    ggplot2::theme(
+      legend.position = "bottom",
+      legend.box = "horizontal",
+      legend.text = ggplot2::element_text(size = 12),
+      panel.grid.major = ggplot2::element_blank(),
+      panel.grid.minor = ggplot2::element_line(
+        color = "#8ccde3",
+        linewidth = 0.2,
+        linetype = 2
+      ),
+      panel.background = ggplot2::element_blank(),
+      panel.border = ggplot2::element_rect(
+        colour = "black",
+        fill = NA,
+        linewidth = 0.75
+      ),
+      plot.title = ggplot2::element_text(size = 12),
+      axis.title.y = ggplot2::element_text(size = 12),
+      axis.text = ggplot2::element_text(size = 10),
+      axis.title.x = ggplot2::element_blank()
+    ) +
+    ggplot2::guides(color = ggplot2::guide_legend(ncol = 3, title = NULL)) +
+    ggplot2::labs(caption = cap)
 
   return(plt)
 }
 
-# plot_wind_port()
-# plot_wind_port(report = "NewEngland")
-
 attr(plot_wind_port, "report") <- c("MidAtlantic", "NewEngland")
+attr(plot_wind_port, "varName") <- c("active", "no_turbines", "all")
+attr(plot_wind_port, "plottype") <- c("standard", "opposite_region")

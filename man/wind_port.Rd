@@ -5,14 +5,18 @@
 \alias{wind_port}
 \title{Community Port Landings and Revenue from Wind Energy Areas (WEAs)}
 \format{
-Data set contains 312 rows and 5 columns
+Data set contains 1973 rows and 8 columns
 
 \itemize{
-\item City: Fishing Community.
-\item State: State that fishing community is located.
-\item Var: Revenue percenatage and social vulnerability score.
-\item Value: Value: Value of variable  \code{Var}.
+\item Time: Year
 \item EPU: Ecological Production Unit (EPU) where fishing community is located.
+\item Var: City and state where the fishing community is located.
+\item Var_Opp: Whether the fishing community derives more than 50\% of its revenue and landings within the Var_lease area from species managed by the opposite region's council
+\item Var_Demo: Demographics status, based on census data
+\item Var_Gent: Gentrification status, based on census data
+\item Var_Lease: The group of leases
+\item Value: Proportion of fishing community revenue from lease area
+\item Units: Units
 }
 }
 \usage{
