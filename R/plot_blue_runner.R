@@ -74,7 +74,7 @@ plot_blue_runner <- function(shadedRegion = NULL, report = "MidAtlantic") {
       panel.border = ggplot2::element_rect(
         colour = "black",
         fill = NA,
-        size = 0.75
+        linewidth = 0.75
       ),
       legend.key = ggplot2::element_blank(),
       axis.title = ggplot2::element_text(size = 11),

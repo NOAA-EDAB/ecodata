@@ -115,7 +115,7 @@ plot_commercial_div <- function(
     ggplot2::xlab(ggplot2::element_blank()) +
     ggplot2::geom_hline(
       ggplot2::aes(yintercept = hline, color = Var),
-      size = setup$hline.size,
+      linewidth = setup$hline.size,
       alpha = setup$hline.alpha,
       linetype = setup$hline.lty
     ) +

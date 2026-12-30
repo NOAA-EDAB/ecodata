@@ -75,7 +75,7 @@ plot_recdat <- function(
       ymax = Inf
     ) +
     ggplot2::geom_point(size = setup$pcex) +
-    ggplot2::geom_line(size = setup$lwd) +
+    ggplot2::geom_line(linewidth = setup$lwd) +
     ggplot2::ggtitle(vtitle) +
     ggplot2::ylab(vylab) +
     ggplot2::xlab(ggplot2::element_blank()) +

@@ -87,7 +87,10 @@ plot_cold_pool <- function(
       ymin = -Inf,
       ymax = Inf
     ) +
-    ggplot2::geom_line(ggplot2::aes(x = Time, y = Value), size = setup$lwd) + #, color = Source
+    ggplot2::geom_line(
+      ggplot2::aes(x = Time, y = Value),
+      linewidth = setup$lwd
+    ) + #, color = Source
     ggplot2::geom_point(
       ggplot2::aes(x = Time, y = Value, shape = Source),
       size = setup$pcex
@@ -151,7 +154,7 @@ plot_cold_pool <- function(
     ) +
     ggplot2::geom_line(
       ggplot2::aes(x = Time, y = Value * 85.5),
-      size = setup$lwd
+      linewidth = setup$lwd
     ) + #, color = Source
     ggplot2::geom_point(
       ggplot2::aes(x = Time, y = Value * 85.5, shape = Source),
@@ -215,7 +218,10 @@ plot_cold_pool <- function(
       ymin = -Inf,
       ymax = Inf
     ) +
-    ggplot2::geom_line(ggplot2::aes(x = Time, y = Value), size = setup$lwd) + #, color = Source
+    ggplot2::geom_line(
+      ggplot2::aes(x = Time, y = Value),
+      linewidth = setup$lwd
+    ) + #, color = Source
     ggplot2::geom_point(
       ggplot2::aes(x = Time, y = Value, shape = Source),
       size = setup$pcex

@@ -81,7 +81,7 @@ plot_heatwave <- function(
     ggplot2::scale_x_continuous(expand = c(0.01, 0.01)) +
     ggplot2::geom_hline(
       ggplot2::aes(yintercept = hline),
-      size = setup$hline.size,
+      linewidth = setup$hline.size,
       alpha = setup$hline.alpha,
       linetype = setup$hline.lty
     ) +

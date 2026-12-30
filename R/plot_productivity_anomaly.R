@@ -173,7 +173,7 @@ plot_productivity_anomaly <- function(
         ggplot2::aes(x = Time, y = Total),
         linewidth = 1
       ) +
-      ggplot2::geom_hline(size = 0.3, ggplot2::aes(yintercept = 0)) +
+      ggplot2::geom_hline(linewidth = 0.3, ggplot2::aes(yintercept = 0)) +
       ggplot2::xlab("") +
       ggplot2::ylab("Recruitment Anomaly") +
       ggplot2::labs(
@@ -390,7 +390,7 @@ plot_stackbarcpts_single <- function(
         )
       }
     } +
-    ggplot2::geom_hline(size = 0.3, ggplot2::aes(yintercept = 0)) +
+    ggplot2::geom_hline(linewidth = 0.3, ggplot2::aes(yintercept = 0)) +
     ggplot2::xlab(xlab) +
     ggplot2::ylab(ylab) +
     ggplot2::ggtitle(titl) +
