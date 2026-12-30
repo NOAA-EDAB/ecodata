@@ -7,7 +7,7 @@ library(readr)
 
 raw.dir <- here::here("data-raw")
 
-abc_acl_xlsx <- "MAFMC_ABC_ACL_catch through 2024 - Brandon Muffley - NOAA Affiliate.xlsx"
+abc_acl_xlsx <- "MAFMC_ABC_ACL_catch through 2025 - Brandon Muffley - NOAA Affiliate.xlsx"
 NEFMC_abc_acl_xlsx <- "NEFMC_abc_acl.xlsx"
 
 get_abc_acl <- function(save_clean = F) {
@@ -42,7 +42,9 @@ get_abc_acl <- function(save_clean = F) {
         "ABC or ACL 2023",
         "Catch 2023",
         "ABC or ACL 2024",
-        "Catch 2024"
+        "Catch 2024",
+        "ABC or ACL 2025",
+        "Catch 2025"
       ),
       names_to = "Var",
       values_to = "Value"
