@@ -231,16 +231,4 @@ plot_stock_status <- function(shadedRegion = NULL, report = "MidAtlantic") {
   return(list(p = p, unknown = unknown))
 }
 
-#plot_stock_status(report = "NewEngland")
-#ggplot2::ggsave(
-#  here::here("images/ne_stock_status_test3.png"),
-#  width = 6.5,
-#  height = 5
-#)
-
-#plot_stock_status(report = "MidAtlantic")
-#ggplot2::ggsave(
-#  here::here("images/mab_stock_status_test3.png"),
-#  width = 6.5,
-#  height = 5
-#)
+attr(plot_stock_status, "report") <- c("MidAtlantic", "NewEngland")
