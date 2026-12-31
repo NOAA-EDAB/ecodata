@@ -68,6 +68,7 @@ reference:
     - fuel_price
     - port_activity
     - hms_landings
+    - hms_rec_effort
     - hms_stock_status
     - recdat
     - rec_hms
