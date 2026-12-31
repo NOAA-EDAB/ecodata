@@ -5,10 +5,9 @@
 \title{Plot stock status time series and stock counts}
 \usage{
 plot_stock_status_timeseries(
-  varName = c("b_bmsy", "f_fmsy"),
-  plottype = c("timeseries", "timeseries_values", "timeseries_nstocks", "percent",
-    "percent_values", "percent_nstocks"),
-  report = c("MidAtlantic", "NewEngland"),
+  varName = "b_bmsy",
+  plottype = "timeseries",
+  report = "MidAtlantic",
   shadedRegion = NULL
 )
 }

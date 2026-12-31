@@ -72,25 +72,11 @@
 #'
 plot_stock_status_timeseries <- function(
   ## TODO: add n variable to calculate short term trend (default = 0, no trend calculated)
-  varName = c(
-    "b_bmsy",
-    "f_fmsy"
-  ),
-  plottype = c(
-    "timeseries",
-    "timeseries_values",
-    "timeseries_nstocks",
-    "percent",
-    "percent_values",
-    "percent_nstocks"
-  ),
-  report = c("MidAtlantic", "NewEngland"),
+  varName = "b_bmsy",
+  plottype = "timeseries",
+  report = "MidAtlantic",
   shadedRegion = NULL
 ) {
-  varName <- match.arg(varName)
-  plottype <- match.arg(plottype)
-  report <- match.arg(report)
-
   setup <- ecodata::plot_setup(shadedRegion = shadedRegion, report = report)
 
   ### set variables
@@ -105,18 +91,8 @@ plot_stock_status_timeseries <- function(
     "New England"
   )
 
-  ### wrangle data
-  ## temp fix -- pull data before it's integrated from workflows
-  source(
-    "https://raw.githubusercontent.com/NEFSC/READ_EDAB_SOE_Workflows/refs/heads/feature/i95-format-stock-status/R/create_stock_status_timeseries.R"
-  )
-  source(
-    "https://raw.githubusercontent.com/NEFSC/READ_EDAB_SOE_Workflows/refs/heads/feature/i95-format-stock-status/R/msys_helpers.R"
-  )
-  stock_status_timeseries <- create_stock_status_timeseries(
-    input_path_present_key = "\\\\nefscdata\\EDAB_Resources\\static_workflow_inputs\\msy_conversions_present_reviewed.csv",
-    input_path_historic_key = "\\\\nefscdata\\EDAB_Resources\\static_workflow_inputs\\msy_conversions_historic_reviewed.csv"
-  )
+  stock_status_timeseries <- ecodata::stock_status_timeseries
+
   plt_dat <- stock_status_timeseries |>
     dplyr::filter(
       Var == varName,
@@ -315,54 +291,4 @@ plot_stock_status_timeseries <- function(
 
 attr(plot_stock_status_timeseries, "report") <- c("NewEngland", "MidAtlantic")
 attr(plot_stock_status_timeseries, "plottype") <- c("timeseries", "percent")
-attr(plot_stock_status_timeseries, "varName") <- c(
-  "b_bmsy",
-  'f_fmsy'
-)
-
-# ggpubr::ggarrange(
-#   plot_stock_status_timeseries(
-#     report = 'NewEngland',
-#     plottype = 'timeseries',
-#     varName = 'b_bmsy'
-#   ),
-#   plot_stock_status_timeseries(
-#     report = 'NewEngland',
-#     plottype = 'percent',
-#     varName = 'b_bmsy'
-#   ),
-#   plot_stock_status_timeseries(
-#     report = 'NewEngland',
-#     plottype = 'timeseries',
-#     varName = 'f_fmsy'
-#   ),
-#   plot_stock_status_timeseries(
-#     report = 'NewEngland',
-#     plottype = 'percent',
-#     varName = 'f_fmsy'
-#   )
-# )
-#
-#
-# ggpubr::ggarrange(
-#   plot_stock_status_timeseries(
-#     report = 'MidAtlantic',
-#     plottype = 'timeseries',
-#     varName = 'b_bmsy'
-#   ),
-#   plot_stock_status_timeseries(
-#     report = 'MidAtlantic',
-#     plottype = 'percent',
-#     varName = 'b_bmsy'
-#   ),
-#   plot_stock_status_timeseries(
-#     report = 'MidAtlantic',
-#     plottype = 'timeseries',
-#     varName = 'f_fmsy'
-#   ),
-#   plot_stock_status_timeseries(
-#     report = 'MidAtlantic',
-#     plottype = 'percent',
-#     varName = 'f_fmsy'
-#   )
-# )
+attr(plot_stock_status_timeseries, "varName") <- c("b_bmsy", 'f_fmsy')
