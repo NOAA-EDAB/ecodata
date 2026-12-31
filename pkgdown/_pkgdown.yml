@@ -107,6 +107,7 @@ reference:
     - species_dist
     - species_groupings
     - stock_status
+    - stock_status_timeseries
     - stom_fullness
     - survey_shannon
     - thermal_suitability

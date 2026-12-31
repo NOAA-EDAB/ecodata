@@ -88,6 +88,7 @@ export(plot_spawn_timing)
 export(plot_species_dist)
 export(plot_species_groupings)
 export(plot_stock_status)
+export(plot_stock_status_timeseries)
 export(plot_stom_fullness)
 export(plot_storminess)
 export(plot_survey_shannon)
@@ -122,9 +123,14 @@ importFrom(dplyr,
   distinct,
   filter,
   full_join,
+  group_by,
+  mutate,
+  n,
   pull,
   rename,
-  select
+  select,
+  summarise,
+  ungroup
 )
 importFrom(ggplot2,
   aes,
@@ -132,25 +138,42 @@ importFrom(ggplot2,
   element_line,
   element_rect,
   element_text,
+  geom_col,
+  geom_hline,
   geom_line,
   geom_path,
   geom_point,
   ggplot,
   ggplot_add,
   ggtitle,
+  guide_colorbar,
   guide_legend,
   guides,
   labs,
   scale_color_discrete,
   scale_fill_manual,
   scale_x_date,
+  scale_y_continuous,
   theme,
   theme_bw,
   xlab,
-  ylab
+  xlim,
+  ylab,
+  ylim
 )
+importFrom(ggpubr,ggarrange)
 importFrom(stringr,
+  str_detect,
+  str_replace,
+  str_replace_all,
+  str_starts,
   str_to_lower,
+  str_to_sentence,
   str_wrap
 )
 importFrom(tibble,tibble)
+importFrom(tidyr,pivot_longer)
+importFrom(viridis,
+  scale_color_viridis,
+  scale_fill_viridis
+)
