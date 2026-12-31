@@ -1,0 +1,325 @@
+"geargroup","com_port","com_state","port_lat","port_lon","baseline_fisherdays","recent_fisherdays","status","baseline_active_years","recent_active_years","baseline_start","baseline_end","recent_start","recent_end","trend_status","first_spatial_year","last_spatial_year","spatial_years"
+"dredge","addison_me","me",44.61833333,-67.74472222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","bar.harbor_me","me",44.3875,-68.20444444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","barnstable_ma","ma",41.7,-70.3,103.833333333333,1319.2,"Active in both periods",2,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","beals_me","me",44.51972222,-67.61555556,0,122.6,"Recent activity only",0,4,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","beverly_ma","ma",42.55833333,-70.88055556,0,29.2,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","boston_ma","ma",42.35833333,-71.06027778,0,127.4,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","chatham_ma","ma",41.68194444,-69.96027778,1448.66666666667,1525.8,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","cutler_me","me",44.6575,-67.20444444,0,159.6,"Recent activity only",0,3,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","fairhaven_ma","ma",41.6375,-70.90416667,490.666666666667,160,"Active in both periods",1,3,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","fall.river_ma","ma",41.70138889,-71.15555556,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","friendship_me","me",43.98361111,-69.33444444,0,18.4,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","gloucester_ma","ma",42.61583333,-70.6625,1782,2046,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","hampton/seabrook_nh","nh",42.911932,-70.863218,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","harwich.port_ma","ma",41.66666667,-70.07916667,290.666666666667,1550.6,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","jonesport_me","me",44.53277778,-67.59888889,117,95.6,"Active in both periods",2,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","machiasport_me","me",44.69861111,-67.39527778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","marshfield_ma","ma",42.09166667,-70.70611111,0,12.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","milbridge_me","me",44.53527778,-67.88138889,0,10.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","narragansett_ri","ri",41.45,-71.45,2218.85,6293.8,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","new.bedford_ma","ma",41.63611111,-70.93472222,176467.581168831,104007.533333333,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","new.london_ct","ct",41.35555556,-72.1,0,414,"Recent activity only",0,4,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","newburyport_ma","ma",42.8125,-70.87777778,681.5,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","newport_ri","ri",41.49,-71.31333333,184.333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","orleans_ma","ma",41.78972222,-69.99027778,0,26.6,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","other.barnstable_ma","ma",NA,NA,1566.16666666667,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","other.hancock_me","me",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","other.washington_me","me",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","phippsburg_me","me",43.82055556,-69.81527778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","plymouth_ma","ma",41.95833333,-70.66777778,16.5,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","port.clyde-tenants.harbor_me","me",43.94494385,-69.23254625,5,101.6,"Active in both periods",1,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","portland_me","me",43.66138889,-70.25583333,264.333333333333,369.8,"Active in both periods",1,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","portsmouth_nh","nh",43.07166667,-70.76305556,120.166666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","provincetown_ma","ma",42.05833333,-70.17916667,1182.16666666667,1560.2,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","rockland_me","me",44.10361111,-69.10944444,14,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","rockport_ma","ma",42.65555556,-70.62083333,43.6666666666667,23.4,"Active in both periods",2,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","rye_nh","nh",43.01333333,-70.77138889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","sandwich_ma","ma",41.75888889,-70.49444444,287.666666666667,127,"Active in both periods",6,2,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","scituate_ma","ma",42.19583333,-70.72638889,16.3333333333333,47.6,"Active in both periods",2,1,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","seabrook_nh","nh",42.89472222,-70.87166667,34,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","south.bristol_me","me",43.86388889,-69.56166667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","southwest.harbor_me","me",44.27972222,-68.32555556,142.666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","spruce.head_me","me",44.01138889,-69.13333333,0,84,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","steuben_me","me",44.51055556,-67.96583333,2.16666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","stonington_ct","ct",41.33583333,-71.90638889,2923,3388.6,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","stonington_me","me",44.15611111,-68.66722222,41,319.8,"Active in both periods",2,4,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","tremont_me","me",44.25361111,-68.35194444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","wellfleet_ma","ma",41.9375,-70.03333333,76.75,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","westport_ma","ma",41.58333333,-71.08333333,64.6666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"dredge","woods.hole_ma","ma",41.52638889,-70.67361111,7,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","beverly_ma","ma",42.55833333,-70.88055556,486.5,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","boothbay.harbor_me","me",43.85222222,-69.62861111,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","chatham_ma","ma",41.68194444,-69.96027778,29673.5833333333,12769.1666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","fairhaven_ma","ma",41.6375,-70.90416667,70.3333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","gloucester_ma","ma",42.61583333,-70.6625,63084,4484.42666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","hampton/seabrook_nh","nh",42.911932,-70.863218,2597,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","hampton_nh","nh",42.9375,-70.83944444,132.333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","harpswell_me","me",43.77333333,-69.97166667,981.666666666667,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","kennebunkport_me","me",43.36166667,-70.47722222,744.666666666667,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","kittery_me","me",43.08805556,-70.73666667,125,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","little.compton_ri","ri",41.51,-71.17166667,3759.72222222222,4264.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","marblehead_ma","ma",42.5,-70.85833333,3818,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","narragansett_ri","ri",41.45,-71.45,4493.5,2958.7,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","new.bedford_ma","ma",41.63611111,-70.93472222,3038.66666666667,1812.1,"Active in both periods",6,2,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","new.london_ct","ct",41.35555556,-72.1,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","newport_ri","ri",41.49,-71.31333333,1738.88888888889,289.6,"Active in both periods",5,2,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","other.maine_me","me",NA,NA,0,214.3,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","other.newport_ri","ri",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","plymouth_ma","ma",41.95833333,-70.66777778,834,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","portland_me","me",43.66138889,-70.25583333,26890.3333333333,5714.84928571429,"Active in both periods",6,4,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","portsmouth_nh","nh",43.07166667,-70.76305556,32266.6666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","provincetown_ma","ma",42.05833333,-70.17916667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","rockport_ma","ma",42.65555556,-70.62083333,777.333333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","rye_nh","nh",43.01333333,-70.77138889,4982.33333333333,262.2,"Active in both periods",6,1,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","saco_me","me",43.50083333,-70.44333333,1716.66666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","scituate_ma","ma",42.19583333,-70.72638889,8848.05555555555,4003.06666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","seabrook_nh","nh",42.89472222,-70.87166667,4703.83333333333,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","stonington_me","me",44.15611111,-68.66722222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","tiverton_ri","ri",41.62583333,-71.21388889,1466.58333333333,110,"Active in both periods",6,1,2000,2005,2020,2024,"ok",1996,2024,29
+"gillnet","westport_ma","ma",41.58333333,-71.08333333,1061.83333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","bar.harbor_me","me",44.3875,-68.20444444,1389,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","barnstable_ma","ma",41.7,-70.3,151.5,411.6,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","boothbay.harbor_me","me",43.85222222,-69.62861111,1327.33333333333,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","boston_ma","ma",42.35833333,-71.06027778,2570,26074.0666666667,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","chatham_ma","ma",41.68194444,-69.96027778,3825.41666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","fairhaven_ma","ma",41.6375,-70.90416667,94.1666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","falmouth_ma","ma",41.55138889,-70.61527778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","georgetown_me","me",43.80444444,-69.74722222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","gloucester_ma","ma",42.61583333,-70.6625,43805.8333333333,36369.95,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","hampton/seabrook_nh","nh",42.911932,-70.863218,4486,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","hampton_nh","nh",42.9375,-70.83944444,458.166666666667,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","harpswell_me","me",43.77333333,-69.97166667,1925.16666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","kennebunkport_me","me",43.36166667,-70.47722222,68.6666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","marshfield_ma","ma",42.09166667,-70.70611111,129.833333333333,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","nantucket_ma","ma",41.28333333,-70.1,203.5,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","narragansett_ri","ri",41.45,-71.45,34424.0277777778,61800.5666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","new.bedford_ma","ma",41.63611111,-70.93472222,13387.3333333333,848.6,"Active in both periods",6,3,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","new.harbor_me","me",43.87583333,-69.49055556,944.833333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","new.london_ct","ct",41.35555556,-72.1,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","newburyport_ma","ma",42.8125,-70.87777778,6486.58333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","newport_ri","ri",41.49,-71.31333333,2819.33333333333,417.8,"Active in both periods",6,1,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","noank_ct","ct",41.32777778,-71.99111111,28.8333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","other.barnstable_ma","ma",NA,NA,3423.33333333333,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","other.dukes_ma","ma",NA,NA,443.916666666667,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","other.lincoln_me","me",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","other.plymouth_ma","ma",41.927985,-70.54116,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","owls.head_me","me",44.08222222,-69.05777778,239.666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","phippsburg_me","me",43.82055556,-69.81527778,353.166666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","plymouth_ma","ma",41.95833333,-70.66777778,2765.08333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","port.clyde-tenants.harbor_me","me",43.94494385,-69.23254625,15598,1475.66666666667,"Active in both periods",6,4,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","portland_me","me",43.66138889,-70.25583333,60755.4166666667,7365.46666666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","portsmouth_nh","nh",43.07166667,-70.76305556,3501,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","provincetown_ma","ma",42.05833333,-70.17916667,8290.02777777778,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","rockland_me","me",44.10361111,-69.10944444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","rockport_ma","ma",42.65555556,-70.62083333,3947.33333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","rye_nh","nh",43.01333333,-70.77138889,3218.58333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","saco_me","me",43.50083333,-70.44333333,172.5,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","sandwich_ma","ma",41.75888889,-70.49444444,2287.5,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","scituate_ma","ma",42.19583333,-70.72638889,3562.83333333333,1225.6,"Active in both periods",6,2,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","seabrook_nh","nh",42.89472222,-70.87166667,7679.41666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","south.bristol_me","me",43.86388889,-69.56166667,4367,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","stonington_ct","ct",41.33583333,-71.90638889,2279.66666666667,7324.1,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","tiverton_ri","ri",41.62583333,-71.21388889,155.833333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","woods.hole_ma","ma",41.52638889,-70.67361111,99.25,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65minus","york.harbor_me","me",43.13666667,-70.64611111,1111,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","boston_ma","ma",42.35833333,-71.06027778,66222.5416666667,58470.685,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","gloucester_ma","ma",42.61583333,-70.6625,85277.7777777778,72674.4301587302,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","narragansett_ri","ri",41.45,-71.45,140674.777777778,102113.556666667,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","new.bedford_ma","ma",41.63611111,-70.93472222,330101.741666667,156132.673217893,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","new.london_ct","ct",41.35555556,-72.1,2399.33333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","newport_ri","ri",41.49,-71.31333333,31863.2222222222,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","north.kingstown_ri","ri",41.55,-71.46666667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","portland_me","me",43.66138889,-70.25583333,86662.2888888889,712.433333333333,"Active in both periods",6,4,2000,2005,2020,2024,"ok",1996,2024,29
+"groundfish-65plus","stonington_ct","ct",41.33583333,-71.90638889,2522.33333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","bailey.island_me","me",43.7275,-69.99555556,0,867.6,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","bar.harbor_me","me",44.3875,-68.20444444,0,203.6,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","barnstable_ma","ma",41.7,-70.3,420.5,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","beals_me","me",44.51972222,-67.61555556,194.166666666667,2619.7,"Active in both periods",2,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","beverly_ma","ma",42.55833333,-70.88055556,290.333333333333,2048.4,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","boothbay.harbor_me","me",43.85222222,-69.62861111,311.5,964,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","boston_ma","ma",42.35833333,-71.06027778,2,422.8,"Active in both periods",1,3,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","bristol_me","me",43.9575,-69.50972222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","chatham_ma","ma",41.68194444,-69.96027778,483.166666666667,1405,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","chilmark_ma","ma",41.34305556,-70.74527778,61.8333333333333,347.4,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","cohasset_ma","ma",42.24166667,-70.80416667,113.333333333333,23.4,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","cushing_me","me",44.01916667,-69.24027778,0,214.2,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","dennis_ma","ma",41.73527778,-70.19444444,111.5,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","fairhaven_ma","ma",41.6375,-70.90416667,693.166666666667,544.4,"Active in both periods",4,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","fall.river_ma","ma",41.70138889,-71.15555556,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","freeport_me","me",43.85694444,-70.10361111,3.66666666666667,47.4,"Active in both periods",2,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","friendship_me","me",43.98361111,-69.33444444,0,1829,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","georgetown_me","me",43.80444444,-69.74722222,84.6666666666667,63.6,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","gloucester_ma","ma",42.61583333,-70.6625,4538.63888888889,15776.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","green.harbor-cedar.crest_ma","ma",42.0749505,-70.658434,0,48.4,"Recent activity only",0,3,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","hampton/seabrook_nh","nh",42.911932,-70.863218,103.333333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","hampton_nh","nh",42.9375,-70.83944444,54.3333333333333,289.4,"Active in both periods",3,3,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","harpswell_me","me",43.77333333,-69.97166667,111.166666666667,4298.2,"Active in both periods",3,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","harrington_me","me",44.61916667,-67.81083333,0,655,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","harwich.port_ma","ma",41.66666667,-70.07916667,0,64.8,"Recent activity only",0,3,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","hull_ma","ma",42.30194444,-70.90833333,41.3333333333333,155.2,"Active in both periods",2,3,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","ipswich_ma","ma",42.67916667,-70.84166667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","jonesport_me","me",44.53277778,-67.59888889,21.8333333333333,286,"Active in both periods",2,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","kennebunkport_me","me",43.36166667,-70.47722222,32.5,520.6,"Active in both periods",3,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","kittery_me","me",43.08805556,-70.73666667,72.5,663.2,"Active in both periods",2,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","little.compton_ri","ri",41.51,-71.17166667,444.666666666667,541.4,"Active in both periods",6,4,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","machiasport_me","me",44.69861111,-67.39527778,0,418.6,"Recent activity only",0,4,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","marblehead_ma","ma",42.5,-70.85833333,197.666666666667,517.2,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","marshfield_ma","ma",42.09166667,-70.70611111,264.833333333333,3508.2,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","matinicus.isle_me","me",43.88833333,-68.90333333,0,55.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","milbridge_me","me",44.53527778,-67.88138889,0,775.2,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","mount.desert_me","me",44.33305556,-68.32833333,0,355.2,"Recent activity only",0,3,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","nahant_ma","ma",42.42638889,-70.91944444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","narragansett_ri","ri",41.45,-71.45,9085.91666666667,5805,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","new.bedford_ma","ma",41.63611111,-70.93472222,2552.5,18497.2333333333,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","new.castle_nh","nh",43.07222222,-70.71666667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","new.harbor_me","me",43.87583333,-69.49055556,2.5,118.6,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","new.london_ct","ct",41.35555556,-72.1,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","new.shoreham_ri","ri",41.17222222,-71.55833333,10.6666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","newburyport_ma","ma",42.8125,-70.87777778,55.6666666666667,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","newington_nh","nh",43.1,-70.83416667,10652.8611111111,24555.05,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","newport_ri","ri",41.49,-71.31333333,4218.16666666667,11027.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","noank_ct","ct",41.32777778,-71.99111111,6,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","orleans_ma","ma",41.78972222,-69.99027778,45.1666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","other.dukes_ma","ma",NA,NA,330.333333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","other.newport_ri","ri",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","other.plymouth_ma","ma",41.927985,-70.54116,0,154.6,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","owls.head_me","me",44.08222222,-69.05777778,0,76.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","phippsburg_me","me",43.82055556,-69.81527778,99.8333333333333,619.8,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","plymouth_ma","ma",41.95833333,-70.66777778,103.666666666667,553,"Active in both periods",3,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","port.clyde-tenants.harbor_me","me",43.94494385,-69.23254625,0,2050,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","portland_me","me",43.66138889,-70.25583333,120.333333333333,1547,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","portsmouth_nh","nh",43.07166667,-70.76305556,1340.83333333333,2825.9,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","prospect.harbor_me","me",44.40888889,-68.02666667,0,235.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","provincetown_ma","ma",42.05833333,-70.17916667,16.5,1054.6,"Active in both periods",1,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","rockland_me","me",44.10361111,-69.10944444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","rockport_ma","ma",42.65555556,-70.62083333,390.5,2478.6,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","rye_nh","nh",43.01333333,-70.77138889,3.33333333333333,246.6,"Active in both periods",1,4,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","saco_me","me",43.50083333,-70.44333333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","sandwich_ma","ma",41.75888889,-70.49444444,3852.33333333333,3437.66666666667,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","scarborough_me","me",43.57805556,-70.32222222,0,279.8,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","scituate_ma","ma",42.19583333,-70.72638889,150.833333333333,1170.2,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","seabrook_nh","nh",42.89472222,-70.87166667,364.166666666667,1582.8,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","sorrento_me","me",44.47333333,-68.17777778,0,0.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","south.bristol_me","me",43.86388889,-69.56166667,0,710.6,"Recent activity only",0,4,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","south.kingstown_ri","ri",41.41666667,-71.55,9.16666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","southport_me","me",43.84083333,-69.65916667,0,60.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","southwest.harbor_me","me",44.27972222,-68.32555556,0,95,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","spruce.head_me","me",44.01138889,-69.13333333,0,743.6,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","steuben_me","me",44.51055556,-67.96583333,0,597.2,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","stonington_ct","ct",41.33583333,-71.90638889,0,74.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","stonington_me","me",44.15611111,-68.66722222,2.5,3651.1,"Active in both periods",1,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","swans.island_me","me",44.145,-68.45222222,0,360,"Recent activity only",0,3,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","tiverton_ri","ri",41.62583333,-71.21388889,616,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","tremont_me","me",44.25361111,-68.35194444,0,247.8,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","vinalhaven_me","me",44.04805556,-68.83222222,2.33333333333333,939.3,"Active in both periods",1,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","wells_me","me",43.32194444,-70.58138889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","westport_ma","ma",41.58333333,-71.08333333,1490,569.4,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","winter.harbor_me","me",44.39527778,-68.08361111,0,1028.7,"Recent activity only",0,5,2000,2005,2020,2024,"ok",1996,2024,29
+"lobster","york.harbor_me","me",43.13666667,-70.64611111,0,177,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","beals_me","me",44.51972222,-67.61555556,0,13.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","boston_ma","ma",42.35833333,-71.06027778,33,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","chatham_ma","ma",41.68194444,-69.96027778,4992.5,285.8,"Active in both periods",6,4,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","friendship_me","me",43.98361111,-69.33444444,0,3.4,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","gloucester_ma","ma",42.61583333,-70.6625,2801.5,843.333333333333,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","harwich.port_ma","ma",41.66666667,-70.07916667,1846.91666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","jonesport_me","me",44.53277778,-67.59888889,0,3.4,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","machiasport_me","me",44.69861111,-67.39527778,0,3.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","marblehead_ma","ma",42.5,-70.85833333,96.5,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","marshfield_ma","ma",42.09166667,-70.70611111,110.833333333333,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","new.bedford_ma","ma",41.63611111,-70.93472222,6.33333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","other.barnstable_ma","ma",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","other.massachusetts_ma","ma",NA,NA,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","plymouth_ma","ma",41.95833333,-70.66777778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","port.clyde-tenants.harbor_me","me",43.94494385,-69.23254625,0,21.6,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","portland_me","me",43.66138889,-70.25583333,2030.5,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","portsmouth_nh","nh",43.07166667,-70.76305556,34,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","provincetown_ma","ma",42.05833333,-70.17916667,125,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","scituate_ma","ma",42.19583333,-70.72638889,89.3333333333333,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","stonington_me","me",44.15611111,-68.66722222,55.6666666666667,7.8,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","vinalhaven_me","me",44.04805556,-68.83222222,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"longline","winter.harbor_me","me",44.39527778,-68.08361111,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","barnstable_ma","ma",41.7,-70.3,66.5833333333333,322.8,"Active in both periods",1,3,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","boothbay.harbor_me","me",43.85222222,-69.62861111,24.5,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","chatham_ma","ma",41.68194444,-69.96027778,592.333333333333,690,"Active in both periods",5,5,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","chilmark_ma","ma",41.34305556,-70.74527778,0,46.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","cushing_me","me",44.01916667,-69.24027778,0,54,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","dennis_ma","ma",41.73527778,-70.19444444,1.83333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","edgartown_ma","ma",41.38888889,-70.51388889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","fairhaven_ma","ma",41.6375,-70.90416667,42.8333333333333,124.9,"Active in both periods",2,2,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","fall.river_ma","ma",41.70138889,-71.15555556,1164.5,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","gloucester_ma","ma",42.61583333,-70.6625,879.833333333333,260,"Active in both periods",6,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","harpswell_me","me",43.77333333,-69.97166667,0,67.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","harwich.port_ma","ma",41.66666667,-70.07916667,77.8333333333333,175.4,"Active in both periods",1,2,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","jonesport_me","me",44.53277778,-67.59888889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","little.compton_ri","ri",41.51,-71.17166667,3232,61.8,"Active in both periods",5,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","marblehead_ma","ma",42.5,-70.85833333,0,19.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","marshfield_ma","ma",42.09166667,-70.70611111,1.16666666666667,190,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","narragansett_ri","ri",41.45,-71.45,2055.33333333333,1541.5,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","new.bedford_ma","ma",41.63611111,-70.93472222,1101.33333333333,5712.2,"Active in both periods",6,5,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","new.harbor_me","me",43.87583333,-69.49055556,33.6666666666667,0,"No recent recorded activity",3,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","new.london_ct","ct",41.35555556,-72.1,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","newington_nh","nh",43.1,-70.83416667,0,58.4,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","newport_ri","ri",41.49,-71.31333333,867.333333333333,695.8,"Active in both periods",4,4,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","oak.bluffs_ma","ma",41.45416667,-70.5625,23.0833333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","other.dukes_ma","ma",NA,NA,173.333333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","pemaquid_me","me",43.90666667,-69.51555556,10.3333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","port.clyde-tenants.harbor_me","me",43.94494385,-69.23254625,0,56.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","portland_me","me",43.66138889,-70.25583333,20.3333333333333,55.8,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","portsmouth_nh","nh",43.07166667,-70.76305556,1.66666666666667,19,"Active in both periods",1,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","rockport_ma","ma",42.65555556,-70.62083333,10.6666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","scituate_ma","ma",42.19583333,-70.72638889,0,22.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","seabrook_nh","nh",42.89472222,-70.87166667,0,113.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","south.bristol_me","me",43.86388889,-69.56166667,22.6666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","spruce.head_me","me",44.01138889,-69.13333333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","stonington_ct","ct",41.33583333,-71.90638889,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","stonington_me","me",44.15611111,-68.66722222,0,55.2,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","tisbury_ma","ma",41.45,-70.61666667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","vineyard.haven_ma","ma",41.45416667,-70.60416667,0,114.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"other-pots.traps","westport_ma","ma",41.58333333,-71.08333333,0,386.8,"Recent activity only",0,4,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","bailey.island_me","me",43.7275,-69.99555556,0,5,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","boothbay.harbor_me","me",43.85222222,-69.62861111,0,53.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","friendship_me","me",43.98361111,-69.33444444,0,86.7,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","gloucester_ma","ma",42.61583333,-70.6625,2725.33333333333,721.9,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","harpswell_me","me",43.77333333,-69.97166667,0,68.4,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","milbridge_me","me",44.53527778,-67.88138889,0,10,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","narragansett_ri","ri",41.45,-71.45,80.3333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","new.bedford_ma","ma",41.63611111,-70.93472222,1522.91666666667,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","new.harbor_me","me",43.87583333,-69.49055556,42.5833333333333,65.8,"Active in both periods",3,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","newington_nh","nh",43.1,-70.83416667,99.3333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","north.kingstown_ri","ri",41.55,-71.46666667,96.8333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","phippsburg_me","me",43.82055556,-69.81527778,2.33333333333333,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","port.clyde-tenants.harbor_me","me",43.94494385,-69.23254625,0,113,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","portland_me","me",43.66138889,-70.25583333,3526.83333333333,876.6,"Active in both periods",4,5,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","rockland_me","me",44.10361111,-69.10944444,2358.58333333333,517.8,"Active in both periods",4,4,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","sorrento_me","me",44.47333333,-68.17777778,0,45.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","south.bristol_me","me",43.86388889,-69.56166667,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","spruce.head_me","me",44.01138889,-69.13333333,0,198.8,"Recent activity only",0,2,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","stonington_me","me",44.15611111,-68.66722222,0,102.8,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","vinalhaven_me","me",44.04805556,-68.83222222,0,111.6,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"seine-midwater","winter.harbor_me","me",44.39527778,-68.08361111,0,47.2,"Recent activity only",0,1,2000,2005,2020,2024,"ok",1996,2024,29
+"shrimptrawl","boothbay.harbor_me","me",43.85222222,-69.62861111,707,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","bremen_me","me",44.00138889,-69.42916667,15,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","chatham_ma","ma",41.68194444,-69.96027778,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","friendship_me","me",43.98361111,-69.33444444,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","georgetown_me","me",43.80444444,-69.74722222,43.3333333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","gloucester_ma","ma",42.61583333,-70.6625,35.5,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","hampton/seabrook_nh","nh",42.911932,-70.863218,168.666666666667,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","harpswell_me","me",43.77333333,-69.97166667,280.75,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","kennebunkport_me","me",43.36166667,-70.47722222,22,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","narragansett_ri","ri",41.45,-71.45,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","new.harbor_me","me",43.87583333,-69.49055556,48.3333333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","newburyport_ma","ma",42.8125,-70.87777778,152.333333333333,0,"No recent recorded activity",2,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","phippsburg_me","me",43.82055556,-69.81527778,169.5,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","port.clyde-tenants.harbor_me","me",43.94494385,-69.23254625,199.666666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","portland_me","me",43.66138889,-70.25583333,1225,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","portsmouth_nh","nh",43.07166667,-70.76305556,314.166666666667,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","rockport_ma","ma",42.65555556,-70.62083333,82.6666666666667,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","rye_nh","nh",43.01333333,-70.77138889,179.333333333333,0,"No recent recorded activity",6,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","saco_me","me",43.50083333,-70.44333333,83.6666666666667,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","seabrook_nh","nh",42.89472222,-70.87166667,416.833333333333,0,"No recent recorded activity",5,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","south.bristol_me","me",43.86388889,-69.56166667,262.333333333333,0,"No recent recorded activity",4,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","southwest.harbor_me","me",44.27972222,-68.32555556,12.6666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","spruce.head_me","me",44.01138889,-69.13333333,0,0,"Activity outside comparison periods",0,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","stonington_me","me",44.15611111,-68.66722222,4,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2013,18
+"shrimptrawl","york.harbor_me","me",43.13666667,-70.64611111,23.1666666666667,0,"No recent recorded activity",1,0,2000,2005,2020,2024,"ok",1996,2013,18

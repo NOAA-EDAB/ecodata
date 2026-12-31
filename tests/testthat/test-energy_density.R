@@ -7,6 +7,6 @@ test_that("'energy_density' is a tibble", {
 test_that("'energy_density' has acceptable column names", {
   expect_in(
     colnames(ecodata::energy_density),
-    c("Time", "Var", "Value", "EPU", "Units")
+    c("Time", "Var", "Var_Species", "Var_Season", "Value", "EPU", "Units")
   )
 })

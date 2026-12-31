@@ -19,9 +19,9 @@ plot_port_activity(
 
 \item{n}{Numeric scalar. Number of years used (from most recent year) to estimate short term trend . Default = 0 (No trend calculated)}
 
-\item{plottype}{Character string. Shows the top 9 ports ranked by input ('overall','permit','transaction')}
+\item{plottype}{Character string. Shows the top 9 ports ranked by input ('overall','permit','transaction','volume')}
 
-\item{varName}{Character string. Which variable to plot ("all","overall","permit","transaction").}
+\item{varName}{Character string. Which variable to plot ("all","overall","permit","transaction", "volume").}
 }
 \value{
 ggplot object
